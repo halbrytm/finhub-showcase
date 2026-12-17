@@ -52,7 +52,7 @@ test.beforeAll(async () => {
   ids.raw = r!.id;
   const [t] = await sql<{ id: string }[]>`insert into public.accounts
     (name, display_name, kind, currency, own_number)
-    values ('Sosna Bank Maciek', 'Sosna Bank Maciek', 'savings', 'PLN', ${ownSosna}) returning id`;
+    values ('Sosna Bank Adam', 'Sosna Bank Adam', 'savings', 'PLN', ${ownSosna}) returning id`;
   ids.sosna = t!.id;
   const [u] = await sql<{ id: string }[]>`insert into public.account_uploads
     (account_id, uploaded_by, rows_added, rows_present, newest_booking_date, oldest_resolved_date,

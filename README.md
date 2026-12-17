@@ -8,6 +8,16 @@ This repository is a published snapshot of a private one. The code, tests, schem
 product notes, session logs and anything describing the household's real money are not. The names of people and banks
 in the code and tests are invented.
 
+<p>
+  <img src="docs/screenshots/miesiac.png" width="200" alt="Miesiąc: the month's balance, income and spending">
+  <img src="docs/screenshots/budzet.png" width="200" alt="Budżet: plan against actual spending, line by line">
+  <img src="docs/screenshots/oszczednosci.png" width="200" alt="Oszczędności: savings over the last twelve months">
+  <img src="docs/screenshots/kategorie.png" width="200" alt="Kategorie: categories grouped by colour group">
+</p>
+
+The month, the budget, savings and categories, on an iPhone-sized screen. Every figure comes from the invented data the
+end-to-end tests run on (`tests/e2e/screens.shots.spec.ts`).
+
 ## What is in it
 
 - **The app:** Next.js as a mobile-first PWA on Vercel, TypeScript throughout, Postgres on Supabase.

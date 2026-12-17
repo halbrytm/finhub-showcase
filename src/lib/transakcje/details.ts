@@ -45,7 +45,7 @@ export interface SplitPartView {
 export interface SplitSummaryView {
   /** Every part, the remainder included: largest first, ties by category name. */
   parts: SplitPartView[];
-  /** „podzielona ręcznie 8 paź · Maciek · podział nie trafia do pamięci sprzedawcy". */
+  /** „podzielona ręcznie 8 paź · Adam · podział nie trafia do pamięci sprzedawcy". */
   source: string;
 }
 

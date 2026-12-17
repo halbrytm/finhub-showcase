@@ -11,7 +11,7 @@ export default async function LoginPage() {
   return (
     <main className="flex flex-col gap-4 px-7 pt-[120px] pb-10">
       <h1 className="t-hero text-ink">FinHub</h1>
-      <p className="t-strong font-normal text-ink-muted">Finanse domowe Maćka i Ewy</p>
+      <p className="t-strong font-normal text-ink-muted">Finanse domowe Adama i Ewy</p>
       <div aria-hidden="true" className="h-6" />
       <LoginForm />
       <p className="t-caption text-ink-muted">
