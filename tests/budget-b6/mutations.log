@@ -1,0 +1,482 @@
+CAUGHT: whole-zloty tie rounded down; test: rounds 60050
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:55
+   Duration  86ms (transform 26ms, setup 0ms, import 34ms, tests 3ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 matching adversarial cases > rounds 60050 grosze to whole złoty using exact half away arithmetic
+AssertionError: expected 600n to be 601n // Object.is equality
+
+- Expected
++ Received
+
+- 601n
++ 600n
+
+ ❯ tests/budget-b6/pure.test.ts:72:44
+     70|   it.each([[60049, 600n], [60050, 601n], [60051, 601n], [Number.MAX_SA…
+     71|     "rounds %i grosze to whole złoty using exact half away arithmetic"…
+     72|       expect(wholeZloty(amount as number)).toBe(expected);
+       |                                            ^
+     73|     });
+     74|   it.each([-1, 0.5, Number.MAX_SAFE_INTEGER + 1])("refuses invalid sto…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: pending HOLD accepted as BOOK; test: never matches an unbooked
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:55
+   Duration  90ms (transform 27ms, setup 0ms, import 35ms, tests 5ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 matching adversarial cases > never matches an unbooked pending hold
+AssertionError: expected [ { name: 'Invented item', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "categoryId": "expense",
++     "name": "Invented item",
++     "rows": [
++       {
++         "piece": {
++           "flagged": false,
++           "key": "hold",
++           "part": null,
++           "pin": null,
++           "row": {
++             "accountId": null,
++             "amountMinor": 60050,
++             "categoryId": "expense",
++             "categoryIsOwnTransfer": false,
++             "currency": "PLN",
++             "descriptionRaw": null,
++             "direction": "DBIT",
++             "excludedFromTotals": false,
++             "id": "hold",
++             "merchantDisplay": null,
++             "resolvedDate": "2026-07-02",
++           },
++           "side": "wydatki",
++           "transactionId": "hold",
++         },
++         "row": {
++           "category": "Invented expense",
++           "date": "2026-07-02",
++           "line": 2,
++           "name": "Invented item",
++           "tag": "P",
++           "zloty": 601n,
++         },
++       },
++     ],
++   },
++ ]
+
+ ❯ tests/budget-b6/pure.test.ts:85:103
+     83|   });
+     84|   it("never matches an unbooked pending hold", () => {
+     85|     expect(matchRows(parseImport(text(), ".tsv"), categories, input([r…
+       |                                                                                                       ^
+     86|   });
+     87|   it("reports both duplicates, ambiguity and no match by physical line…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: duplicate input rows both accepted; test: reports both duplicates
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:56
+   Duration  89ms (transform 26ms, setup 0ms, import 34ms, tests 5ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 matching adversarial cases > reports both duplicates, ambiguity and no match by physical line; Z changes nothing
+AssertionError: expected { Object (flags, items, ...) } to match object { items: [], …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "items": [],
+-   "skipped": [
++   "items": [
++     {
++       "categoryId": "expense",
++       "name": "Invented item",
++       "rows": [
+          {
++           "piece": {
++             "flagged": false,
++             "key": "one",
++             "part": null,
++             "pin": null,
++             "row": {
++               "accountId": null,
++               "amountMinor": 60050,
++               "categoryId": "expense",
++               "categoryIsOwnTransfer": false,
++               "currency": "PLN",
++               "descriptionRaw": null,
++               "direction": "DBIT",
++               "excludedFromTotals": false,
++               "id": "one",
++               "merchantDisplay": null,
++               "resolvedDate": "2026-07-02",
++             },
++             "side": "wydatki",
++             "transactionId": "one",
++           },
++           "row": {
++             "category": "Invented expense",
++             "date": "2026-07-02",
+              "line": 2,
+-       "reason": "kilka wierszy wskazuje ten sam kawałek",
++             "name": "Invented item",
++             "tag": "P",
++             "zloty": 601n,
+            },
++         },
+          {
++           "piece": {
++             "flagged": false,
++             "key": "one",
++             "part": null,
++             "pin": null,
++             "row": {
++               "accountId": null,
++               "amountMinor": 60050,
++               "categoryId": "expense",
++               "categoryIsOwnTransfer": false,
++               "currency": "PLN",
++               "descriptionRaw": null,
++               "direction": "DBIT",
++               "excludedFromTotals": false,
++               "id": "one",
++               "merchantDisplay": null,
++               "resolvedDate": "2026-07-02",
++             },
++             "side": "wydatki",
++             "transactionId": "one",
++           },
++           "row": {
++             "category": "Invented expense",
++             "date": "2026-07-02",
+              "line": 3,
+-       "reason": "kilka wierszy wskazuje ten sam kawałek",
++             "name": "Invented item",
++             "tag": "P",
++             "zloty": 601n,
++           },
++         },
++       ],
+      },
+    ],
++   "skipped": [],
+  }
+
+ ❯ tests/budget-b6/pure.test.ts:89:82
+     87|   it("reports both duplicates, ambiguity and no match by physical line…
+     88|     const parsed = parseImport(text() + text().split("\n")[1] + "\n", …
+     89|     expect(matchRows(parsed, categories, input([row("one")]), new Set(…
+       |                                                                                  ^
+     90|       skipped: [{ line: 2, reason: "kilka wierszy wskazuje ten sam kaw…
+     91|     expect(matchRows(parsed.slice(0, 1), categories, input([row("a"), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: case-sensitive item grouping; test: groups folded names
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:57
+   Duration  89ms (transform 26ms, setup 0ms, import 34ms, tests 4ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 matching adversarial cases > groups folded names across dates, retaining the first spelling and one piece per row
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/budget-b6/pure.test.ts:100:26
+     98|       text("2026-07-03", "700", "P", "invented item").split("\n")[1] +…
+     99|     const result = matchRows(parsed, categories, input([row("one"), ro…
+    100|     expect(result.items).toHaveLength(1);
+       |                          ^
+    101|     expect(result.items[0]?.name).toBe("Invented ITEM");
+    102|     expect(result.items[0]?.rows.map(r => r.piece.row.amountMinor)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: cross-category item group accepted; test: rejects all rows sharing
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:58
+   Duration  87ms (transform 26ms, setup 0ms, import 34ms, tests 5ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 matching adversarial cases > rejects all rows sharing a name across categories, even if one category is outside plan
+AssertionError: expected [ { name: 'Invented item', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "categoryId": "expense",
++     "name": "Invented item",
++     "rows": [
++       {
++         "piece": {
++           "flagged": false,
++           "key": "one",
++           "part": null,
++           "pin": null,
++           "row": {
++             "accountId": null,
++             "amountMinor": 60050,
++             "categoryId": "expense",
++             "categoryIsOwnTransfer": false,
++             "currency": "PLN",
++             "descriptionRaw": null,
++             "direction": "DBIT",
++             "excludedFromTotals": false,
++             "id": "one",
++             "merchantDisplay": null,
++             "resolvedDate": "2026-07-02",
++           },
++           "side": "wydatki",
++           "transactionId": "one",
++         },
++         "row": {
++           "category": "Invented expense",
++           "date": "2026-07-02",
++           "line": 2,
++           "name": "Invented item",
++           "tag": "P",
++           "zloty": 601n,
++         },
++       },
++     ],
++   },
++ ]
+
+ ❯ tests/budget-b6/pure.test.ts:108:26
+    106|     const result = matchRows(parsed, categories, input([row("one"), ro…
+    107|       new Map([["expense", "wydatki"], ["other", "poza_planem"]])), ne…
+    108|     expect(result.items).toEqual([]);
+       |                          ^
+    109|     expect(result.skipped).toEqual([2, 3].map(line => ({ line, reason:…
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: Nov-Dec average divided by twelve; test: ten-month total 5000
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:58
+   Duration  86ms (transform 26ms, setup 0ms, import 33ms, tests 4ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 independently calculated base nets and 10 zł averages > ten-month total 5000 rounds once to 1000 in both future months
+AssertionError: expected [ +0, +0, +0, +0, +0, +0, -5000, …(5) ] to deeply equal [ +0, +0, +0, +0, +0, +0, -5000, …(5) ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+    0,
+    -5000,
+    0,
+    0,
+    0,
+-   -1000,
+-   -1000,
++   0,
++   0,
+  ]
+
+ ❯ tests/budget-b6/pure.test.ts:119:75
+    117|         new Map([["expense", "przychody"], ["other", "wydatki"]])));
+    118|       // On Przychody, reverse the direction to keep the expected tota…
+    119|       expect(result.lines.find(l => l.categoryId === "expense")?.amoun…
+       |                                                                           ^
+    120|         0, 0, 0, 0, 0, 0, -total, 0, 0, 0, -expected || 0, -expected |…
+    121|       ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: Drobne tests ten months instead of twelve; test: Drobne uses all twelve
+Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  12:27:59
+   Duration  87ms (transform 26ms, setup 0ms, import 34ms, tests 4ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 independently calculated base nets and 10 zł averages > Drobne uses all twelve filled values and only Wydatki, with exact member sums
+AssertionError: expected [ 'high', 'low', 'negative' ] to deeply equal [ 'low', 'negative' ]
+
+- Expected
++ Received
+
+  [
++   "high",
+    "low",
+    "negative",
+  ]
+
+ ❯ tests/budget-b6/pure.test.ts:130:34
+    128|       row("c", 5000, { categoryId: "negative", direction: "CRDT" }),
+    129|     ], sides));
+    130|     expect(result.drobneMembers).toEqual(["low", "negative"]);
+       |                                  ^
+    131|     expect(result.lines.map(l => l.categoryId)).toEqual(["high", "inco…
+    132|     expect(result.lines.find(l => l.categoryId === null)?.amounts).toE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: payment uses rounded złoty; test: apply writes exact payments
+Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  12:28:00
+   Duration  414ms (transform 32ms, setup 0ms, import 61ms, tests 305ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/import.test.ts > B6 CLI and local Postgres acceptance > apply writes exact payments, split pins, a flag, seeded sides, independently computed months and import logs
+AssertionError: expected [ { …(6) }, …(1) ] to deeply equal [ { …(6) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "categoryId": "c81ea7be-c8ba-4896-8c14-6deee59163f1",
+      "kind": "wydatek",
+      "name": "Invented split · wrzesień",
+      "payments": [
+        {
+-         "amount": 90050,
++         "amount": 90100,
+          "month": 9,
+        },
+      ],
+      "refunds": [],
+      "suggestion": false,
+@@ -16,15 +16,15 @@
+      "categoryId": "5e51830c-8575-4bcf-ad85-7b1141fa7ad1",
+      "kind": "wydatek",
+      "name": "SECRET_ITEM",
+      "payments": [
+        {
+-         "amount": 60050,
++         "amount": 60100,
+          "month": 7,
+        },
+        {
+-         "amount": 70049,
++         "amount": 70000,
+          "month": 7,
+        },
+      ],
+      "refunds": [],
+      "suggestion": false,
+
+ ❯ tests/budget-b6/import.test.ts:127:24
+    125|     expect(data.lineOf(null)?.amounts).toEqual([19999, 0, 0, 0, 0, 0, …
+    126|     for (const line of data.lines) expect(data.lineOf(line.category_id…
+    127|     expect(data.items).toEqual([
+       |                        ^
+    128|       { name: "Invented split · wrzesień", kind: "wydatek", categoryId…
+    129|       { name: "SECRET_ITEM", kind: "wydatek", categoryId: c.expense, s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: activity source is manual; test: apply writes exact payments
+Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  12:28:01
+   Duration  413ms (transform 31ms, setup 0ms, import 60ms, tests 304ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/import.test.ts > B6 CLI and local Postgres acceptance > apply writes exact payments, split pins, a flag, seeded sides, independently computed months and import logs
+AssertionError: expected [ 'manual' ] to deeply equal [ 'import' ]
+
+- Expected
++ Received
+
+  [
+-   "import",
++   "manual",
+  ]
+
+ ❯ tests/budget-b6/import.test.ts:137:37
+    135|       .toEqual([[sourceRows.find(r => r.resolvedDate === "2026-08-03")…
+    136|     const logs = await sql`select distinct source from public.activity…
+    137|     expect(logs.map(l => l.source)).toEqual(["import"]);
+       |                                     ^
+    138|     expect(result.output).toContain("Brak kategorii z listy §4.3: Spła…
+    139|     expect(result.output).not.toMatch(/SECRET_|Invented|60050|70049|90…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+CAUGHT: apply uses autocommit instead of transaction; test: late line-amount failure
+Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  12:28:03
+   Duration  427ms (transform 32ms, setup 0ms, import 61ms, tests 317ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/import.test.ts > B6 CLI and local Postgres acceptance > late line-amount failure rolls back the draft, sides, items, payments, pins, flags and logs
+AssertionError: expected { activity_log: 38, …(12) } to deeply equal { activity_log: 25, …(12) }
+
+- Expected
++ Received
+
+  {
+-   "activity_log": 25,
++   "activity_log": 38,
+    "budget_approve_requests": 0,
+    "budget_baseline": 0,
+-   "budget_category_sides": 0,
++   "budget_category_sides": 11,
+    "budget_drobne_members": 0,
+    "budget_item_payments": 0,
+    "budget_item_refunds": 0,
+    "budget_items": 0,
+    "budget_line_months": 0,
+    "budget_lines": 0,
+-   "budget_one_offs": 0,
++   "budget_one_offs": 1,
+    "budget_pins": 0,
+-   "budget_plans": 0,
++   "budget_plans": 1,
+  }
+
+ ❯ tests/budget-b6/import.test.ts:231:28
+    229|     expect(result.output).toContain("Transakcja nie została zatwierdzo…
+    230|     expect(result.output).not.toMatch(/SECRET_|600000000000000/);
+    231|     expect(await counts()).toEqual(before);
+       |                            ^
+    232|     observations.push(`Late failure: ${result.output.trim()}`);
+    233|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

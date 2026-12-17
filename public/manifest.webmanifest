@@ -1,0 +1,16 @@
+{
+  "name": "FinHub",
+  "short_name": "FinHub",
+  "description": "Finanse domowe",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ea",
+  "theme_color": "#f6f3ea",
+  "icons": [
+    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon", "sizes": "512x512", "type": "image/png" }
+  ]
+}

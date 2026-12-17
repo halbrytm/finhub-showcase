@@ -1,0 +1,100 @@
+[WebServer] (node:97150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97177) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97181) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97182) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97185) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97189) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:97277) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit-iphone] › tests/e2e/home.spec.ts:248:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.7s)
+  ✘  2 [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens (277ms)
+(node:97292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers (1.7s)
+
+
+  1) [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+
+    PostgresError: BU009: an item needs at least one payment
+
+       at _support/audit-f3-f11-f27.ts:39
+
+      37 | }
+      38 |
+        at ErrorResponse (/path/to/finhub/node_modules/postgres/src/connection.js:815:30)
+        at handle (/path/to/finhub/node_modules/postgres/src/connection.js:489:6)
+        at Socket.data (/path/to/finhub/node_modules/postgres/src/connection.js:324:9)
+        at cachedError (/path/to/finhub/node_modules/postgres/src/query.js:170:23)
+        at Query (/path/to/finhub/node_modules/postgres/src/query.js:36:24)
+        at sql (/path/to/finhub/node_modules/postgres/src/index.js:112:11)
+        at seedAuditAmounts (/path/to/finhub/tests/e2e/_support/audit-f3-f11-f27.ts:39:27)
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers 
+
+    PostgresError: BU009: an item needs at least one payment
+
+       at _support/audit-f3-f11-f27.ts:39
+
+      37 | }
+      38 |
+        at ErrorResponse (/path/to/finhub/node_modules/postgres/src/connection.js:815:30)
+        at handle (/path/to/finhub/node_modules/postgres/src/connection.js:489:6)
+        at Socket.data (/path/to/finhub/node_modules/postgres/src/connection.js:324:9)
+        at cachedError (/path/to/finhub/node_modules/postgres/src/query.js:170:23)
+        at Query (/path/to/finhub/node_modules/postgres/src/query.js:36:24)
+        at sql (/path/to/finhub/node_modules/postgres/src/index.js:112:11)
+        at seedAuditAmounts (/path/to/finhub/tests/e2e/_support/audit-f3-f11-f27.ts:39:27)
+
+    Error Context: test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/error-context.md
+
+    Error Context: test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+    [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers 
+  1 passed (39.5s)

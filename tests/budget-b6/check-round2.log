@@ -1,0 +1,194 @@
+
+> finhub@0.1.0 check
+> npm run typecheck && npm run lint && npm run test
+
+
+> finhub@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> finhub@0.1.0 lint
+> eslint
+
+
+/path/to/finhub/tests/split-s2/figures.test.ts
+  156:88  warning  '_raw' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/budget-b6/pure.test.ts (72 tests | 4 failed) 10ms
+     × requires separator row to obey the header's pipe mode too (0) 2ms
+     × requires separator row to obey the header's pipe mode too (1) 0ms
+     × requires separator row to obey the header's pipe mode too (2) 0ms
+     × requires separator row to obey the header's pipe mode too (3) 0ms
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+{"scenario":"no-plan","requests":5,"rounds":1,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":1}}
+{"scenario":"draft-empty","requests":9,"rounds":2,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":1,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1}}
+{"scenario":"approved-edited","requests":14,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_baseline":1,"budget_pins":1,"budget_item_payments":1,"budget_item_refunds":1}}
+{"scenario":"foreign-year-pins","requests":15,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_pins":2,"budget_one_offs":1,"budget_item_payments":1,"budget_item_refunds":1}}
+{"scenario":"conditional-second-level","requests":17,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"member_profiles":1,"transaction_cleared":1,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_pins":2,"budget_one_offs":1,"budget_item_payments":1,"budget_item_refunds":1}}
+{"scenario":"1005-transactions-101-items-cross-chunk-split","requests":40,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":4,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_pins":13,"budget_one_offs":11,"budget_item_payments":2,"budget_item_refunds":2}}
+{"scenario":"1001-progress-rows","requests":19,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":3,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_pins":3,"budget_one_offs":1,"budget_item_payments":2,"budget_item_refunds":2}}
+{"scenario":"1004-baseline-sources","requests":16,"rounds":5,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_baseline":2,"budget_pins":1,"budget_item_payments":2,"budget_item_refunds":1}}
+{"scenario":"paired-booked-pin","requests":16,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"transaction_pairs":1,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_pins":2,"budget_one_offs":1,"budget_item_payments":1,"budget_item_refunds":1}}
+Home: gate 2 calls; data 20 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Więcej: gate 2 calls; data 14 calls / 2 rounds
+1: GET user | GET member_profiles | GET manual_items | GET bank_connections | GET sync_runs | GET backups | GET categories | GET merchant_categories | GET merchant_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances
+Miesiąc open: gate 2 calls; data 17 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Miesiąc closed: gate 2 calls; data 21 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared
+Transakcje chronologicznie: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions | GET transaction_cleared
+Transakcje chronologicznie search: gate 2 calls; data 14 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+Transakcje kategorie: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kategorie search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje one-month: gate 2 calls; data 15 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+details: gate 2 calls; data 10 calls / 2 rounds
+1: GET categories | GET transactions | GET accounts | GET categories | GET transactions
+2: GET user | GET activity_log | POST transaction_cleared | GET member_profiles | GET transaction_split_parts
+Transakcje changed-after-close (dependency exception): gate 2 calls; data 16 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET closed_months | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared | GET transactions | GET transactions
+3: GET transactions
+Transakcje gaps (dependency exception): gate 2 calls; data 19 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET pairing_settings | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET member_profiles | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+3: GET transactions
+Miesiąc pairing enabled: gate 2 calls; data 26 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+Home 105 new: gate 2 calls; data 21 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared | GET transaction_cleared
+Transakcje 105 new one-month: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transaction_cleared | GET transactions
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (0)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (1)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (2)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (3)
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/budget-b6/pure.test.ts:157:8
+    155|     const body = head.startsWith("|") ? `| ${data} |` : data;
+    156|     expect(() => parseImport(`Prose\n${head}\n${separator}\n${body}`, …
+    157|       .toThrow(/Wiersz 3: wiersz niezgodny z nagłówkiem tabeli/);
+       |        ^
+    158|   });
+    159| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed | 242 passed (243)
+      Tests  4 failed | 4133 passed | 1 skipped (4138)
+   Start at  14:20:40
+   Duration  236.83s (transform 1.66s, setup 0ms, import 5.63s, tests 216.05s, environment 9ms)
+

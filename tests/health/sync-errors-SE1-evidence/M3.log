@@ -1,0 +1,225 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 25 failed) 36ms
+     × 2026-11-06 7:00 scheduled only from slot through 4:59.999 4ms
+     × 2026-11-06 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-11-06 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 20:00 scheduled only from slot through 4:59.999 0ms
+     × N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change) 1ms
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 0ms
+     × manual success of the part ends its N even if a different part still fails 0ms
+     × within one tier transactions outrank a balance with a longer streak 1ms
+     × same-tier same-kind uses longest streak, then account-id order, never input order 0ms
+     × case 2: page 1 stored at 20:00 is not arrival; next morning second failure 1ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-11-06 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-11-06 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-11-06 20:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-07-06 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-07-06 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-07-06 20:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-28 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-28 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-28 20:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-29 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-29 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-03-29 20:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-24 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-24 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-24 20:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-25 7:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-25 13:00 scheduled only from slot through 4:59.999
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 scheduled runs — Warsaw, half-open five-minute window, DST > 2026-10-25 20:00 scheduled only from slot through 4:59.999
+AssertionError: expected [ false, false, false, false ] to deeply equal [ false, true, true, false ]
+
+- Expected
++ Received
+
+  [
+    false,
+-   true,
+-   true,
++   false,
++   false,
+    false,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:79:86
+     77|       it(`${day} ${h}:00 scheduled only from slot through 4:59.999`, (…
+     78|         const slot = ms(`${day}T${String(h).padStart(2, "0")}:00:00${o…
+     79|         expect([-1, 0, 299_999, 300_000].map(delta => isScheduledRun(s…
+       |                                                                                      ^
+     80|       });
+     81|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change)
+AssertionError: expected 'Bank zgłosił błąd. Kolejna próba dziś…' to be 'Bank zgłosił błąd, 2. nieudana próba …' // Object.is equality
+
+Expected: "Bank zgłosił błąd, 2. nieudana próba z rzędu. Kolejna próba dziś o 20:00. Nic nie musisz robić."
+Received: "Bank zgłosił błąd. Kolejna próba dziś o 20:00. Nic nie musisz robić."
+
+ ❯ tests/health/sync-errors-SE1.test.ts:283:125
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/health/sync-errors-SE1.test.ts:288:51
+    286|   it("manual failures add no N, budget skips neither add nor end it; u…
+    287|     const runs = [run(PREV), bad(CURRENT), bad(at("2026-11-06", "07:15…
+    288|     expect(banner(runs, { now: evening }).streak).toBe(2);
+       |                                                   ^
+    289|     expect(evaluate([...runs].reverse(), { now: evening })).toEqual(ev…
+    290|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > manual success of the part ends its N even if a different part still fails
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/health/sync-errors-SE1.test.ts:293:122
+    291|   it("manual success of the part ends its N even if a different part s…
+    292|     const partial = run(at("2026-11-06", "12:00:00"), [failure("a", "b…
+    293|     expect(banner([run(PREV), bad(CURRENT), partial, bad(t13)], { now:…
+       |                                                                                                                          ^
+    294|   });
+    295|   it("first ever manual failure is N=0, but still a failure banner", (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > within one tier transactions outrank a balance with a longer streak
+AssertionError: expected [ { kind: 'transactions', …(1) }, +0 ] to deeply equal [ { kind: 'transactions', …(1) }, 1 ]
+
+- Expected
++ Received
+
+  [
+    {
+      "accountId": "b",
+      "kind": "transactions",
+    },
+-   1,
++   0,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:309:36
+    307|   it("within one tier transactions outrank a balance with a longer str…
+    308|     const b = banner([run(PREV), run(CURRENT, [failure("a", "balance")…
+    309|     expect([b.headline, b.streak]).toEqual([{ kind: "transactions", ac…
+       |                                    ^
+    310|   });
+    311|   it("same-tier same-kind uses longest streak, then account-id order, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > same-tier same-kind uses longest streak, then account-id order, never input order
+AssertionError: expected [ 'a', +0, 'P1' ] to deeply equal [ 'b', 2, 'P2' ]
+
+- Expected
++ Received
+
+  [
+-   "b",
+-   2,
+-   "P2",
++   "a",
++   0,
++   "P1",
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:313:56
+    311|   it("same-tier same-kind uses longest streak, then account-id order, …
+    312|     const b = banner([run(PREV), bad(CURRENT), run(t13, [failure("a", …
+    313|     expect([b.headline?.accountId, b.streak, b.cause]).toEqual(["b", 2…
+       |                                                        ^
+    314|     const tie = banner([run(PREV), run(CURRENT, [failure("b", "transac…
+    315|     expect([tie.headline?.accountId, tie.cause]).toEqual(["a", "P1"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 2: page 1 stored at 20:00 is not arrival; next morning second failure
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Bank zgłosił błąd, 2. nieudana próba z rzędu. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
++   "detail": "Bank zgłosił błąd. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
+    "title": "Lazur · karta: brak nowych transakcji od wczoraj od 13:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:394:74
+    392|     });
+    393|     runs.push(run(t07, [failure("b", "transactions", "http_400")]));
+    394|     expect(banner(runs, { now: new Date("2026-10-15T07:30:00+02:00") }…
+       |                                                                          ^
+    395|       title: "Lazur · karta: brak nowych transakcji od wczoraj od 13:0…
+    396|       detail: "Bank zgłosił błąd, 2. nieudana próba z rzędu. Kolejna p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 3: third scheduled failure and Orbita P7 exact wording
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Bank nie odpowiedział, 3. nieudana próba z rzędu. Kolejna próba jutro o 7:00. Zgłoś do sprawdzenia.",
++   "detail": "Bank nie odpowiedział. Kolejna próba jutro o 7:00. Nic nie musisz robić.",
+    "title": "Lazur: brak nowych danych od wczoraj od 20:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:403:139
+    401|     const now = new Date(at("2026-11-07", "20:30:00"));
+    402|     const allFail = (t: string) => run(t, accounts.flatMap(a => [failu…
+    403|     expect(banner([run(at("2026-11-06", "20:00:00")), ...["07", "13", …
+       |                                                                                                                                           ^
+    404|       title: "Lazur: brak nowych danych od wczoraj od 20:00",
+    405|       detail: "Bank nie odpowiedział, 3. nieudana próba z rzędu. Kolej…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 109 passed (134)
+   Start at  13:41:34
+   Duration  211ms (transform 61ms, setup 0ms, import 85ms, tests 36ms, environment 0ms)
+

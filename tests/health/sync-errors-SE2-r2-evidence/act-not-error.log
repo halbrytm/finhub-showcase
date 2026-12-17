@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-r2-mutations-vhxfrfxl
+
+ ❯ tests/usage/sync-errors-SE2.test.ts (7 tests | 1 failed) 5ms
+   × failure banner, including act=true, sends exactly one sync_failed while shown 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/usage/sync-errors-SE2.test.ts > failure banner, including act=true, sends exactly one sync_failed while shown
+AssertionError: expected [] to deeply equal [ [ 'error_shown', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "error_shown",
+-     {
+-       "kind": "sync_failed",
+-       "screen": "/",
+-     },
+-   ],
+- ]
++ []
+
+ ❯ tests/usage/sync-errors-SE2.test.ts:39:18
+     37|   render([sync('failure',act)]);
+     38|   render([sync('failure',act)]); // fresh props, same visible error
+     39|   expect(sent()).toEqual([['error_shown',{screen:'/',kind:'sync_failed…
+       |                  ^
+     40|   expect(sanitize('error_shown',sent()[0]![1])).toEqual({screen:'/',ki…
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed | 47 skipped (57)
+   Start at  14:49:58
+   Duration  418ms (transform 95ms, setup 0ms, import 288ms, tests 8ms, environment 0ms)
+

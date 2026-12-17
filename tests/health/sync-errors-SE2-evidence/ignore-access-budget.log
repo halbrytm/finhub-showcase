@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 1 failed) 1590ms
+     × AC12,32: budget-skipped last run, 48-hour reads and strict next access at tomorrow 13:00 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC12,32: budget-skipped last run, 48-hour reads and strict next access at tomorrow 13:00
+AssertionError: expected [ [ …(2) ] ] to deeply equal [ [ …(2) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "Lazur: brak nowych danych od dziś od 16:00",
+-     "Dzienny limit zapytań do banku wyczerpany. Kolejna próba jutro o 13:00. Nic nie musisz robić.",
++     "Dzienny limit zapytań do banku wyczerpany. Kolejna próba jutro o 7:00. Nic nie musisz robić.",
+    ],
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:76:45
+     74|     for (const t of ['07:00:10', '13:00:10', '14:00:00', '16:00:00']) …
+     75|     await screenRun(sql, at('2026-11-06', '20:00:00'), [{ connection_i…
+     76|     expect((await banners()).map(twoLines)).toEqual([['Lazur: brak now…
+       |                                             ^
+     77|     const d = await loadConnectionsData();
+     78|     expect(syncCardStateOf(d.health, d.sync)).toEqual({ text: 'Ostatni…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 57 passed (58)
+   Start at  14:40:15
+   Duration  2.05s (transform 120ms, setup 0ms, import 332ms, tests 1.60s, environment 0ms)
+

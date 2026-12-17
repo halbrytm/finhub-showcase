@@ -1,0 +1,62 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 2 failed) 34ms
+     × oldest covered missing balance sets title even if a different part is headline 3ms
+     × P7 balance outranks P2 transactions and supplies both title and detail 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > oldest covered missing balance sets title even if a different part is headline
+AssertionError: expected 'a' to be 'b' // Object.is equality
+
+Expected: "b"
+Received: "a"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:241:35
+    239|     const old = at("2026-11-05", "13:00:00");
+    240|     const b = banner([run(old), run(PREV, [failure("a", "balance")]), …
+    241|     expect(b.headline?.accountId).toBe("b");
+       |                                   ^
+    242|     expect(b.title).toBe("Lazur: salda nieaktualne od wczoraj od 13:00…
+    243|     expect(b.whenMs).toBe(ms(old));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > P7 balance outranks P2 transactions and supplies both title and detail
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+-   "Nieznany błąd. Kolejna próba dziś o 13:00. Zgłoś do sprawdzenia.",
++   "Lazur: brak nowych transakcji z jednego konta od wczoraj od 20:00",
++   "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
+    {
+-     "accountId": "b",
+-     "kind": "balance",
++     "accountId": "a",
++     "kind": "transactions",
+    },
+-   "http_418",
++   "network_error",
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:301:53
+    299|   it("P7 balance outranks P2 transactions and supplies both title and …
+    300|     const b = banner([run(PREV), run(CURRENT, [failure("a", "transacti…
+    301|     expect([b.title, b.detail, b.headline, b.code]).toEqual([
+       |                                                     ^
+    302|       "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+    303|       "Nieznany błąd. Kolejna próba dziś o 13:00. Zgłoś do sprawdzenia…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 132 passed (134)
+   Start at  13:41:35
+   Duration  193ms (transform 64ms, setup 0ms, import 90ms, tests 34ms, environment 0ms)
+

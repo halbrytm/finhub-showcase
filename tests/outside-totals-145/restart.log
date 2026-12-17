@@ -1,0 +1,11 @@
+
+> finhub@0.1.0 db:restart
+> supabase stop && supabase start
+
+{"project_id_filter":"FinHubClaude","backup":true,"message":"Stopped supabase local development setup."}
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Starting database from backup...
+[Local Supabase status fields omitted; contains generated test credentials.]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

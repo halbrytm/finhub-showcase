@@ -1,0 +1,104 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 7 failed) 33ms
+     × oldest covered missing balance sets title even if a different part is headline 3ms
+     × http_401 => P7 and exact wording 0ms
+     × http_403 => P7 and exact wording 0ms
+     × http_418 => P7 and exact wording 0ms
+     × http_499 => P7 and exact wording 0ms
+     × P7 balance outranks P2 transactions and supplies both title and detail 1ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > oldest covered missing balance sets title even if a different part is headline
+AssertionError: expected 'a' to be 'b' // Object.is equality
+
+Expected: "b"
+Received: "a"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:241:35
+    239|     const old = at("2026-11-05", "13:00:00");
+    240|     const b = banner([run(old), run(PREV, [failure("a", "balance")]), …
+    241|     expect(b.headline?.accountId).toBe("b");
+       |                                   ^
+    242|     expect(b.title).toBe("Lazur: salda nieaktualne od wczoraj od 13:00…
+    243|     expect(b.whenMs).toBe(ms(old));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.4–4.5 / AC6,9 — whole-code causes and exact tiers > http_401 => P7 and exact wording
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.4–4.5 / AC6,9 — whole-code causes and exact tiers > http_403 => P7 and exact wording
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.4–4.5 / AC6,9 — whole-code causes and exact tiers > http_418 => P7 and exact wording
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.4–4.5 / AC6,9 — whole-code causes and exact tiers > http_499 => P7 and exact wording
+AssertionError: expected 'P1' to be 'P7' // Object.is equality
+
+Expected: "P7"
+Received: "P1"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:264:20
+    262|   it.each(causeCases)("%s => %s and exact wording", (code, cause, text…
+    263|     const actual = syncCauseOf(code);
+    264|     expect(actual).toBe(cause);
+       |                    ^
+    265|     expect(SYNC_CAUSE_TEXT[actual]).toBe(text);
+    266|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > P7 balance outranks P2 transactions and supplies both title and detail
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+-   "Nieznany błąd. Kolejna próba dziś o 13:00. Zgłoś do sprawdzenia.",
++   "Lazur: brak nowych transakcji z jednego konta od wczoraj od 20:00",
++   "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
+    {
+-     "accountId": "b",
+-     "kind": "balance",
++     "accountId": "a",
++     "kind": "transactions",
+    },
+-   "http_418",
++   "network_error",
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:301:53
+    299|   it("P7 balance outranks P2 transactions and supplies both title and …
+    300|     const b = banner([run(PREV), run(CURRENT, [failure("a", "transacti…
+    301|     expect([b.title, b.detail, b.headline, b.code]).toEqual([
+       |                                                     ^
+    302|       "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+    303|       "Nieznany błąd. Kolejna próba dziś o 13:00. Zgłoś do sprawdzenia…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 3: third scheduled failure and Orbita P7 exact wording
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Nieznany błąd. Kolejna próba jutro o 7:00. Zgłoś do sprawdzenia.",
++   "detail": "Bank zgłosił błąd. Kolejna próba jutro o 7:00. Nic nie musisz robić.",
+    "title": "Orbita: brak nowych transakcji od dziś od 13:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:407:213
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 127 passed (134)
+   Start at  13:41:37
+   Duration  187ms (transform 58ms, setup 0ms, import 83ms, tests 33ms, environment 0ms)
+

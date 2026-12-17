@@ -1,0 +1,183 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 5 failed) 32ms
+     × a http_429 on account 2 balances fails both its unreached transactions and account 3 3ms
+     × a time_budget on account 2 balances fails both its unreached transactions and account 3 0ms
+     × per-connection catch only fails unreached parts 0ms
+     × several failures name the first cause; several stoppers propagate the first 0ms
+     × case 6: 429 on account 2 balances; unreached transactions are the headline 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > a http_429 on account 2 balances fails both its unreached transactions and account 3
+AssertionError: expected { …(3) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -5,22 +5,10 @@
+    ],
+    "balance:b": [
+      false,
+      "http_429",
+    ],
+-   "balance:c": [
+-     false,
+-     "http_429",
+-   ],
+    "transactions:a": [
+      true,
+      null,
+-   ],
+-   "transactions:b": [
+-     false,
+-     "http_429",
+-   ],
+-   "transactions:c": [
+-     false,
+-     "http_429",
+    ],
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:111:80
+    109|   });
+    110|   it.each(["http_429", "time_budget"])("a %s on account 2 balances fai…
+    111|     expect(parts(run(CURRENT, [failure("b", "balance", code)], ["a"]),…
+       |                                                                                ^
+    112|       "transactions:a": [true, null], "balance:a": [true, null],
+    113|       "transactions:b": [false, code], "balance:b": [false, code],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > a time_budget on account 2 balances fails both its unreached transactions and account 3
+AssertionError: expected { …(3) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -5,22 +5,10 @@
+    ],
+    "balance:b": [
+      false,
+      "time_budget",
+    ],
+-   "balance:c": [
+-     false,
+-     "time_budget",
+-   ],
+    "transactions:a": [
+      true,
+      null,
+-   ],
+-   "transactions:b": [
+-     false,
+-     "time_budget",
+-   ],
+-   "transactions:c": [
+-     false,
+-     "time_budget",
+    ],
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:111:80
+    109|   });
+    110|   it.each(["http_429", "time_budget"])("a %s on account 2 balances fai…
+    111|     expect(parts(run(CURRENT, [failure("b", "balance", code)], ["a"]),…
+       |                                                                                ^
+    112|       "transactions:a": [true, null], "balance:a": [true, null],
+    113|       "transactions:b": [false, code], "balance:b": [false, code],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > per-connection catch only fails unreached parts
+AssertionError: expected { …(2) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "balance:a": [
+      true,
+      null,
+    ],
+-   "balance:b": [
+-     false,
+-     "unexpected_error",
+-   ],
+    "transactions:a": [
+      true,
+      null,
+-   ],
+-   "transactions:b": [
+-     false,
+-     "unexpected_error",
+    ],
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:119:15
+    117|   it("per-connection catch only fails unreached parts", () => {
+    118|     const p = parts(run(CURRENT, [{ endpoint: "unknown", error_code: "…
+    119|     expect(p).toEqual({ "transactions:a": [true, null], "balance:a": […
+       |               ^
+    120|       "transactions:b": [false, "unexpected_error"], "balance:b": [fal…
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > several failures name the first cause; several stoppers propagate the first
+AssertionError: expected undefined to deeply equal [ false, 'http_429' ]
+
+- Expected:
+[
+  false,
+  "http_429",
+]
+
++ Received:
+undefined
+
+ ❯ tests/health/sync-errors-SE1.test.ts:126:33
+    124|       failure("a", "holds", "http_429"), { endpoint: "unknown", error_…
+    125|     expect(p["transactions:a"]).toEqual([false, "network_error"]);
+    126|     expect(p["transactions:b"]).toEqual([false, "http_429"]);
+       |                                 ^
+    127|   });
+    128|   it("an account not present in the run is ignored without a stopper (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 6: 429 on account 2 balances; unreached transactions are the headline
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(3) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "detail": "Dzienny limit zapytań do banku wyczerpany. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
+    "headline": {
+      "accountId": "b",
+-     "kind": "transactions",
++     "kind": "balance",
+    },
+-   "title": "Lazur · karta: brak nowych transakcji od wczoraj od 20:00",
++   "title": "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:424:93
+    422|   });
+    423|   it("case 6: 429 on account 2 balances; unreached transactions are th…
+    424|     expect(banner([run(PREV), run(CURRENT, [failure("b", "balance", "h…
+       |                                                                                             ^
+    425|       title: "Lazur · karta: brak nowych transakcji od wczoraj od 20:0…
+    426|       detail: "Dzienny limit zapytań do banku wyczerpany. Kolejna prób…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 129 passed (134)
+   Start at  13:41:34
+   Duration  190ms (transform 61ms, setup 0ms, import 86ms, tests 32ms, environment 0ms)
+

@@ -1,0 +1,40 @@
+/* The category screen (`src/components/category-drawer/sheet.tsx`) is drawn in the document's own flow;
+   while it is open the page behind it, the tab bar with it, and the selection bars are hidden but
+   stay mounted, so the list keeps its state. */
+html[data-category-screen] [data-app-shell],
+html[data-category-screen] [data-selection-bar],
+html[data-category-screen] [data-selection-actions] {
+  display: none;
+}
+
+/*
+ * The category screen's row-dependent part (#119: the remember toggle, the bulk overwrite warning and
+ * „Pokaż zaznaczone"): its room is held from the first paint and it fades in when it arrives, so
+ * nothing under a finger moves. `.room-text` draws the words it holds room for as generated content —
+ * laid out like the real text, never in the document's text, and invisible with its holder — so the
+ * room is the real line count at the real width. No placeholder shapes: the room is empty. A part
+ * that arrives hidden gives its room back on a quiet screen (`components/category-drawer/room.tsx`).
+ */
+.room-text::before {
+  content: attr(data-room);
+}
+
+.arrive {
+  animation: arrive 150ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive {
+    animation: none;
+  }
+}
+

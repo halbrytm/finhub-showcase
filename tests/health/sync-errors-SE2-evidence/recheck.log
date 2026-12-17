@@ -1,0 +1,78 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run tests/import-history/import-categories.test.ts tests/health tests/home tests/speed-114
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+Home: gate 2 calls; data 22 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET accounts | GET connection_accesses | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Więcej: gate 2 calls; data 17 calls / 2 rounds
+1: GET user | GET member_profiles | GET manual_items | GET budget_plans | GET bank_connections | GET sync_runs | GET accounts | GET connection_accesses | GET backups | GET categories | GET merchant_categories | GET merchant_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances
+Miesiąc open: gate 2 calls; data 17 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Miesiąc closed: gate 2 calls; data 21 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared
+Transakcje chronologicznie: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions | GET transaction_cleared
+Transakcje chronologicznie search: gate 2 calls; data 14 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+Transakcje kategorie: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kategorie search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje one-month: gate 2 calls; data 15 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+details: gate 2 calls; data 13 calls / 2 rounds
+1: GET categories | GET transactions | GET accounts | GET categories | GET transactions
+2: GET user | GET activity_log | GET budget_plans | GET budget_pins | GET budget_one_offs | POST transaction_cleared | GET member_profiles | GET transaction_split_parts
+Transakcje changed-after-close (dependency exception): gate 2 calls; data 16 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET closed_months | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared | GET transactions | GET transactions
+3: GET transactions
+Transakcje gaps (dependency exception): gate 2 calls; data 20 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET pairing_settings | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET member_profiles | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET categories | GET transaction_cleared
+3: GET transactions
+Miesiąc pairing enabled: gate 2 calls; data 27 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET categories | GET transaction_cleared
+Home 105 new: gate 2 calls; data 23 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET accounts | GET connection_accesses | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared | GET transaction_cleared
+Transakcje 105 new one-month: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transaction_cleared | GET transactions
+
+ Test Files  17 passed (17)
+      Tests  952 passed (952)
+   Start at  14:32:09
+   Duration  22.97s (transform 906ms, setup 0ms, import 1.20s, tests 20.56s, environment 1ms)
+

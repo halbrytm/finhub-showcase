@@ -1,0 +1,1453 @@
+Verification report — #114, package 1 task 1a
+Implementation checked: 6ed132d. No implementation files changed by verifier.
+
+Blocking findings
+1. Home with >100 new candidates uses four post-gate rounds, not three.
+2. One-month Transakcje with >100 new candidates uses three, not two.
+   Both are caused by sequential independent 100-id transaction_cleared chunks:
+   src/lib/seen/state.ts:51–60. URL-size limits require chunking, not sequential execution.
+   These fixtures have fewer than 1000 rows; the Miesiac paging exception does not apply.
+3. Changed-after-close Transakcje uses four rounds rather than the claimed three:
+   closed_months -> closer profile -> activity/insert reads and stream reads -> day-total reads.
+   src/lib/month-lock/closed.ts:42–58 waits for the closer's display name before exposing closedAt;
+   src/lib/transakcje/stream.ts:275–282 inherits that delay. The display name is not a real
+   dependency of determining month scope or changed ids, so it does not justify an exception.
+
+Measurement methodology and limits
+- Actual five page functions, real local member session and real PostgREST/GoTrue responses.
+- Fetch start/end recording with a 30ms collection window that releases parallel real responses
+  together. This prevents unrelated endpoint-latency skew from inventing additional waves.
+- Gate measured separately: both fetches start before either returns; two calls / one round.
+- Calls answered without fetch do not enter the trace. No same-filter household reads repeated;
+  projection differences are ignored when comparing filters, distinct paging windows retained.
+- Plain supabase-js has extra getUser network calls relative to the SSR client's auth memo.
+  These are recorded, not concealed. This measures loader dependencies, not a complete RSC render
+  or production performance. Raw RSC security is checked separately in browser tests.
+- The production baseline counts/timings were not independently reproducible within the no-real-data
+  constraint. Current local counts below are independently measured, not copied from /cto.
+- Preview speed (AC5) is deliberately not measured: the brief assigns it to /cto after a yes.
+
+New tests
+- tests/speed-114/gate.test.ts: real gate with controlled auth/membership outcomes, every app
+  page/layout/action module, five data routes, login pages and non-member sign-out route.
+- tests/speed-114/outputs.test.ts: fixed seeded expected outputs, not comparison with main.
+- tests/speed-114/rounds.test.ts: real page calls, all sorts/search/one-month, open/closed month,
+  pairing enabled, nonempty gaps, >100 new candidates and write/read order.
+- tests/e2e/auth.spec.ts: one additional raw-RSC denial test in the existing auth spec.
+
+Adversarial cases
+- Anonymous, aal1 code/enrolment, aal2 outsider, revoked-but-membership-accepted, GoTrue 503:
+  gate refuses; household reads/writes do not start. Pending gate does not speculate data.
+- Membership error before aal1 result: code redirect wins; aal2 membership outage throws.
+- Home calls open_app once; no transaction fetch starts before it resolves; rows arriving during
+  its wait or after both transaction snapshots are not lost on the applicable next opening.
+- Broader cleared lookup retains only filtered new ids and respects member-specific clears.
+- Empty, archived and 14-entry manual histories: expected empty retention, archive exclusion,
+  bounded 12 records, date order and authors preserved.
+- Expired bank accounts remain choices; upload lookup narrows to connection-less savings only.
+- 105 additional new rows expose independent cleared chunks being serial (failing assertions kept).
+- Nonempty gaps expose the real setting/accounts -> gap calculation -> day-total dependency.
+- React cache scope checked against installed Next documentation:
+  node_modules/next/dist/docs/01-app/02-guides/caching-without-cache-components.md:266–271
+  says one render pass. SharedReads/once state is allocated per invocation, not module-wide.
+  Separate HTTP requests after sign-out are additionally exercised; a plain Vitest call cannot
+  establish Next's action/render cache dispatcher semantics by itself.
+
+Mutations (copies outside repository; original implementation untouched)
+- Membership-first gate: overlap assertion and aal1-membership-error assertion fail.
+- Serial session-then-membership gate: overlap assertion fails.
+- Membership-only gate: GoTrue-503 assertion fails because the gate resolves.
+- Double open_app: two exact-once assertions fail (2 versus 1).
+- Return unfiltered freshAll ids: changed-filter fixed expected newIds assertion fails.
+- Drop uploaded account kind/connection narrowing: witnessed account_uploads filter contains bank id.
+- Disable once memoization: same-filter duplicate assertion catches accounts, categories,
+  member_seen and member_profiles reads.
+
+Unrequested work and explicitly allowed deviations
+- No SQL, dependency, service-role implementation client, proxy or client-component change.
+- Speculative member_profiles/getUser in manual loading, accounts when pairing is off and broader
+  cleared lookups are extra calls disclosed in the brief; fixed outputs preserve their narrowing.
+- Details now clears after visible-row read even if a later read errors. This IS owner-visible on
+  revisit (the row is no longer new), not literally "no visible effect". The brief explicitly allows
+  it, so it is not treated as an implementation violation of its stated exception.
+- Home health starts beside open_app; no transaction read starts there before open_app.
+- An unrelated design-only commit appeared during verification; git diff 6ed132d -- src supabase
+  package.json remained empty. It is not attributed to this implementation.
+
+Verifier harness corrections (not implementation findings)
+- Initial tests needed local-Docker permission; initial added gate variable name failed Next lint.
+- An added bank-account upload fixture was invalid: guard_account_upload applies to every role.
+  The invalid insert was removed, not an expected-output assertion. A valid real-fetch filter
+  assertion was added instead and catches the narrowing mutation. All original test cases and
+  output assertions remain. The final run, not that fixture error, is the acceptance evidence.
+
+Cleanup
+- New Vitest suites restore public-table snapshots and delete invented auth users.
+- Existing browser suite's teardown resets only the local stack to migration baseline and removes
+  generated session files. No real data/credentials, real bank API, or production stack accessed.
+
+Additional validation finding
+- Final complete npm run check reported an uncaught ENOENT in the existing production-backup PB8
+  test watcher, tests/production-backup.test.ts:624. Its temporary-file read can race removal/rename
+  after directory enumeration. All its test assertions passed, but the uncaught exception still
+  makes the complete run non-green. The standalone file subsequently passed all 32 tests. This
+  finding is retained, not silently erased by the standalone recheck; no backup files were edited.
+- Raw-RSC test initially omitted Next 16.3's `_rsc` header-hash parameter. That generated same-path
+  normalization redirects, not auth-gate results. Source at node_modules/next/dist/server/base-server.js
+  1253–1285 proved why; adding the required empty hash makes the request protocol-valid. The no-data
+  and exact auth-path assertions were never loosened. Earlier diagnostics and final output follow.
+
+Measured post-gate counts (calls / rounds)
+Home ordinary                           18 / 3
+Home 105 additional new rows            19 / 4  FAIL: target 3
+Wiecej                                 14 / 2
+Miesiac open                           15 / 2
+Miesiac closed                         19 / 3
+Miesiac with pairing enabled            24 / 3
+Transakcje sorts/search/one-month        10–14 / 2
+Transakcje nonempty gaps                17 / 3  named real gap/day-total dependency
+Transakcje changed-after-close          16 / 4  FAIL: asserted exception ceiling 3
+Transakcje 105 additional one-month new  14 / 3  FAIL: target 2
+details, including clear write           8 / 2
+The gate: 2 calls / 1 round, confirmed actual fetch overlap.
+
+Criterion verdicts
+| Criterion | Verdict | Evidence / qualification |
+| AC1 | not satisfied as a complete validation criterion | Nine fixed-output tests pass; no content regression found. The final full-suite run is not green because of the additional uncaught backup-watcher exception. Final production-build WebKit suites: 95 passed, 1 pre-existing skipped. |
+| AC2 | not satisfied | Three retained failing assertions in rounds.test.ts (changed mode, dense Home, dense one-month list); no forced data dependency justifies their surplus rounds. |
+| AC3 | not testable as written in its universal redirect clause | The same task forbids changing established routes/login behavior, but data routes return 401/403 and anonymous /login renders; they cannot all perform the page redirects literally demanded. Established security behavior passes 240 gate/caller tests and raw RSC denial checks. No household read/write starts before successful gate; GoTrue 503 throws. |
+| AC4 | satisfied | First four outputs.test.ts tests and measured Home ordering: open_app once, returned baseline used, no transaction read before completion, concurrent arrivals retained. New remains new until clear/later successful sync as published section 6.2 requires, not merely until the next navigation. |
+AC5 is assigned to /cto, not marked satisfied or measured by this verifier.
+
+Verbatim command outputs follow. Failed preliminary harness runs are retained after final evidence.
+
+
+=== FINAL npm run check (exit 1) ===
+
+> finhub@0.1.0 check
+> npm run typecheck && npm run lint && npm run test
+
+
+> finhub@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> finhub@0.1.0 lint
+> eslint
+
+
+/path/to/finhub/tests/split-s2/figures.test.ts
+  156:88  warning  '_raw' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /path/to/finhub
+
+Home: gate 2 calls; data 18 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Więcej: gate 2 calls; data 14 calls / 2 rounds
+1: GET user | GET member_profiles | GET manual_items | GET bank_connections | GET sync_runs | GET backups | GET categories | GET merchant_categories | GET merchant_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances
+Miesiąc open: gate 2 calls; data 15 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Miesiąc closed: gate 2 calls; data 19 calls / 3 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET user | GET member_profiles | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+3: GET transactions | GET activity_log
+Transakcje chronologicznie: gate 2 calls; data 14 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions | GET transaction_cleared
+Transakcje chronologicznie search: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+Transakcje kategorie: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kategorie search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje one-month: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+details: gate 2 calls; data 8 calls / 2 rounds
+1: GET accounts | GET categories | GET transactions
+2: GET user | GET activity_log | POST transaction_cleared | GET member_profiles | GET transaction_split_parts
+Transakcje changed-after-close (dependency exception): gate 2 calls; data 16 calls / 4 rounds
+1: GET accounts | GET categories | GET member_seen | GET closed_months | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+3: GET transactions | GET activity_log | GET transactions | GET transactions
+4: GET transactions
+Transakcje gaps (dependency exception): gate 2 calls; data 17 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET pairing_settings | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET member_profiles | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+3: GET transactions
+Miesiąc pairing enabled: gate 2 calls; data 24 calls / 3 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET user | GET member_profiles | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+3: GET transactions | GET activity_log
+Home 105 new: gate 2 calls; data 19 calls / 4 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+4: GET transaction_cleared
+Transakcje 105 new one-month: gate 2 calls; data 14 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+3: GET transaction_cleared
+ ❯ tests/speed-114/rounds.test.ts (20 tests | 3 failed) 3471ms
+     × changed-after-close: measures the named closure → change ids → filtered stream dependency 170ms
+     × Home with 105 new rows has no extra serial dependency between independent cleared-id chunks 177ms
+     × Transakcje 105 new one-month rows has no extra serial dependency between independent cleared-id chunks 138ms
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > changed-after-close: measures the named closure → change ids → filtered stream dependency
+AssertionError: Transakcje changed-after-close (dependency exception): data-call rounds: expected 4 to be less than or equal to 3
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:182:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > Home with 105 new rows has no extra serial dependency between independent cleared-id chunks
+AssertionError: Home 105 new: data-call rounds: expected 4 to be less than or equal to 3
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:205:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > Transakcje 105 new one-month rows has no extra serial dependency between independent cleared-id chunks
+AssertionError: Transakcje 105 new one-month: data-call rounds: expected 3 to be less than or equal to 2
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:210:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, open '/var/folders/r6/vl1kllz137jf0f_jqzmq760c0000gn/T/finhub-production-backup-atomic-x9PhhF/destination with spaces/.tmp-4305fe144596ae11.sql.gz.age'
+ ❯ Object.openSync node:fs:621:18
+ ❯ readFileSync node:fs:487:35
+ ❯ Timeout._onTimeout tests/production-backup.test.ts:624:23
+    622|       for (const name of readdirSync(found.backupDir)) {
+    623|         const path = join(found.backupDir, name);
+    624|         const bytes = readFileSync(path);
+       |                       ^
+    625|         if (bytes.includes(Buffer.from(INVENTED_ROW_VALUE)) || bytes.i…
+    626|           plaintextObservedOnDisk = true;
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: '/var/folders/r6/vl1kllz137jf0f_jqzmq760c0000gn/T/finhub-production-backup-atomic-x9PhhF/destination with spaces/.tmp-4305fe144596ae11.sql.gz.age' }
+This error originated in "tests/production-backup.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "never exposes an unreadable final-named file while encryption is still writing". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 194 passed (195)
+      Tests  3 failed | 2851 passed | 1 skipped (2855)
+     Errors  1 error
+   Start at  23:17:01
+   Duration  172.56s (transform 1.07s, setup 0ms, import 3.99s, tests 156.08s, environment 7ms)
+
+
+=== FIXED OUTPUTS npm test -- speed-114/outputs (exit 0) ===
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run speed-114/outputs
+
+
+ RUN  v4.1.11 /path/to/finhub
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:15:54
+   Duration  2.13s (transform 100ms, setup 0ms, import 143ms, tests 1.93s, environment 0ms)
+
+
+=== GATE npx vitest run tests/speed-114/gate.test.ts (exit 0) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+
+ Test Files  1 passed (1)
+      Tests  240 passed (240)
+   Start at  23:14:10
+   Duration  585ms (transform 381ms, setup 0ms, import 50ms, tests 472ms, environment 0ms)
+
+
+=== UNRELATED WATCHER recheck npx vitest run tests/production-backup.test.ts (exit 0) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  23:23:43
+   Duration  3.71s (transform 25ms, setup 0ms, import 38ms, tests 3.61s, environment 0ms)
+
+
+=== FINAL SCREEN E2E (exit 0): npx playwright test tests/e2e/auth.spec.ts tests/e2e/home.spec.ts tests/e2e/home-cards-frame.spec.ts tests/e2e/miesiac.spec.ts tests/e2e/wiecej.spec.ts tests/e2e/transakcje.spec.ts tests/e2e/details.spec.ts ===
+[WebServer] (node:35457) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35490) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35491) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 96 tests using 1 worker
+
+(node:35577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit-iphone] › tests/e2e/auth.spec.ts:19:1 › AC1: signed-out pages, nested and lookalike paths show only the login, never household data (743ms)
+  ✓   2 [webkit-iphone] › tests/e2e/auth.spec.ts:29:1 › AC3: password reaches the code, not data; short, long and non-numeric codes never unlock; the code opens Home; /login at aal2 returns Home (1.2s)
+  ✓   3 [webkit-iphone] › tests/e2e/auth.spec.ts:60:1 › AC3a: enrolment exposes URI, copyable secret and QR, but only its first code opens the app (1.3s)
+  ✓   4 [webkit-iphone] › tests/e2e/auth.spec.ts:89:1 › AC4: a non-member sees the refusal, never data, and keeps no server-side session (701ms)
+  ✓   5 [webkit-iphone] › tests/e2e/auth.spec.ts:98:1 › AC5: copied device cookies reopen without login, but logout invalidates them (1.3s)
+  ✓   6 [webkit-iphone] › tests/e2e/auth.spec.ts:120:1 › adversarial: a member visiting the non-member sign-out URL stays signed in (835ms)
+  ✓   7 [webkit-iphone] › tests/e2e/auth.spec.ts:128:1 › adversarial: deleting the GoTrue session before JWT expiry returns login, not data (737ms)
+  ✓   8 [webkit-iphone] › tests/e2e/auth.spec.ts:237:1 › cookies: password, aal2 and sign-out writes carry the flags, the browser cannot read them, and no session-bearing or action response may be stored (922ms)
+  ✓   9 [webkit-iphone] › tests/e2e/auth.spec.ts:274:1 › cookies: forwarded HTTPS makes password, aal2, refresh and sign-out writes Secure; a refresh after an expired token writes the same flags over HTTP (1.5s)
+  ✓  10 [webkit-iphone] › tests/e2e/auth.spec.ts:357:1 › access: anon, a member at aal1 and an aal2 non-member get no page and no route handler; a member's malformed or unknown ids are refused (3.1s)
+  ✓  11 [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies (1.0s)
+  ✓  12 [webkit-iphone] › tests/e2e/details.spec.ts:23:1 › details AC21: Home, Transakcje and Miesiąc rows open details, a badge opens the drawer, and back keeps the origin and its month (1.1s)
+  ✓  13 [webkit-iphone] › tests/e2e/details.spec.ts:51:1 › details AC25/AC26: the Ignoruj switch takes the row out of the totals and back; a closed month's row keeps it enabled (soft close) (834ms)
+  ✓  14 [webkit-iphone] › tests/e2e/details.spec.ts:77:1 › details §9/holds AC13/AC12: malformed, absent, paired and expired ids are not found; a pending hold shows its line, fully on screen; booked rows have none; back stays local (962ms)
+  ✓  15 [webkit-iphone] › tests/e2e/details.spec.ts:141:1 › comment AC9–AC12: no „Edytuj”, an empty card reads „Dodaj komentarz”; a tap opens the field focused with counter and buttons; Zapisz saves and names author and time (503ms)
+  ✓  16 [webkit-iphone] › tests/e2e/details.spec.ts:162:1 › comment AC14: over 500 characters the counter is red and Zapisz is off; nothing is saved (298ms)
+  ✓  17 [webkit-iphone] › tests/e2e/details.spec.ts:179:1 › comment AC15: Anuluj, leaving by address and leaving by client Back all discard the draft and keep the stored comment (795ms)
+  ✓  18 [webkit-iphone] › tests/e2e/details.spec.ts:204:1 › comment C2 (§4.4): with the field open, „Zapisz” and „Anuluj” are inside the viewport and above the tab bar (291ms)
+  ✓  19 [webkit-iphone] › tests/e2e/details.spec.ts:227:1 › comments AC17/S3/AC2: Home and Transakcje show the first line; the last editor is named to both members; a comment clears only its writer's highlight (1.4s)
+  ✓  20 [webkit-iphone] › tests/e2e/details.spec.ts:276:1 › comments phone fit: with a short viewport the field and Zapisz stay visible and the page body is pinned (332ms)
+  ✓  21 [webkit-iphone] › tests/e2e/details.spec.ts:305:1 › opening AC20/AC21: a row opened from Transakcje, Home or Miesiąc keeps its paint until details replace it, clears for the opener only, comes back by client Back without a reload, and stays cleared on every later list; the untouched row and the other member keep theirs (2.0s)
+  ✓  22 [webkit-iphone] › tests/e2e/details.spec.ts:375:1 › opening S5: lists, hovered rows, Podziel/Połącz and their Back links, and a paired partner's link do not clear before an explicit open; the tap does (4.4s)
+  ✓  23 [webkit-iphone] › tests/e2e/home-cards-frame.spec.ts:11:1 › home cards #88: header icon, short bar, tight rows, as frame E5 (301ms)
+  ✓  24 [webkit-iphone] › tests/e2e/home.spec.ts:28:1 › seen: a direct Transakcje visit does not open the app; Home, returning to the foreground and Odśwież do (561ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  25 [webkit-iphone] › tests/e2e/home.spec.ts:46:1 › highlight: a pick, a bulk pick and an own-transfer mark clear only the editor's new rows, at once, after Cofnij and after reload (4.1s)
+  ✓  26 [webkit-iphone] › tests/e2e/home.spec.ts:104:1 › days: Dziś above the 852 pt fold, every day of the week in full, only earlier new rows behind the button, and Odśwież reads without a sync (496ms)
+  ✓  27 [webkit-iphone] › tests/e2e/home.spec.ts:147:1 › banners: a red banner has no dismiss; a consent banner dismissed at its level stays away until a worse level, and a renewal does not bring it back (1.2s)
+  ✓  28 [webkit-iphone] › tests/e2e/home.spec.ts:193:1 › #52: Home's bulk pick sends the months of the rows it holds and writes only the selected new rows; select-all on a day with none uncategorised adds nothing; Transakcje sends the selected rows’ months (4.1s)
+  ✓  29 [webkit-iphone] › tests/e2e/miesiac.spec.ts:72:1 › AC6: one switcher shares its month through both tabs; forward is disabled on the current month, whose link opens its uncategorised rows (683ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  30 [webkit-iphone] › tests/e2e/miesiac.spec.ts:101:1 › AC33/AC7/AC38: a complete past month closes in one tap, records who and when, shows closed on both tabs, and the unlock sheet's Anuluj keeps it closed while Odblokuj opens it (820ms)
+  ✓  31 [webkit-iphone] › tests/e2e/miesiac.spec.ts:145:1 › AC34: closing a month with gaps asks first and names exactly what is missing; Anuluj writes nothing; Zamknij mimo to closes (580ms)
+  ✓  32 [webkit-iphone] › tests/e2e/miesiac.spec.ts:169:1 › soft close AC6–AC9/AC12: the closed line names who, the change count opens exactly the changed rows, the filter clears, re-closing recounts, and the unlock sheet says what it does (706ms)
+  ✓  33 [webkit-iphone] › tests/e2e/miesiac.spec.ts:209:1 › past open month: a four-row preview, an overflow link to the filtered list, and a pick from the preview updates count and list (680ms)
+  ✓  34 [webkit-iphone] › tests/e2e/miesiac.spec.ts:247:1 › #95 AC1: the title left and the switcher right on one row, the period beneath (244ms)
+  ✓  35 [webkit-iphone] › tests/e2e/miesiac.spec.ts:258:1 › #95 AC2–AC7: Pozostałe expands in order without navigating, with chevrons and two ways to fold, figures and bar unchanged; a member line opens the month's filtered list (761ms)
+  ✓  36 [webkit-iphone] › tests/e2e/miesiac.spec.ts:303:1 › #95 AC8: entry, reload, tab re-entry and both directions of month switching start collapsed (863ms)
+  ✓  37 [webkit-iphone] › tests/e2e/miesiac.spec.ts:343:1 › pressed: Miesiąc's lines get an 8 px rounded #EFEBDF layer that moves nothing; tab bar, month arrows, filter button, a Więcej row, a transaction row and its badge press #EFEBDF; an accent button #185A4A, a disabled one nothing (1.9s)
+  ✓  38 [webkit-iphone] › tests/e2e/transakcje.spec.ts:67:1 › AC8–AC14: bounded month, resolved dates, search, filters, uncategorised count and nets (2.0s)
+  ✓  39 [webkit-iphone] › tests/e2e/transakcje.spec.ts:119:1 › AC17: three keyset pages, ties at both boundaries, and an insert above the cursor (698ms)
+  ✓  40 [webkit-iphone] › tests/e2e/transakcje.spec.ts:158:1 › AC9/AC13: both views list the same filtered rows and address-based sorting preserves the URL state (616ms)
+  ✓  41 [webkit-iphone] › tests/e2e/transakcje.spec.ts:193:1 › gestures AC15/AC16: right opens that row's category, left that row's empty comment, on a bank, a pending hold and a cash row (689ms)
+  ✓  42 [webkit-iphone] › tests/e2e/transakcje.spec.ts:214:1 › gestures AC15/AC16/edge: short and edge right swipes open nothing; in a closed month a right swipe opens the drawer (soft close) and a left the comment (647ms)
+  ✓  43 [webkit-iphone] › tests/e2e/transakcje.spec.ts:234:1 › gestures regression: badge tap, long-press selection and vertical drag remain distinct from swipes (1.4s)
+  ✓  44 [webkit-iphone] › tests/e2e/transakcje.spec.ts:263:1 › bulk AC27/AC21/AC26/AC28: long-press selection, overwrite warning, no memory by default, selected rows only, own-transfer mark, one Cofnij each (3.1s)
+  ✓  45 [webkit-iphone] › tests/e2e/transakcje.spec.ts:342:1 › selection: all uncategorised reaches beyond page one under a filter, and a changed address ends the selection (3.9s)
+  ✓  46 [webkit-iphone] › tests/e2e/transakcje.spec.ts:376:1 › #50: an own-transfer pick and back update a page-2 day net without losing pages or scroll; another member's edit follows on render (5.5s)
+  ✓  47 [webkit-iphone] › tests/e2e/transakcje.spec.ts:414:1 › #51: Transakcje and Home show the other member's later category; an immediate Cofnij restores screen and database (7.2s)
+  ✓  48 [webkit-iphone] › tests/e2e/transakcje.spec.ts:460:1 › #51 round 2: a picked new row stays cleared across renders while an untouched new row stays new (740ms)
+  ✓  49 [webkit-iphone] › tests/e2e/transakcje.spec.ts:523:1 › holds AC11: a pending hold's amount is in secondary ink with an hourglass beneath and screen-reader text, otherwise drawn as its booked twin, in the list, the by-category view and Miesiąc's preview (425ms)
+3b WebKit prepend delta px: 0.5 overflow-anchor support: true
+  ✓  50 [webkit-iphone] › tests/e2e/transakcje.spec.ts:602:3 › 3b held stream › AC2: prepend preserves visible anchor within 1 px, reaches today in order and stops requesting (1.2s)
+  ✓  51 [webkit-iphone] › tests/e2e/transakcje.spec.ts:634:3 › 3b held stream › empty opening automatically loads newer rows and never draws an empty state (716ms)
+  ✓  52 [webkit-iphone] › tests/e2e/transakcje.spec.ts:642:3 › 3b held stream › AC1: scrolling down crosses both month boundaries without a tap (779ms)
+  ✓  53 [webkit-iphone] › tests/e2e/transakcje.spec.ts:649:3 › 3b held stream › §4.1/AC34: older row pick never flashes back; other member wins after refresh; whole-day net changes (6.0s)
+  ✓  54 [webkit-iphone] › tests/e2e/transakcje.spec.ts:698:3 › 3b held stream › §4.1: a comment changed by the other member replaces my standing comment after the next refresh (2.0s)
+  ✓  55 [webkit-iphone] › tests/e2e/transakcje.spec.ts:726:3 › 3b held stream › failed re-read preserves rows and standing patch silently; the next render retries (1.4s)
+AC31 second hold events: [
+  {
+    type: 'pointerdown',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 2377,
+    top: 182.5,
+    scrollY: 0
+  },
+  {
+    type: 'pointerup',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 3267,
+    top: 182.5,
+    scrollY: 0
+  }
+]
+  ✓  56 [webkit-iphone] › tests/e2e/transakcje.spec.ts:746:3 › 3b held stream › AC31: select-all includes unseen months; manual selection spans months; address resets selection (5.2s)
+  ✓  57 [webkit-iphone] › tests/e2e/transakcje.spec.ts:786:3 › 3b held stream › Miesiąc select-all is bounded despite uncategorised rows in other months (1.7s)
+  ✓  58 [webkit-iphone] › tests/e2e/transakcje.spec.ts:801:3 › 3b held stream › cash added by another session enters held range on refresh without a jump or restart (1.9s)
+  -  59 [webkit-iphone] › tests/e2e/transakcje.spec.ts:839:8 › 3b held stream › cash edit inside held range returns without restarting at the opening page
+  ✓  60 [webkit-iphone] › tests/e2e/transakcje.spec.ts:905:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  61 [webkit-iphone] › tests/e2e/transakcje.spec.ts:929:3 › list 4 stream screen › AC4: next and previous jump from the followed middle month, push history; boundaries disable arrows; empty target follows actual rows (1.3s)
+  ✓  62 [webkit-iphone] › tests/e2e/transakcje.spec.ts:960:3 › list 4 stream screen › AC5/AC6/AC7: one name-only header per paged month; whole-day net across page split; no account strip and account remains (1.0s)
+  ✓  63 [webkit-iphone] › tests/e2e/transakcje.spec.ts:981:3 › list 4 stream screen › AC5/AC30: one-month category sort has its month header and banner directly beneath it (646ms)
+  ✓  64 [webkit-iphone] › tests/e2e/transakcje.spec.ts:989:3 › list 4 stream screen › AC27/AC29: Miesiąc category link is bounded; arrows keep category and switch only the month (988ms)
+  ✓  65 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1013:3 › list 4 stream screen › AC30/AC35: two closed banners belong under their headers; unlock sheet and action name banner month even while switcher names another (1.4s)
+[WebServer] ⨯ Error: transactions: deadlock detected
+[WebServer]     at <unknown> (.next/server/chunks/[root-of-the-server]__1gsv1xo._.js:1:2825)
+[WebServer]     at async w (.next/server/chunks/[root-of-the-server]__1gsv1xo._.js:1:3100)
+[WebServer]     at async x (.next/server/chunks/[root-of-the-server]__1gsv1xo._.js:1:6652)
+[WebServer]     at async s (.next/server/chunks/_0mh2wwr._.js:1:1459)
+[WebServer]     at async Z (.next/server/chunks/_0mh2wwr._.js:1:4580)
+  ✓  66 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1046:3 › list 4 stream screen › AC36 refresh: rewritten month keeps selection, picks, comment and every painted scroll position; genuine top stays top (3.9s)
+  ✓  67 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1113:3 › list 5 header and search display › AC8/AC9: top header replaces chips totals toggle; opaque pinned bar returns to full header and follows at its bottom (1.1s)
+  ✓  68 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1147:3 › list 5 header and search display › AC10: both counters count filters not search/sort/range; repeated accounts count as one (1.0s)
+  ✓  69 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1163:3 › list 5 header and search display › AC24 display: all-history line covers unloaded matches; month sums, no day lines, row dates; clear removes q only (1.2s)
+  ✓  70 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1191:3 › list 5 header and search display › §4.9 pressed: filter, clear and compact arrows paint without moving (823ms)
+  ✓  71 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1214:3 › list 5 header and search display › AC24 display: one-month locative, currency dash, no-match zero; typing waits then replaces address (886ms)
+  ✓  72 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1277:3 › list-6 filters flow › AC11 current address populates every section; static route and no tabs (584ms)
+  ✓  73 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1292:37 › list-6 filters flow › AC12 several filters apply across months using Pokaż wyniki (733ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  74 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1292:37 › list-6 filters flow › AC12 several filters apply across months using browser Back (719ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  75 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1308:3 › list-6 filters flow › AC18 clear stays on screen, resets all filters but preserves sort and search (589ms)
+  ✓  76 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1324:3 › list-6 filters flow › AC20/AC21 sort sheet chooses largest first in the selected month only (773ms)
+  ✓  77 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1342:3 › list-6 filters flow › AC22/AC23 picker search, eight tiles, groups and two-category OR; no write requests (899ms)
+  ✓  78 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1362:38 › list-6 filters flow › picker browser Back preserves new selection (692ms)
+  ✓  79 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1362:38 › list-6 filters flow › picker browser Back preserves cleared selection (680ms)
+  ✓  80 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1374:3 › list-6 filters flow › reload keeps pending amount; browser Back applies it; invalid and reversed ranges (952ms)
+  ✓  81 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1392:3 › list-6 filters flow › inactive category is first, selected, and can be removed (721ms)
+  ✓  82 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1402:3 › list-6 filters flow › AC28 switches changed/gaps off and returns to the stream (754ms)
+  ✓  83 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1416:3 › list-6 filters flow › direct filters URL with clean storage pushes the list (439ms)
+  ✓  84 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1426:3 › list-6 filters flow › typed identical pending URL must not reuse a stale list origin (835ms)
+  ✓  85 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1437:3 › list-6 filters flow › typed different URL discards abandoned filters (833ms)
+  ✓  86 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1447:3 › list-6 filters flow › stale picker hand-back must not overwrite a different typed filters URL (307ms)
+  ✓  87 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1459:3 › list-6 filters flow › §4.9 category search field has a pressed state (679ms)
+  ✓  88 [webkit-iphone] › tests/e2e/wiecej.spec.ts:21:1 › AC13: Więcej shows healthy banks, today's backup, the signed-in member by name, the household when set, and the job-4 links; the other member sees their own name (528ms)
+[WebServer] category add failed FH001
+[WebServer] category add failed FH002
+[WebServer] category add failed FH003
+  ✓  89 [webkit-iphone] › tests/e2e/wiecej.spec.ts:70:1 › Kategorie AC1/AC2/AC18: add names three distinct failures, offers Inne, then the category appears in the list and the drawer in its group's colour (1.1s)
+[WebServer] category rename failed FH001
+  ✓  90 [webkit-iphone] › tests/e2e/wiecej.spec.ts:107:1 › Kategorie AC2/AC3/AC6/AC7: a rename shows on the row, the drawer and Miesiąc; retiring leaves the old transactions their badge but the picker without it; restoring brings it back (1.9s)
+  ✓  91 [webkit-iphone] › tests/e2e/wiecej.spec.ts:153:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu (4.1s)
+  ✓  92 [webkit-iphone] › tests/e2e/wiecej.spec.ts:216:1 › Sprzedawcy AC9/§4.2/§9/AC17: one row per pair and per settings-only merchant, counts that ignore paired and expired holds, name and kind from the latest visible row, texts, order, and chips that count what they show (883ms)
+  ✓  93 [webkit-iphone] › tests/e2e/wiecej.spec.ts:321:1 › Sprzedawcy AC10/AC11/AC14: change a merchant's category and turn always-ask on and off through the sheet; forget a pair and a settings-only row (1.4s)
+  ✓  94 [webkit-iphone] › tests/e2e/wiecej.spec.ts:375:1 › Połączenia AC10: a renewal box with the four steps verbatim and the command for the card's own bank, which Kopiuj copies (294ms)
+  ✓  95 [webkit-iphone] › tests/e2e/wiecej.spec.ts:428:1 › manual balances › manual AC2/AC3/AC6/AC7/AC14/AC23: Więcej creates an item in each group, refuses bad names, and Home shows it in a row that is not a control (2.4s)
+  ✓  96 [webkit-iphone] › tests/e2e/wiecej.spec.ts:468:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation (2.7s)
+
+  1 skipped
+  95 passed (2.8m)
+
+=== LOCAL CLEANUP CONFIRMATION (exit 0) ===
+ auth_users | transactions | member_seen | transaction_cleared | activity_log 
+------------+--------------+-------------+---------------------+--------------
+          0 |            0 |           0 |                   0 |            0
+(1 row)
+
+
+=== MUTATION membership-first: FINHUB_114_GATE_COPY=/tmp/finhub-114-member-first.ts npx vitest run tests/speed-114/gate.test.ts -t 'fast membership|GoTrue 5xx|both gate' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+(node:9973) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 3)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/speed-114/gate.test.ts (216 tests | 2 failed | 213 skipped) 5ms
+   × AC2 starts both gate questions before either completes 3ms
+   × a fast membership failure cannot outrank an aal1 redirect 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/gate.test.ts > AC2 starts both gate questions before either completes
+AssertionError: expected [ 'is_household_member' ] to deeply equal [ 'is_household_member', 'auth-start' ]
+
+- Expected
++ Received
+
+  [
+    "is_household_member",
+-   "auth-start",
+  ]
+
+ ❯ tests/speed-114/gate.test.ts:61:23
+     59|   const result = requireMember();
+     60|   await tick();
+     61|   expect(state.calls).toEqual(['is_household_member', 'auth-start']);
+       |                       ^
+     62|   auth.resolve(); member.resolve(); await result;
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/speed-114/gate.test.ts > a fast membership failure cannot outrank an aal1 redirect
+AssertionError: expected [Function] to throw error including 'redirect:/login/kod' but got 'invented PostgREST failure'
+
+Expected: "redirect:/login/kod"
+Received: "invented PostgREST failure"
+
+ ❯ tests/speed-114/gate.test.ts:67:65
+     65|   state.level = 'aal1'; state.memberError = Error('invented PostgREST …
+     66|   const auth = deferred(); state.authWait = auth.promise;
+     67|   const result = requireMember(); const checked = expect(result).rejec…
+       |                                                                 ^
+     68|   await tick(); auth.resolve(); await checked;
+     69| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+AssertionError: expected [Function] to throw error including 'redirect:/login/kod' but got 'invented PostgREST failure'
+ ❯ _Assertion.__VITEST_REJECTS__ node_modules/@vitest/expect/dist/index.js:1747:17
+ ❯ _Assertion.propertyGetter node_modules/chai/index.js:1570:27
+ ❯ Object.proxyGetter [as get] node_modules/chai/index.js:1659:22
+ ❯ tests/speed-114/gate.test.ts:67:65
+     65|   state.level = 'aal1'; state.memberError = Error('invented PostgREST …
+     66|   const auth = deferred(); state.authWait = auth.promise;
+     67|   const result = requireMember(); const checked = expect(result).rejec…
+       |                                                                 ^
+     68|   await tick(); auth.resolve(); await checked;
+     69| });
+ ❯ node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+ ❯ node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+ ❯ node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+ ❯ runWithCancel node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10
+
+This error originated in "tests/speed-114/gate.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "a fast membership failure cannot outrank an aal1 redirect". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 213 skipped (216)
+     Errors  1 error
+   Start at  23:09:27
+   Duration  112ms (transform 20ms, setup 0ms, import 44ms, tests 5ms, environment 0ms)
+
+
+=== MUTATION serial gate: FINHUB_114_GATE_COPY=/tmp/finhub-114-serial.ts npx vitest run tests/speed-114/gate.test.ts -t 'both gate' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+ ❯ tests/speed-114/gate.test.ts (216 tests | 1 failed | 215 skipped) 3ms
+   × AC2 starts both gate questions before either completes 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/gate.test.ts > AC2 starts both gate questions before either completes
+AssertionError: expected [ 'auth-start' ] to deeply equal [ 'is_household_member', 'auth-start' ]
+
+- Expected
++ Received
+
+  [
+-   "is_household_member",
+    "auth-start",
+  ]
+
+ ❯ tests/speed-114/gate.test.ts:61:23
+     59|   const result = requireMember();
+     60|   await tick();
+     61|   expect(state.calls).toEqual(['is_household_member', 'auth-start']);
+       |                       ^
+     62|   auth.resolve(); member.resolve(); await result;
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 215 skipped (216)
+   Start at  23:09:28
+   Duration  107ms (transform 20ms, setup 0ms, import 45ms, tests 3ms, environment 0ms)
+
+
+=== MUTATION membership-only: FINHUB_114_GATE_COPY=/tmp/finhub-114-no-gotrue.ts npx vitest run tests/speed-114/gate.test.ts -t 'GoTrue 5xx' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+ ❯ tests/speed-114/gate.test.ts (216 tests | 1 failed | 215 skipped) 3ms
+   × a GoTrue 5xx throws the outage even when membership succeeds 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/gate.test.ts > a GoTrue 5xx throws the outage even when membership succeeds
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/speed-114/gate.test.ts:72:32
+     70| it('a GoTrue 5xx throws the outage even when membership succeeds', asy…
+     71|   state.authError = { name: 'AuthRetryableFetchError', status: 503 };
+     72|   await expect(requireMember()).rejects.toBe(state.authError);
+       |                                ^
+     73| });
+     74| it('membership outage after aal2 throws instead of signing out', async…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 215 skipped (216)
+   Start at  23:09:28
+   Duration  106ms (transform 20ms, setup 0ms, import 45ms, tests 3ms, environment 0ms)
+
+
+=== MUTATION double-open: FINHUB_114_HOME_COPY=/tmp/finhub-114-double-open.ts npx vitest run tests/speed-114/outputs.test.ts -t 'first opening calls|starts no transaction' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+ ❯ tests/speed-114/outputs.test.ts (9 tests | 2 failed | 7 skipped) 1144ms
+     × first opening calls open_app exactly once and does not mark existing rows new 160ms
+     × starts no transaction request before open_app finishes; a row arriving during that wait is not lost or duplicated 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/outputs.test.ts > #114 AC4 — Home's open_app dependency and preserved new rule > first opening calls open_app exactly once and does not mark existing rows new
+AssertionError: expected [ '/rest/v1/rpc/open_app', …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/speed-114/outputs.test.ts:80:68
+     78|     expect(home.recent.map((row) => row.id)).toEqual([id]);
+     79|     expect(home.data.newIds).toEqual([]);
+     80|     expect(calls.filter((path) => path.endsWith("/rpc/open_app"))).toH…
+       |                                                                    ^
+     81|     expect((await sql`select user_id from public.member_seen where use…
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/speed-114/outputs.test.ts > #114 AC4 — Home's open_app dependency and preserved new rule > starts no transaction request before open_app finishes; a row arriving during that wait is not lost or duplicated
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/speed-114/outputs.test.ts:116:22
+    114|     const home = await loadHome();
+    115|     expect(earlyReads).toEqual([]);
+    116|     expect(openings).toBe(1);
+       |                      ^
+    117|     expect(home.data.newIds).toEqual([inserted]);
+    118|     expect(home.earlierNew.map((row) => row.id)).toEqual([inserted]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 skipped (9)
+   Start at  23:16:26
+   Duration  1.35s (transform 100ms, setup 0ms, import 143ms, tests 1.14s, environment 0ms)
+
+
+=== MUTATION unfiltered-new: FINHUB_114_DATA_COPY=/tmp/finhub-114-unfiltered-new.ts npx vitest run tests/speed-114/outputs.test.ts -t 'changed/gap filters' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+ ❯ tests/speed-114/outputs.test.ts (9 tests | 1 failed | 8 skipped) 1011ms
+     × changed/gap filters cannot leak new ids from broader cleared lookups or share clears across members 137ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/outputs.test.ts > #114 AC1 — manual histories and independent expected figures > changed/gap filters cannot leak new ids from broader cleared lookups or share clears across members
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "6ce3e9fb-d550-4403-84b1-dbbf8c31d697",
++   "dcbf934a-d936-4c6f-a613-837a75146c3b",
+  ]
+
+ ❯ tests/speed-114/outputs.test.ts:222:29
+    220|     const filtered = await loadMonth(previous, { changedAfterClose: tr…
+    221|     expect(filtered.rows.map((row) => row.id)).toEqual([cleared, kept]…
+    222|     expect(filtered.newIds).toEqual([kept]);
+       |                             ^
+    223|     expect(filtered.newIds).not.toContain(outside);
+    224|     const gaps = await loadMonth(previous, { gapsOnly: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  23:16:28
+   Duration  1.23s (transform 103ms, setup 0ms, import 148ms, tests 1.01s, environment 0ms)
+
+
+=== MUTATION upload narrowing removed: FINHUB_114_HOME_COPY=/tmp/finhub-114-home-upload-copy.ts npx vitest run tests/speed-114/outputs.test.ts -t 'merged accounts' (exit 1) ===
+
+ RUN  v4.1.11 /path/to/finhub
+
+ ❯ tests/speed-114/outputs.test.ts (9 tests | 1 failed | 8 skipped) 1017ms
+     × Home's merged accounts keep expired bank choices but expose only uploaded savings accounts with history in the uploaded list 126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/outputs.test.ts > #114 AC1 — manual histories and independent expected figures > Home's merged accounts keep expired bank choices but expose only uploaded savings accounts with history in the uploaded list
+AssertionError: expected 'in.(6a77928d-1372-4f59-a1de-026c0bed2…' not to contain '6a77928d-1372-4f59-a1de-026c0bed2f3e'
+
+Expected: "6a77928d-1372-4f59-a1de-026c0bed2f3e"
+Received: "in.(6a77928d-1372-4f59-a1de-026c0bed2f3e,80802c09-06f7-480b-9217-d69c12230576,3f317b24-b736-46b9-a85f-05f94bf3b9ee)"
+
+ ❯ tests/speed-114/outputs.test.ts:258:34
+    256|     expect(await loadUploadedAccounts(member.client)).toEqual(expected…
+    257|     expect(uploadFilters).toHaveLength(1);
+    258|     expect(uploadFilters[0]).not.toContain(bank.accountId);
+       |                                  ^
+    259|     expect(uploadFilters[0]).toContain(uploaded!.id);
+    260|     expect(uploadFilters[0]).toContain(empty!.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  23:16:29
+   Duration  1.23s (transform 100ms, setup 0ms, import 143ms, tests 1.02s, environment 0ms)
+
+
+=== MUTATION once disabled: npx vitest run --config /tmp/finhub114-round-mutation.x0jHwS/vitest.config.ts -t 'Transakcje explicit one-month' (exit 1) ===
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../../../private/tmp/finhub114-round-mutation.x0jHwS/vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /path/to/finhub
+
+Transakcje one-month: gate 2 calls; data 18 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET accounts | GET categories | GET closed_months | GET member_seen | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET transaction_cleared | GET member_profiles | GET user | GET transactions | GET member_profiles
+ ❯ tests/speed-114/rounds.test.ts (20 tests | 1 failed | 19 skipped) 1084ms
+     × Transakcje explicit one-month stays within 2 data rounds 136ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > Transakcje explicit one-month stays within 2 data rounds
+AssertionError: Transakcje one-month: duplicated reads: expected [ 'GET accounts', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "GET accounts",
++   "GET categories",
++   "GET member_seen",
++   "GET member_profiles",
++   "GET member_profiles",
++ ]
+
+ ❯ measure tests/speed-114/rounds.test.ts:128:62
+
+ ❯ tests/speed-114/rounds.test.ts:171:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  23:16:31
+   Duration  1.49s (transform 243ms, setup 0ms, import 339ms, tests 1.08s, environment 0ms)
+
+
+=== PRELIMINARY full check with invalid upload fixture (not final acceptance evidence) ===
+
+> finhub@0.1.0 check
+> npm run typecheck && npm run lint && npm run test
+
+
+> finhub@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> finhub@0.1.0 lint
+> eslint
+
+
+/path/to/finhub/tests/split-s2/figures.test.ts
+  156:88  warning  '_raw' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /path/to/finhub
+
+Home: gate 2 calls; data 18 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Więcej: gate 2 calls; data 14 calls / 2 rounds
+1: GET user | GET member_profiles | GET manual_items | GET bank_connections | GET sync_runs | GET backups | GET categories | GET merchant_categories | GET merchant_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances
+Miesiąc open: gate 2 calls; data 15 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Miesiąc closed: gate 2 calls; data 19 calls / 3 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET user | GET member_profiles | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+3: GET transactions | GET activity_log
+Transakcje chronologicznie: gate 2 calls; data 14 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions | GET transaction_cleared
+Transakcje chronologicznie search: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+Transakcje kategorie: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kategorie search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco: gate 2 calls; data 10 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco search: gate 2 calls; data 11 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje one-month: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+details: gate 2 calls; data 8 calls / 2 rounds
+1: GET accounts | GET categories | GET transactions
+2: GET user | GET activity_log | POST transaction_cleared | GET member_profiles | GET transaction_split_parts
+Transakcje changed-after-close (dependency exception): gate 2 calls; data 16 calls / 4 rounds
+1: GET accounts | GET categories | GET member_seen | GET closed_months | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+3: GET transactions | GET activity_log | GET transactions | GET transactions
+4: GET transactions
+Transakcje gaps (dependency exception): gate 2 calls; data 18 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET pairing_settings | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET member_profiles | GET transaction_cleared
+Miesiąc pairing enabled: gate 2 calls; data 24 calls / 3 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings
+2: GET user | GET member_profiles | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+3: GET transactions | GET activity_log
+Home 105 new: gate 2 calls; data 19 calls / 4 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+4: GET transaction_cleared
+Transakcje 105 new one-month: gate 2 calls; data 14 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+3: GET transaction_cleared
+ ❯ tests/speed-114/rounds.test.ts (20 tests | 3 failed) 3356ms
+     × changed-after-close: measures the named closure → change ids → filtered stream dependency 184ms
+     × Home with 105 new rows has no extra serial dependency between independent cleared-id chunks 184ms
+     × Transakcje 105 new one-month rows has no extra serial dependency between independent cleared-id chunks 146ms
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+ ❯ tests/speed-114/outputs.test.ts (9 tests | 1 failed) 1754ms
+     × Home's merged accounts keep expired bank choices but expose only uploaded savings accounts with history in the uploaded list 69ms
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.121.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speed-114/outputs.test.ts > #114 AC1 — manual histories and independent expected figures > Home's merged accounts keep expired bank choices but expose only uploaded savings accounts with history in the uploaded list
+PostgresError: account_uploads: the account is not an uploaded account
+ ❯ ErrorResponse node_modules/postgres/src/connection.js:815:30
+ ❯ handle node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError node_modules/postgres/src/query.js:170:23
+ ❯ new Query node_modules/postgres/src/query.js:36:24
+ ❯ sql node_modules/postgres/src/index.js:112:11
+ ❯ tests/speed-114/outputs.test.ts:243:14
+    241|     // Repair-role insertion is permitted by the schema. The original …
+    242|     // kind/connection predicate must still exclude this bank account …
+    243|     await sql`insert into public.account_uploads
+       |              ^
+    244|       (account_id, uploaded_by, uploaded_at, rows_added, rows_present,…
+    245|       values (${bank.accountId}, ${member.id}, ${uploadedAt}, 0, 0, ${…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > changed-after-close: measures the named closure → change ids → filtered stream dependency
+AssertionError: Transakcje changed-after-close (dependency exception): data-call rounds: expected 4 to be less than or equal to 3
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:182:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > Home with 105 new rows has no extra serial dependency between independent cleared-id chunks
+AssertionError: Home 105 new: data-call rounds: expected 4 to be less than or equal to 3
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:199:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/speed-114/rounds.test.ts > speed-114 AC2 — measured real page reads > Transakcje 105 new one-month rows has no extra serial dependency between independent cleared-id chunks
+AssertionError: Transakcje 105 new one-month: data-call rounds: expected 3 to be less than or equal to 2
+ ❯ measure tests/speed-114/rounds.test.ts:129:46
+
+ ❯ tests/speed-114/rounds.test.ts:204:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 193 passed (195)
+      Tests  4 failed | 2850 passed | 1 skipped (2855)
+   Start at  23:12:24
+   Duration  171.53s (transform 1.07s, setup 0ms, import 3.97s, tests 155.20s, environment 7ms)
+
+
+=== PRELIMINARY screen e2e before protocol-valid RSC fixture (not final acceptance evidence) ===
+[WebServer] (node:33306) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33349) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 96 tests using 1 worker
+
+(node:33430) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit-iphone] › tests/e2e/auth.spec.ts:19:1 › AC1: signed-out pages, nested and lookalike paths show only the login, never household data (934ms)
+  ✓   2 [webkit-iphone] › tests/e2e/auth.spec.ts:29:1 › AC3: password reaches the code, not data; short, long and non-numeric codes never unlock; the code opens Home; /login at aal2 returns Home (1.2s)
+  ✓   3 [webkit-iphone] › tests/e2e/auth.spec.ts:60:1 › AC3a: enrolment exposes URI, copyable secret and QR, but only its first code opens the app (1.3s)
+  ✓   4 [webkit-iphone] › tests/e2e/auth.spec.ts:89:1 › AC4: a non-member sees the refusal, never data, and keeps no server-side session (669ms)
+  ✓   5 [webkit-iphone] › tests/e2e/auth.spec.ts:98:1 › AC5: copied device cookies reopen without login, but logout invalidates them (1.5s)
+  ✓   6 [webkit-iphone] › tests/e2e/auth.spec.ts:120:1 › adversarial: a member visiting the non-member sign-out URL stays signed in (814ms)
+  ✓   7 [webkit-iphone] › tests/e2e/auth.spec.ts:128:1 › adversarial: deleting the GoTrue session before JWT expiry returns login, not data (710ms)
+  ✓   8 [webkit-iphone] › tests/e2e/auth.spec.ts:237:1 › cookies: password, aal2 and sign-out writes carry the flags, the browser cannot read them, and no session-bearing or action response may be stored (924ms)
+  ✓   9 [webkit-iphone] › tests/e2e/auth.spec.ts:274:1 › cookies: forwarded HTTPS makes password, aal2, refresh and sign-out writes Secure; a refresh after an expired token writes the same flags over HTTP (1.4s)
+  ✓  10 [webkit-iphone] › tests/e2e/auth.spec.ts:357:1 › access: anon, a member at aal1 and an aal2 non-member get no page and no route handler; a member's malformed or unknown ids are refused (3.2s)
+  ✘  11 [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies (716ms)
+(node:33487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [webkit-iphone] › tests/e2e/details.spec.ts:23:1 › details AC21: Home, Transakcje and Miesiąc rows open details, a badge opens the drawer, and back keeps the origin and its month (1.4s)
+  ✓  13 [webkit-iphone] › tests/e2e/details.spec.ts:51:1 › details AC25/AC26: the Ignoruj switch takes the row out of the totals and back; a closed month's row keeps it enabled (soft close) (932ms)
+  ✓  14 [webkit-iphone] › tests/e2e/details.spec.ts:77:1 › details §9/holds AC13/AC12: malformed, absent, paired and expired ids are not found; a pending hold shows its line, fully on screen; booked rows have none; back stays local (992ms)
+  ✓  15 [webkit-iphone] › tests/e2e/details.spec.ts:141:1 › comment AC9–AC12: no „Edytuj”, an empty card reads „Dodaj komentarz”; a tap opens the field focused with counter and buttons; Zapisz saves and names author and time (499ms)
+  ✓  16 [webkit-iphone] › tests/e2e/details.spec.ts:162:1 › comment AC14: over 500 characters the counter is red and Zapisz is off; nothing is saved (284ms)
+  ✓  17 [webkit-iphone] › tests/e2e/details.spec.ts:179:1 › comment AC15: Anuluj, leaving by address and leaving by client Back all discard the draft and keep the stored comment (851ms)
+  ✓  18 [webkit-iphone] › tests/e2e/details.spec.ts:204:1 › comment C2 (§4.4): with the field open, „Zapisz” and „Anuluj” are inside the viewport and above the tab bar (288ms)
+  ✓  19 [webkit-iphone] › tests/e2e/details.spec.ts:227:1 › comments AC17/S3/AC2: Home and Transakcje show the first line; the last editor is named to both members; a comment clears only its writer's highlight (1.5s)
+  ✓  20 [webkit-iphone] › tests/e2e/details.spec.ts:276:1 › comments phone fit: with a short viewport the field and Zapisz stay visible and the page body is pinned (329ms)
+  ✓  21 [webkit-iphone] › tests/e2e/details.spec.ts:305:1 › opening AC20/AC21: a row opened from Transakcje, Home or Miesiąc keeps its paint until details replace it, clears for the opener only, comes back by client Back without a reload, and stays cleared on every later list; the untouched row and the other member keep theirs (2.2s)
+  ✓  22 [webkit-iphone] › tests/e2e/details.spec.ts:375:1 › opening S5: lists, hovered rows, Podziel/Połącz and their Back links, and a paired partner's link do not clear before an explicit open; the tap does (4.3s)
+  ✓  23 [webkit-iphone] › tests/e2e/home-cards-frame.spec.ts:11:1 › home cards #88: header icon, short bar, tight rows, as frame E5 (295ms)
+  ✓  24 [webkit-iphone] › tests/e2e/home.spec.ts:28:1 › seen: a direct Transakcje visit does not open the app; Home, returning to the foreground and Odśwież do (574ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  25 [webkit-iphone] › tests/e2e/home.spec.ts:46:1 › highlight: a pick, a bulk pick and an own-transfer mark clear only the editor's new rows, at once, after Cofnij and after reload (4.2s)
+  ✓  26 [webkit-iphone] › tests/e2e/home.spec.ts:104:1 › days: Dziś above the 852 pt fold, every day of the week in full, only earlier new rows behind the button, and Odśwież reads without a sync (477ms)
+  ✓  27 [webkit-iphone] › tests/e2e/home.spec.ts:147:1 › banners: a red banner has no dismiss; a consent banner dismissed at its level stays away until a worse level, and a renewal does not bring it back (1.3s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  28 [webkit-iphone] › tests/e2e/home.spec.ts:193:1 › #52: Home's bulk pick sends the months of the rows it holds and writes only the selected new rows; select-all on a day with none uncategorised adds nothing; Transakcje sends the selected rows’ months (4.0s)
+  ✓  29 [webkit-iphone] › tests/e2e/miesiac.spec.ts:72:1 › AC6: one switcher shares its month through both tabs; forward is disabled on the current month, whose link opens its uncategorised rows (700ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  30 [webkit-iphone] › tests/e2e/miesiac.spec.ts:101:1 › AC33/AC7/AC38: a complete past month closes in one tap, records who and when, shows closed on both tabs, and the unlock sheet's Anuluj keeps it closed while Odblokuj opens it (821ms)
+  ✓  31 [webkit-iphone] › tests/e2e/miesiac.spec.ts:145:1 › AC34: closing a month with gaps asks first and names exactly what is missing; Anuluj writes nothing; Zamknij mimo to closes (492ms)
+  ✓  32 [webkit-iphone] › tests/e2e/miesiac.spec.ts:169:1 › soft close AC6–AC9/AC12: the closed line names who, the change count opens exactly the changed rows, the filter clears, re-closing recounts, and the unlock sheet says what it does (723ms)
+  ✓  33 [webkit-iphone] › tests/e2e/miesiac.spec.ts:209:1 › past open month: a four-row preview, an overflow link to the filtered list, and a pick from the preview updates count and list (671ms)
+  ✓  34 [webkit-iphone] › tests/e2e/miesiac.spec.ts:247:1 › #95 AC1: the title left and the switcher right on one row, the period beneath (253ms)
+  ✓  35 [webkit-iphone] › tests/e2e/miesiac.spec.ts:258:1 › #95 AC2–AC7: Pozostałe expands in order without navigating, with chevrons and two ways to fold, figures and bar unchanged; a member line opens the month's filtered list (782ms)
+  ✓  36 [webkit-iphone] › tests/e2e/miesiac.spec.ts:303:1 › #95 AC8: entry, reload, tab re-entry and both directions of month switching start collapsed (886ms)
+  ✓  37 [webkit-iphone] › tests/e2e/miesiac.spec.ts:343:1 › pressed: Miesiąc's lines get an 8 px rounded #EFEBDF layer that moves nothing; tab bar, month arrows, filter button, a Więcej row, a transaction row and its badge press #EFEBDF; an accent button #185A4A, a disabled one nothing (1.9s)
+  ✓  38 [webkit-iphone] › tests/e2e/transakcje.spec.ts:67:1 › AC8–AC14: bounded month, resolved dates, search, filters, uncategorised count and nets (2.0s)
+  ✓  39 [webkit-iphone] › tests/e2e/transakcje.spec.ts:119:1 › AC17: three keyset pages, ties at both boundaries, and an insert above the cursor (722ms)
+  ✓  40 [webkit-iphone] › tests/e2e/transakcje.spec.ts:158:1 › AC9/AC13: both views list the same filtered rows and address-based sorting preserves the URL state (632ms)
+  ✓  41 [webkit-iphone] › tests/e2e/transakcje.spec.ts:193:1 › gestures AC15/AC16: right opens that row's category, left that row's empty comment, on a bank, a pending hold and a cash row (656ms)
+  ✓  42 [webkit-iphone] › tests/e2e/transakcje.spec.ts:214:1 › gestures AC15/AC16/edge: short and edge right swipes open nothing; in a closed month a right swipe opens the drawer (soft close) and a left the comment (658ms)
+  ✓  43 [webkit-iphone] › tests/e2e/transakcje.spec.ts:234:1 › gestures regression: badge tap, long-press selection and vertical drag remain distinct from swipes (1.3s)
+  ✓  44 [webkit-iphone] › tests/e2e/transakcje.spec.ts:263:1 › bulk AC27/AC21/AC26/AC28: long-press selection, overwrite warning, no memory by default, selected rows only, own-transfer mark, one Cofnij each (3.1s)
+  ✓  45 [webkit-iphone] › tests/e2e/transakcje.spec.ts:342:1 › selection: all uncategorised reaches beyond page one under a filter, and a changed address ends the selection (3.8s)
+  ✓  46 [webkit-iphone] › tests/e2e/transakcje.spec.ts:376:1 › #50: an own-transfer pick and back update a page-2 day net without losing pages or scroll; another member's edit follows on render (5.4s)
+  ✓  47 [webkit-iphone] › tests/e2e/transakcje.spec.ts:414:1 › #51: Transakcje and Home show the other member's later category; an immediate Cofnij restores screen and database (7.4s)
+  ✓  48 [webkit-iphone] › tests/e2e/transakcje.spec.ts:460:1 › #51 round 2: a picked new row stays cleared across renders while an untouched new row stays new (779ms)
+  ✓  49 [webkit-iphone] › tests/e2e/transakcje.spec.ts:523:1 › holds AC11: a pending hold's amount is in secondary ink with an hourglass beneath and screen-reader text, otherwise drawn as its booked twin, in the list, the by-category view and Miesiąc's preview (465ms)
+3b WebKit prepend delta px: 0.5 overflow-anchor support: true
+  ✓  50 [webkit-iphone] › tests/e2e/transakcje.spec.ts:602:3 › 3b held stream › AC2: prepend preserves visible anchor within 1 px, reaches today in order and stops requesting (1.4s)
+  ✓  51 [webkit-iphone] › tests/e2e/transakcje.spec.ts:634:3 › 3b held stream › empty opening automatically loads newer rows and never draws an empty state (608ms)
+  ✓  52 [webkit-iphone] › tests/e2e/transakcje.spec.ts:642:3 › 3b held stream › AC1: scrolling down crosses both month boundaries without a tap (772ms)
+  ✓  53 [webkit-iphone] › tests/e2e/transakcje.spec.ts:649:3 › 3b held stream › §4.1/AC34: older row pick never flashes back; other member wins after refresh; whole-day net changes (6.0s)
+  ✓  54 [webkit-iphone] › tests/e2e/transakcje.spec.ts:698:3 › 3b held stream › §4.1: a comment changed by the other member replaces my standing comment after the next refresh (1.8s)
+  ✓  55 [webkit-iphone] › tests/e2e/transakcje.spec.ts:726:3 › 3b held stream › failed re-read preserves rows and standing patch silently; the next render retries (1.4s)
+AC31 second hold events: [
+  {
+    type: 'pointerdown',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 2370,
+    top: 182.5,
+    scrollY: 0
+  },
+  {
+    type: 'pointerup',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 3271,
+    top: 182.5,
+    scrollY: 0
+  }
+]
+  ✓  56 [webkit-iphone] › tests/e2e/transakcje.spec.ts:746:3 › 3b held stream › AC31: select-all includes unseen months; manual selection spans months; address resets selection (5.2s)
+  ✓  57 [webkit-iphone] › tests/e2e/transakcje.spec.ts:786:3 › 3b held stream › Miesiąc select-all is bounded despite uncategorised rows in other months (1.6s)
+  ✓  58 [webkit-iphone] › tests/e2e/transakcje.spec.ts:801:3 › 3b held stream › cash added by another session enters held range on refresh without a jump or restart (1.7s)
+  -  59 [webkit-iphone] › tests/e2e/transakcje.spec.ts:839:8 › 3b held stream › cash edit inside held range returns without restarting at the opening page
+  ✓  60 [webkit-iphone] › tests/e2e/transakcje.spec.ts:905:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  61 [webkit-iphone] › tests/e2e/transakcje.spec.ts:929:3 › list 4 stream screen › AC4: next and previous jump from the followed middle month, push history; boundaries disable arrows; empty target follows actual rows (1.1s)
+  ✓  62 [webkit-iphone] › tests/e2e/transakcje.spec.ts:960:3 › list 4 stream screen › AC5/AC6/AC7: one name-only header per paged month; whole-day net across page split; no account strip and account remains (950ms)
+  ✓  63 [webkit-iphone] › tests/e2e/transakcje.spec.ts:981:3 › list 4 stream screen › AC5/AC30: one-month category sort has its month header and banner directly beneath it (463ms)
+  ✓  64 [webkit-iphone] › tests/e2e/transakcje.spec.ts:989:3 › list 4 stream screen › AC27/AC29: Miesiąc category link is bounded; arrows keep category and switch only the month (852ms)
+  ✓  65 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1013:3 › list 4 stream screen › AC30/AC35: two closed banners belong under their headers; unlock sheet and action name banner month even while switcher names another (1.4s)
+  ✓  66 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1046:3 › list 4 stream screen › AC36 refresh: rewritten month keeps selection, picks, comment and every painted scroll position; genuine top stays top (2.8s)
+  ✓  67 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1113:3 › list 5 header and search display › AC8/AC9: top header replaces chips totals toggle; opaque pinned bar returns to full header and follows at its bottom (889ms)
+  ✓  68 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1147:3 › list 5 header and search display › AC10: both counters count filters not search/sort/range; repeated accounts count as one (929ms)
+  ✓  69 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1163:3 › list 5 header and search display › AC24 display: all-history line covers unloaded matches; month sums, no day lines, row dates; clear removes q only (1.1s)
+  ✓  70 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1191:3 › list 5 header and search display › §4.9 pressed: filter, clear and compact arrows paint without moving (754ms)
+  ✓  71 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1214:3 › list 5 header and search display › AC24 display: one-month locative, currency dash, no-match zero; typing waits then replaces address (841ms)
+  ✓  72 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1277:3 › list-6 filters flow › AC11 current address populates every section; static route and no tabs (589ms)
+  ✓  73 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1292:37 › list-6 filters flow › AC12 several filters apply across months using Pokaż wyniki (739ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  74 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1292:37 › list-6 filters flow › AC12 several filters apply across months using browser Back (680ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '752962105'
+[WebServer] }
+  ✓  75 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1308:3 › list-6 filters flow › AC18 clear stays on screen, resets all filters but preserves sort and search (581ms)
+  ✓  76 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1324:3 › list-6 filters flow › AC20/AC21 sort sheet chooses largest first in the selected month only (799ms)
+  ✓  77 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1342:3 › list-6 filters flow › AC22/AC23 picker search, eight tiles, groups and two-category OR; no write requests (935ms)
+  ✓  78 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1362:38 › list-6 filters flow › picker browser Back preserves new selection (705ms)
+  ✓  79 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1362:38 › list-6 filters flow › picker browser Back preserves cleared selection (713ms)
+  ✓  80 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1374:3 › list-6 filters flow › reload keeps pending amount; browser Back applies it; invalid and reversed ranges (1.0s)
+  ✓  81 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1392:3 › list-6 filters flow › inactive category is first, selected, and can be removed (708ms)
+  ✓  82 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1402:3 › list-6 filters flow › AC28 switches changed/gaps off and returns to the stream (745ms)
+  ✓  83 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1416:3 › list-6 filters flow › direct filters URL with clean storage pushes the list (451ms)
+  ✓  84 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1426:3 › list-6 filters flow › typed identical pending URL must not reuse a stale list origin (889ms)
+  ✓  85 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1437:3 › list-6 filters flow › typed different URL discards abandoned filters (802ms)
+  ✓  86 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1447:3 › list-6 filters flow › stale picker hand-back must not overwrite a different typed filters URL (318ms)
+  ✓  87 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1459:3 › list-6 filters flow › §4.9 category search field has a pressed state (727ms)
+  ✓  88 [webkit-iphone] › tests/e2e/wiecej.spec.ts:21:1 › AC13: Więcej shows healthy banks, today's backup, the signed-in member by name, the household when set, and the job-4 links; the other member sees their own name (521ms)
+[WebServer] category add failed FH001
+[WebServer] category add failed FH002
+[WebServer] category add failed FH003
+  ✓  89 [webkit-iphone] › tests/e2e/wiecej.spec.ts:70:1 › Kategorie AC1/AC2/AC18: add names three distinct failures, offers Inne, then the category appears in the list and the drawer in its group's colour (1.2s)
+[WebServer] category rename failed FH001
+  ✓  90 [webkit-iphone] › tests/e2e/wiecej.spec.ts:107:1 › Kategorie AC2/AC3/AC6/AC7: a rename shows on the row, the drawer and Miesiąc; retiring leaves the old transactions their badge but the picker without it; restoring brings it back (2.1s)
+  ✓  91 [webkit-iphone] › tests/e2e/wiecej.spec.ts:153:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu (4.5s)
+  ✓  92 [webkit-iphone] › tests/e2e/wiecej.spec.ts:216:1 › Sprzedawcy AC9/§4.2/§9/AC17: one row per pair and per settings-only merchant, counts that ignore paired and expired holds, name and kind from the latest visible row, texts, order, and chips that count what they show (921ms)
+  ✓  93 [webkit-iphone] › tests/e2e/wiecej.spec.ts:321:1 › Sprzedawcy AC10/AC11/AC14: change a merchant's category and turn always-ask on and off through the sheet; forget a pair and a settings-only row (1.3s)
+  ✓  94 [webkit-iphone] › tests/e2e/wiecej.spec.ts:375:1 › Połączenia AC10: a renewal box with the four steps verbatim and the command for the card's own bank, which Kopiuj copies (293ms)
+  ✓  95 [webkit-iphone] › tests/e2e/wiecej.spec.ts:428:1 › manual balances › manual AC2/AC3/AC6/AC7/AC14/AC23: Więcej creates an item in each group, refuses bad names, and Home shows it in a row that is not a control (2.4s)
+  ✓  96 [webkit-iphone] › tests/e2e/wiecej.spec.ts:468:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation (2.5s)
+
+
+  1) [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies 
+
+    Error: aal1 /: refused at the right auth step
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      413 |         const redirect = response.headers()["x-nextjs-redirect"] ?? response.headers()["location"] ?? payload;
+      414 |         const target = role === "aal1" ? "/login/kod" : role === "outsider" ? "/brak-dostepu/wyloguj" : "/login";
+    > 415 |         expect(redirect.includes(target), `${role} ${path}: refused at the right auth step`).toBe(true);
+          |                                                                                              ^
+      416 |       }
+      417 |     }
+      418 |   } finally {
+        at /path/to/finhub/tests/e2e/auth.spec.ts:415:94
+
+    Error Context: test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/error-context.md
+
+    Error Context: test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies 
+  1 skipped
+  94 passed (2.8m)
+
+=== RSC diagnostic confirming normalization redirect before protocol correction ===
+[WebServer] (node:34917) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34951) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34955) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:35038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies (849ms)
+
+
+  1) [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies 
+
+    Error: aal1 /: refused at the right auth step; HTTP 307, selected=same-request-path, body=no-known-auth-path, headerNames=cache-control,location,date,connection,keep-alive,transfer-encoding
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      420 |         const classification = knownPaths.filter(candidate => decodedPath.includes(candidate)).join(",") || (decodedPath === path ? "same-request-path" : "other-path");
+      421 |         const payloadClassification = knownPaths.filter(candidate => payload.includes(candidate)).join(",") || "no-known-auth-path";
+    > 422 |         expect(redirect.includes(target), `${role} ${path}: refused at the right auth step; HTTP ${response.status()}, selected=${classification}, body=${payloadClassification}, headerNames=${Object.keys(response.headers()).join(",")}`).toBe(true);
+          |                                                                                                                                                                                                                                              ^
+      423 |       }
+      424 |     }
+      425 |   } finally {
+        at /path/to/finhub/tests/e2e/auth.spec.ts:422:238
+
+    Error Context: test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/error-context.md
+
+    Error Context: test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auth--114-all-five-screens-f39e6-outsider-or-revoked-cookies-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies 
+
+=== ISOLATED valid-RSC final check (exit 0) ===
+[WebServer] (node:35168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35199) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35203) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35202) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35205) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35206) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35207) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:35288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit-iphone] › tests/e2e/auth.spec.ts:390:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies (1.1s)
+
+  1 passed (32.7s)
+
+Does this step meet its criteria? No.

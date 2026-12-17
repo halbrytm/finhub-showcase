@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 1 failed) 30ms
+     × oldest covered missing balance sets title even if a different part is headline 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > oldest covered missing balance sets title even if a different part is headline
+AssertionError: expected 'Lazur: salda nieaktualne od wczoraj o…' to be 'Lazur: salda nieaktualne od wczoraj o…' // Object.is equality
+
+Expected: "Lazur: salda nieaktualne od wczoraj od 13:00"
+Received: "Lazur: salda nieaktualne od wczoraj od 20:00"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:242:21
+    240|     const b = banner([run(old), run(PREV, [failure("a", "balance")]), …
+    241|     expect(b.headline?.accountId).toBe("b");
+    242|     expect(b.title).toBe("Lazur: salda nieaktualne od wczoraj od 13:00…
+       |                     ^
+    243|     expect(b.whenMs).toBe(ms(old));
+    244|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Start at  13:41:36
+   Duration  186ms (transform 62ms, setup 0ms, import 87ms, tests 30ms, environment 0ms)
+

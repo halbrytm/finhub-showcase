@@ -1,0 +1,51 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run sync-errors-SE1
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/health/sync-errors-SE1.test.ts (136 tests | 2 failed) 33ms
+     × positive fetched pages prove the run worked even if legacy failures/windows arrays are absent 3ms
+     × AC12: a later run with stored pages ends a limit, even with absent legacy arrays 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > positive fetched pages prove the run worked even if legacy failures/windows arrays are absent
+AssertionError: expected 'ignored' to be 'worked' // Object.is equality
+
+Expected: "worked"
+Received: "ignored"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:159:68
+    157|     const legacyRun: SyncRunRecord = { startedAt: CURRENT, status: "co…
+    158|       connectionOutcomes: [{ connection_id: conn().id, pages_fetched: …
+    159|     expect(readRunForConnection(legacyRun, conn(), accounts).type).toB…
+       |                                                                    ^
+    160|   });
+    161|   it("missing failures or windows arrays independently do not throw or…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC1,2,12–14 — bank kinds, first matching rule, finished runs only > AC12: a later run with stored pages ends a limit, even with absent legacy arrays
+AssertionError: expected 'limit' not to be 'limit' // Object.is equality
+ ❯ tests/health/sync-errors-SE1.test.ts:213:60
+    211|     // Do not guess which individual parts arrived in the old shape. B…
+    212|     // that demonstrably worked cannot leave the previous budget-skip …
+    213|     expect(evaluate([run(PREV), skip(), worked]).kind).not.toBe("limit…
+       |                                                            ^
+    214|   });
+    215|   it("failure/limit suppress stale fallback even after thirteen hours"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 134 passed (136)
+   Start at  13:52:09
+   Duration  187ms (transform 60ms, setup 0ms, import 86ms, tests 33ms, environment 0ms)
+

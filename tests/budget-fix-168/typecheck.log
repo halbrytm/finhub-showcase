@@ -1,0 +1,10 @@
+
+> finhub@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+tests/budget-fix-168.test.ts(135,54): error TS2345: Argument of type '(name: string, params: any) => Promise<PostgrestSingleResponse<any>>' is not assignable to parameter of type '(fn: string, args?: any, options?: { head?: boolean | undefined; get?: boolean | undefined; count?: "exact" | "planned" | "estimated" | undefined; } | undefined) => PostgrestFilterBuilder<any, any, any, ... 4 more ..., false>'.
+  Type 'Promise<PostgrestSingleResponse<any>>' is missing the following properties from type 'PostgrestFilterBuilder<any, any, any, any, string, null, "RPC", false>': throwOnError, eq, neq, gt, and 55 more.
+tests/budget-fix-168.test.ts(208,54): error TS2345: Argument of type '(name: string, params: any) => Promise<PostgrestSingleResponse<any>>' is not assignable to parameter of type '(fn: string, args?: any, options?: { head?: boolean | undefined; get?: boolean | undefined; count?: "exact" | "planned" | "estimated" | undefined; } | undefined) => PostgrestFilterBuilder<any, any, any, ... 4 more ..., false>'.
+  Type 'Promise<PostgrestSingleResponse<any>>' is missing the following properties from type 'PostgrestFilterBuilder<any, any, any, any, string, null, "RPC", false>': throwOnError, eq, neq, gt, and 55 more.

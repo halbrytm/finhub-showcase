@@ -1,0 +1,17 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run audit-f3-f11-f27 budget-e1 budget-e2 package-6-ac16-17
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+
+ Test Files  17 passed (17)
+      Tests  170 passed (170)
+   Start at  20:19:26
+   Duration  5.47s (transform 302ms, setup 0ms, import 573ms, tests 3.95s, environment 1ms)
+

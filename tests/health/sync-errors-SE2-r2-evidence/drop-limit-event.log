@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-r2-mutations-vhxfrfxl
+
+ ❯ tests/usage/sync-errors-SE2.test.ts (7 tests | 1 failed) 5ms
+   × limit sends exactly one sync_limit, not sync_stale; failure and limit can coexist 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/usage/sync-errors-SE2.test.ts > limit sends exactly one sync_limit, not sync_stale; failure and limit can coexist
+AssertionError: expected [] to deeply equal [ [ 'error_shown', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "error_shown",
+-     {
+-       "kind": "sync_limit",
+-       "screen": "/",
+-     },
+-   ],
+- ]
++ []
+
+ ❯ tests/usage/sync-errors-SE2.test.ts:44:18
+     42| it('limit sends exactly one sync_limit, not sync_stale; failure and li…
+     43|   render([sync('limit')]); render([sync('limit')]);
+     44|   expect(sent()).toEqual([['error_shown',{screen:'/',kind:'sync_limit'…
+       |                  ^
+     45|   render([sync('limit'),sync('failure',false,'other')]);
+     46|   expect(sent()).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed | 47 skipped (57)
+   Start at  14:49:57
+   Duration  419ms (transform 95ms, setup 0ms, import 290ms, tests 8ms, environment 0ms)
+

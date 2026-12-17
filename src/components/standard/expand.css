@@ -1,0 +1,110 @@
+/* Wave A primitive styles: expand (spec 2026-11-08-finhub-standard-adoption, A-step that owns it). Only that step edits this file. */
+
+/*
+ * Expand (`expand.tsx`; .ai/design/standard/project/components/Expand/): the height goes through
+ * `grid-template-rows` (0fr -> 1fr), never a pixel `height`. Closing is the rest state: `duration-fast`
+ * with `ease-exit`; `data-open` on the item switches to `duration-base` with `ease-enter`, and the
+ * content fades and drops 4 px into place 80 ms after the height starts (AC22-AC24). Reduced motion
+ * is the global rule in globals.css: every duration and delay is 0 and the state still changes.
+ */
+.expand-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-fast) var(--ease-exit);
+}
+.expand-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+/* The 18 px indent (AC29) belongs to the content, so the lines read as belonging to the line above. */
+.expand-content {
+  padding: 0 0 6px 18px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--duration-fast) var(--ease-exit),
+    transform var(--duration-fast) var(--ease-exit);
+}
+/*
+ * `indent={false}` (expand.tsx): content that is a block of its own, flush with the line above. A closed
+ * flush expansion is also `visibility: hidden` once its exit has run (the delay is the exit duration, 0
+ * under reduced motion), so its blocks are not "visible" to a reader of the page while collapsed; it is
+ * visible again the moment it opens.
+ */
+.expand-content--flush {
+  padding: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-exit),
+    transform var(--duration-fast) var(--ease-exit),
+    visibility 0s linear var(--duration-fast);
+}
+.expand-item[data-open] > .expand-panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-enter);
+}
+.expand-item[data-open] > .expand-panel > .expand-clip > .expand-content {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-base) var(--ease-enter) 80ms,
+    transform var(--duration-base) var(--ease-enter) 80ms;
+}
+.expand-item[data-open] > .expand-panel > .expand-clip > .expand-content--flush {
+  visibility: visible;
+  transition:
+    opacity var(--duration-base) var(--ease-enter) 80ms,
+    transform var(--duration-base) var(--ease-enter) 80ms,
+    visibility 0s;
+}
+
+/* The ⋯ trigger (AC27): a 44 px round button that keeps a `fill-muted` ground while its expansion is open. */
+.expand-more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-move);
+}
+.expand-more:active {
+  background: var(--color-fill-muted);
+  transition-duration: 0s;
+}
+.expand-more[aria-expanded="true"] {
+  background: var(--color-fill-muted);
+  color: var(--color-ink);
+}
+
+/* The chevron turns over the same duration and easing as the height (AC28), in both directions. */
+.expand-chevron {
+  transition: transform var(--duration-fast) var(--ease-exit);
+}
+.expand-item[data-open] .expand-chevron {
+  transform: rotate(180deg);
+  transition: transform var(--duration-base) var(--ease-enter);
+}
+
+/*
+ * The swipe panel behind a transaction row (`transakcje/transaction-row.tsx`, AC31): it is mounted as
+ * the row starts to move, and fades in over `duration-fast`. The row's own return is a transition set
+ * in `springBack` (AC30).
+ */
+.swipe-panel {
+  animation: swipe-panel-in var(--duration-fast) var(--ease-move) both;
+}
+@keyframes swipe-panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,168 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 2 failed) 1925ms
+     × AC1–5,14,17,18,27: card balance alone, persistence and recovery; running newest is ignored 103ms
+     × AC17–18: missing account balance reaches the summed row and Pozostałe without changing either total 71ms
+ ❯ tests/home/home-view.test.ts (45 tests | 5 failed) 13ms
+     × current ITAV alone is available, card debt stays ITBD minus ITAV, an expired bank stays and counts, rejected disappears 3ms
+     × #190: an expired bank's line says „stan z d.mm” (/pm-cpo wording) from the balance's own date, else the fetch day 0ms
+     × #190: a renewal hides the expired connection; of several expired ones only the newest stands for the bank 0ms
+     × summed bank row uses oldest missing balance, keeps every grosz in the sum 0ms
+     × Pozostałe carries oldest missing note and keeps its figures; an expired row keeps #190 note 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC1–5,14,17,18,27: card balance alone, persistence and recovery; running newest is ignored
+AssertionError: expected [ '—' ] to deeply equal [ '50,00 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "50,00 zł",
++   "—",
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:49:20
+     47|     const c = (await cards())[2]!;
+     48|     expect(c.lines[0]).toMatchObject({ label: 'Lazur · karta', note: '…
+     49|     expect(c.sums).toEqual(['50,00 zł']);
+       |                    ^
+     50|     await screenRun(sql, at('2026-11-06', '07:25:00'), [screenOutcome(…
+     51|     expect(await banners()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 grouped balances from database rows > AC17–18: missing account balance reaches the summed row and Pozostałe without changing either total
+AssertionError: expected [ '—' ] to deeply equal [ '200,00 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "200,00 zł",
++   "—",
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:199:23
+    197|     expect(card.lines).toHaveLength(1);
+    198|     expect(card.lines[0]).toMatchObject({label:'Lazur',amount:'200,00 …
+    199|     expect(card.sums).toEqual(['200,00 zł']);
+       |                       ^
+    200|     const others = [];
+    201|     for (const letter of ['A','B','C','D','E']) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/home/home-view.test.ts > job 2 Home AC11 and AC12 > current ITAV alone is available, card debt stays ITBD minus ITAV, an expired bank stays and counts, rejected disappears
+AssertionError: expected [ '1 002,01 zł' ] to deeply equal [ '11 002,00 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "11 002,00 zł",
++   "1 002,01 zł",
+  ]
+
+ ❯ tests/home/home-view.test.ts:171:28
+    169|       ["Invented A", "999,99 zł", null, false], ["Invented B", "2,02 z…
+    170|     ]);
+    171|     expect(cards[0]!.sums).toEqual(["11\u00a0002,00 zł"]);
+       |                            ^
+    172|     expect(cards[2]!.lines.map((line) => [line.label, line.amount])).t…
+    173|       ["Invented A", "34,03 zł"], ["Invented B", "—"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/home/home-view.test.ts > job 2 Home AC11 and AC12 > #190: an expired bank's line says „stan z d.mm” (/pm-cpo wording) from the balance's own date, else the fetch day
+AssertionError: expected [ '—' ] to deeply equal [ '30,00 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "30,00 zł",
++   "—",
+  ]
+
+ ❯ tests/home/home-view.test.ts:190:28
+    188|     // 22:30 UTC on 3.10 is 4.10 in Warsaw.
+    189|     expect(notes["Invented Lazur"]).toBe("stan z 4.10");
+    190|     expect(cards[0]!.sums).toEqual(["30,00 zł"]);
+       |                            ^
+    191|   });
+    192|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/home/home-view.test.ts > job 2 Home AC11 and AC12 > #190: a renewal hides the expired connection; of several expired ones only the newest stands for the bank
+AssertionError: expected [ '—' ] to deeply equal [ '2,00 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "2,00 zł",
++   "—",
+  ]
+
+ ❯ tests/home/home-view.test.ts:206:33
+    204|     const allExpired = buildBalanceCards([conn("old", "expired", "2026…
+    205|     expect(allExpired[0]!.lines.map((line) => [line.amount, line.muted…
+    206|     expect(allExpired[0]!.sums).toEqual(["2,00 zł"]);
+       |                                 ^
+    207|   });
+    208|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/home/home-view.test.ts > SE2 AC17–19 header day and balance aggregation > summed bank row uses oldest missing balance, keeps every grosz in the sum
+AssertionError: expected [ '—' ] to deeply equal [ '3,03 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "3,03 zł",
++   "—",
+  ]
+
+ ❯ tests/home/home-view.test.ts:453:23
+    451|     expect(card.lines).toHaveLength(1);
+    452|     expect(card.lines[0]).toMatchObject({ note:'stan z 26.09 13:00', m…
+    453|     expect(card.sums).toEqual(['3,03 zł']);
+       |                       ^
+    454|   });
+    455|   test('Pozostałe carries oldest missing note and keeps its figures; a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/home/home-view.test.ts > SE2 AC17–19 header day and balance aggregation > Pozostałe carries oldest missing note and keeps its figures; an expired row keeps #190 note
+AssertionError: expected [ '18,00 zł' ] to deeply equal [ '18,30 zł' ]
+
+- Expected
++ Received
+
+  [
+-   "18,30 zł",
++   "18,00 zł",
+  ]
+
+ ❯ tests/home/home-view.test.ts:461:23
+    459|     const card = buildBalanceCards(connections,accounts,[],undefined,[…
+    460|     expect(card.lines.at(-1)).toMatchObject({label:'Pozostałe (3)',not…
+    461|     expect(card.sums).toEqual(['18,30 zł']);
+       |                       ^
+    462|     const expired = buildBalanceCards([{...connections[0]!,status:'exp…
+    463|     expect(expired.lines[0]).toMatchObject({note:'zgoda wygasła',muted…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 51 passed (58)
+   Start at  14:40:24
+   Duration  2.41s (transform 125ms, setup 0ms, import 345ms, tests 1.94s, environment 0ms)
+

@@ -1,0 +1,200 @@
+EXTERNAL COPY BASELINE
+
+ RUN  v4.1.12 /private/var/folders/l_/s88cyjj926qdrzl000_hbqqr0000gp/T/finhub-145-mutations-tocoqzb0
+
+ ✓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1 loader mapping: the category property survives as categoryOutsideTotals without becoming own-transfer evidence 1ms
+ ✓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: debit and credit withdrawals affect no total; actual manual cash spending still counts 1ms
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1: an excluded foreign withdrawal cannot make sums unavailable; an all-withdrawal day is outside spending
+ ✓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=false, recomputes all displayed figures without withdrawals 1ms
+ ✓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=true, recomputes all displayed figures without withdrawals 0ms
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: Home day sum excludes the ATM row and retains manually entered cash spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W2: the rendered withdrawal row explicitly says nie liczy się do sum
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > the Własne filter and Bez kategorii count retain their existing meanings
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5: the seeded outside-plan category changes no budget figure
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > push exclusion accepts the same category flag carried by a list row
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be automatically paired through number evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be manual pair candidate or pair evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: the household number cannot classify this category as an own transfer
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W7: it never becomes a missing-side gap after the other account covers the window
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 11 skipped (15)
+   Start at  01:02:52
+   Duration  254ms (transform 120ms, setup 0ms, import 201ms, tests 3ms, environment 0ms)
+
+
+ignore-category-in-net: CAUGHT
+
+ RUN  v4.1.12 /private/var/folders/l_/s88cyjj926qdrzl000_hbqqr0000gp/T/finhub-145-mutations-tocoqzb0
+
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1 loader mapping: the category property survives as categoryOutsideTotals without becoming own-transfer evidence
+ × tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: debit and credit withdrawals affect no total; actual manual cash spending still counts 4ms
+   → expected { incomeMinor: 21000, …(2) } to match object { expensesMinor: -1234, …(2) }
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1: an excluded foreign withdrawal cannot make sums unavailable; an all-withdrawal day is outside spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=false, recomputes all displayed figures without withdrawals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=true, recomputes all displayed figures without withdrawals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: Home day sum excludes the ATM row and retains manually entered cash spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W2: the rendered withdrawal row explicitly says nie liczy się do sum
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > the Własne filter and Bez kategorii count retain their existing meanings
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5: the seeded outside-plan category changes no budget figure
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > push exclusion accepts the same category flag carried by a list row
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be automatically paired through number evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be manual pair candidate or pair evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: the household number cannot classify this category as an own transfer
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W7: it never becomes a missing-side gap after the other account covers the window
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: debit and credit withdrawals affect no total; actual manual cash spending still counts
+AssertionError: expected { incomeMinor: 21000, …(2) } to match object { expensesMinor: -1234, …(2) }
+
+- Expected
++ Received
+
+  {
+    "expensesMinor": -1234,
+-   "incomeMinor": 0,
+-   "remainderMinor": -1234,
++   "incomeMinor": 21000,
++   "remainderMinor": 19766,
+  }
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:51:40
+     49|   it("W1/W3: debit and credit withdrawals affect no total; actual manu…
+     50|     const rows = [row(), row({ id: "credit", direction: "CRDT", amount…
+     51|     expect(computeTotals(rows, "PLN")).toMatchObject({ expensesMinor: …
+       |                                        ^
+     52|     expect(buildSummary(data(rows), NO_FILTERS)).toMatchObject({ expen…
+     53|     expect(buildDayNets(data(rows), NO_FILTERS)["2026-06-15"]).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  01:02:52
+   Duration  245ms (transform 122ms, setup 0ms, import 188ms, tests 4ms, environment 0ms)
+
+
+drop-category-flag-in-loader: CAUGHT
+
+ RUN  v4.1.12 /private/var/folders/l_/s88cyjj926qdrzl000_hbqqr0000gp/T/finhub-145-mutations-tocoqzb0
+
+ × tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1 loader mapping: the category property survives as categoryOutsideTotals without becoming own-transfer evidence 3ms
+   → expected { id: 'mapped', …(14) } to match object { categoryOutsideTotals: true, …(1) }
+(13 matching properties omitted from actual)
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: debit and credit withdrawals affect no total; actual manual cash spending still counts
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1: an excluded foreign withdrawal cannot make sums unavailable; an all-withdrawal day is outside spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=false, recomputes all displayed figures without withdrawals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=true, recomputes all displayed figures without withdrawals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: Home day sum excludes the ATM row and retains manually entered cash spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W2: the rendered withdrawal row explicitly says nie liczy się do sum
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > the Własne filter and Bez kategorii count retain their existing meanings
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5: the seeded outside-plan category changes no budget figure
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > push exclusion accepts the same category flag carried by a list row
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be automatically paired through number evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be manual pair candidate or pair evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: the household number cannot classify this category as an own transfer
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W7: it never becomes a missing-side gap after the other account covers the window
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1 loader mapping: the category property survives as categoryOutsideTotals without becoming own-transfer evidence
+AssertionError: expected { id: 'mapped', …(14) } to match object { categoryOutsideTotals: true, …(1) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "categoryIsOwnTransfer": false,
+-   "categoryOutsideTotals": true,
++   "categoryOutsideTotals": false,
+  }
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:46:20
+     44|       amount_minor: 70000, currency: "PLN", direction: "DBIT", categor…
+     45|       description_raw: null, merchant_display: "Invented ATM" }, categ…
+     46|     expect(listed).toMatchObject({ categoryOutsideTotals: true, catego…
+       |                    ^
+     47|     expect(computeTotals([listed], "PLN")).toMatchObject({ expensesMin…
+     48|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  01:02:53
+   Duration  246ms (transform 124ms, setup 0ms, import 189ms, tests 4ms, environment 0ms)
+
+
+drop-category-flag-in-month-view: CAUGHT
+
+ RUN  v4.1.12 /private/var/folders/l_/s88cyjj926qdrzl000_hbqqr0000gp/T/finhub-145-mutations-tocoqzb0
+
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1 loader mapping: the category property survives as categoryOutsideTotals without becoming own-transfer evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: debit and credit withdrawals affect no total; actual manual cash spending still counts
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1: an excluded foreign withdrawal cannot make sums unavailable; an all-withdrawal day is outside spending
+ × tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=false, recomputes all displayed figures without withdrawals 5ms
+   → expected { available: true, …(3) } to match object { available: true, …(2) }
+(11 matching properties omitted from actual)
+ × tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=true, recomputes all displayed figures without withdrawals 1ms
+   → expected { available: true, …(3) } to match object { available: true, …(2) }
+(11 matching properties omitted from actual)
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W1/W3: Home day sum excludes the ATM row and retains manually entered cash spending
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W2: the rendered withdrawal row explicitly says nie liczy się do sum
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > the Własne filter and Bez kategorii count retain their existing meanings
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5: the seeded outside-plan category changes no budget figure
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > push exclusion accepts the same category flag carried by a list row
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be automatically paired through number evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be manual pair candidate or pair evidence
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: the household number cannot classify this category as an own transfer
+ ↓ tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W7: it never becomes a missing-side gap after the other account covers the window
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=false, recomputes all displayed figures without withdrawals
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W4: past month, closed=true, recomputes all displayed figures without withdrawals
+AssertionError: expected { available: true, …(3) } to match object { available: true, …(2) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "available": true,
+    "balance": {
+-     "expenses": "−12,34 zł",
+-     "remainder": "−12,34 zł",
++     "expenses": "−712,34 zł",
++     "remainder": "−712,34 zł",
+    },
+    "expenses": {
+-     "total": "12,34 zł",
++     "total": "712,34 zł",
+    },
+  }
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:68:26
+     66|     const view = buildMiesiac({ month: selected, previous, closed, con…
+     67|       "2026-06", new Date("2026-10-25T12:00:00Z"));
+     68|     expect(view.figures).toMatchObject({ available: true, balance: { e…
+       |                          ^
+     69|       expenses: { total: "12,34 zł" } });
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 skipped (15)
+   Start at  01:02:53
+   Duration  245ms (transform 119ms, setup 0ms, import 185ms, tests 6ms, environment 0ms)
+
+
+Mutations caught: 3/3

@@ -1,0 +1,47 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run tests/budget-b6
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/budget-b6/pure.test.ts (72 tests | 4 failed) 10ms
+     × requires separator row to obey the header's pipe mode too (0) 2ms
+     × requires separator row to obey the header's pipe mode too (1) 0ms
+     × requires separator row to obey the header's pipe mode too (2) 0ms
+     × requires separator row to obey the header's pipe mode too (3) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (0)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (1)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (2)
+ FAIL  tests/budget-b6/pure.test.ts > B6 round 2 header-controlled pipe mode > requires separator row to obey the header's pipe mode too (3)
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/budget-b6/pure.test.ts:157:8
+    155|     const body = head.startsWith("|") ? `| ${data} |` : data;
+    156|     expect(() => parseImport(`Prose\n${head}\n${separator}\n${body}`, …
+    157|       .toThrow(/Wiersz 3: wiersz niezgodny z nagłówkiem tabeli/);
+       |        ^
+    158|   });
+    159| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 92 passed (96)
+   Start at  14:20:27
+   Duration  5.15s (transform 48ms, setup 0ms, import 88ms, tests 4.94s, environment 0ms)
+

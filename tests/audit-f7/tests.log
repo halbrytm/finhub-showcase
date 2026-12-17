@@ -1,0 +1,41 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run audit-f7
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+{"scenario":"F7-1001-prior-items","requests":56,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":12,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":3,"budget_item_refunds":12,"budget_pins":11,"budget_item_payments":11}}
+ ❯ tests/audit-f7/loader.test.ts (7 tests | 1 failed) 2106ms
+     × Z1/Z4: no-refund expense and inflow carry in every current month, with all figures and other sections unchanged 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z1/Z4: no-refund expense and inflow carry in every current month, with all figures and other sections unchanged
+PostgresError: BU005: a refund on a line that is not refunded
+ ❯ ErrorResponse node_modules/postgres/src/connection.js:815:30
+ ❯ handle node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError node_modules/postgres/src/query.js:170:23
+ ❯ new Query node_modules/postgres/src/query.js:36:24
+ ❯ sql node_modules/postgres/src/index.js:112:11
+ ❯ tests/audit-f7/loader.test.ts:50:14
+     48|     const uncategorised = await bankRow(sql, b, 'Invented F7 uncategor…
+     49|     expect(uncategorised).toBeTruthy();
+     50|     await sql`update public.budget_line_months set refund_minor=37 whe…
+       |              ^
+     51|     await approve(sql, f.currentPlan!.id, member.id);
+     52|     const baseline = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  19:42:32
+   Duration  2.26s (transform 61ms, setup 0ms, import 98ms, tests 2.11s, environment 0ms)
+

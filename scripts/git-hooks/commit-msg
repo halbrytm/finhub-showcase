@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Redaction guard for the commit message — the pre-commit hook scans staged
+# content, and a message is not staged content. Same denylist, same output
+# rule (never prints what matched), same escape hatch (`--no-verify`).
+# git passes the message file as $1.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+exec node "$repo_root/scripts/redaction-guard/index.ts" commit-msg "$1"

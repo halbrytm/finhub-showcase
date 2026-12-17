@@ -1,0 +1,85 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run tests/budget-b6
+
+
+ RUN  v4.1.12 /Users/second/finhub
+
+stdout | tests/budget-b6/import.test.ts
+Second apply: Plan 2026 już istnieje. Import jest jednorazowy; nie łączy danych z istniejącym planem.
+header: Wiersz 1: nieprawidłowy nagłówek; wymagane kolumny: nr data kategoria kto opis komentarz zl tag nazwa. Import nie rozpoczął się.
+tag: Wiersz 2: nieprawidłowy tag (wymagane P, J lub Z). Import nie rozpoczął się.
+date: Wiersz 2: nieprawidłowa data (wymagane YYYY-MM-DD). Import nie rozpoczął się.
+amount: Wiersz 2: nieprawidłowa kwota (wymagane całe, nieujemne złote). Import nie rozpoczął się.
+Ambiguity/duplicates: Plan: 2026; import jednorazowy, wersja robocza.
+Tryb: zapisano w jednej transakcji.
+Strony kategorii: 11
+Brak kategorii z listy §4.3: Oszczędności i inw. - inne
+Brak kategorii z listy §4.3: Spłata karty kredytowej
+Brak kategorii z listy §4.3: Nieistotne - inne
+Dopasowane J: 1
+Dopasowane P: 1
+Z (bez zmian): 0
+Pominięte: 4
+Wiersz 2: więcej niż jeden pasujący kawałek.
+Wiersz 3: kilka wierszy wskazuje ten sam kawałek.
+Wiersz 6: kilka wierszy wskazuje ten sam kawałek.
+Wiersz 7: brak pasującego kawałka.
+Zapisane linie: 7
+Członkowie Drobnych: 3
+Pozycje: 1
+Late failure: Import przerwany. Transakcja nie została zatwierdzona; szczegóły błędu ukryto, aby chronić dane.
+Currency: Brak kwot planu: miesiąc styczeń–październik zawiera liczoną walutę inną niż PLN.
+
+ ❯ tests/budget-b6/import.test.ts (14 tests | 1 failed) 2474ms
+     × default dry run writes no budget table or activity_log: /Users/second/finhub/tests/budget-b6/fixture.md 151ms
+ ❯ tests/budget-b6/pure.test.ts (36 tests | 1 failed) 8ms
+     × accepts TSV and Markdown prose/missing outer pipes with physical line numbers 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b6/import.test.ts > B6 CLI and local Postgres acceptance > default dry run writes no budget table or activity_log: /Users/second/finhub/tests/budget-b6/fixture.md
+AssertionError: Wiersz 9: nieprawidłowa liczba kolumn (wymagane 9). Import nie rozpoczął się.
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/budget-b6/import.test.ts:93:42
+     91|     const before = await counts();
+     92|     const result = run(file);
+     93|     expect(result.status, result.output).toBe(0);
+       |                                          ^
+     94|     expect(result.output).toContain("nic nie zapisano");
+     95|     expect(result.output).toContain("Dopasowane P: 3");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 parser from the input contract > accepts TSV and Markdown prose/missing outer pipes with physical line numbers
+Error: Wiersz 9: nieprawidłowa liczba kolumn (wymagane 9). Import nie rozpoczął się.
+ ❯ refuseLine scripts/budget-import-2026/plan.ts:36:9
+     34|
+     35| function refuseLine(line: number, reason: string): never {
+     36|   throw new ImportRefusal(`Wiersz ${line}: ${reason}. Import nie rozpo…
+       |         ^
+     37| }
+     38|
+ ❯ parseRow scripts/budget-import-2026/plan.ts:52:40
+ ❯ parseImport scripts/budget-import-2026/plan.ts:93:15
+ ❯ tests/budget-b6/pure.test.ts:29:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 48 passed (50)
+   Start at  12:28:20
+   Duration  2.69s (transform 41ms, setup 0ms, import 80ms, tests 2.48s, environment 0ms)
+

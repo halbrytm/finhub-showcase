@@ -1,0 +1,52 @@
+/* Wave A primitive styles: progress (spec 2026-11-08-finhub-standard-adoption, A-step that owns it). Only that step edits this file. */
+
+/*
+ * ProgressBar (`progress-bar.tsx`; .ai/design/standard/project/components/ProgressBar/): 6 px, `radius-xs`,
+ * a `fill-muted` track (AC35). The fill is always full width and shown by `scaleX`, so a change of
+ * value moves a transform over `duration-slow` with `ease-move` and never a pixel width (AC38).
+ * Reduced motion is the global rule in globals.css. The fill's colour is its role (AC36).
+ */
+.progress {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--color-fill-muted);
+}
+.progress__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xs);
+  background: var(--color-new-ink);
+  transform-origin: left;
+  transform: scaleX(var(--progress-fill));
+  transition: transform var(--duration-slow) var(--ease-move);
+}
+.progress[data-kind="done"] > .progress__fill {
+  background: var(--color-done);
+}
+.progress[data-kind="summary-expense"] > .progress__fill {
+  background: var(--color-account-manual);
+}
+.progress[data-kind="summary-income"] > .progress__fill {
+  background: var(--color-done);
+}
+
+/*
+ * The item screen's end segment (AC37): the plan part grows from the left, the excess from the right,
+ * and the two fractions add up to 1, so they meet. The track clips the outer ends, so neither part
+ * has a radius of its own (a scaled radius would pinch at the seam).
+ */
+.progress__fill[data-part] {
+  border-radius: 0;
+}
+.progress__fill[data-part="excess"] {
+  transform-origin: right;
+  transform: scaleX(var(--progress-excess));
+}
+.progress__fill[data-part="excess"][data-excess="expense"] {
+  background: var(--color-alarm);
+}
+.progress__fill[data-part="excess"][data-excess="income"] {
+  background: var(--color-accent);
+}

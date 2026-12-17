@@ -1,0 +1,76 @@
+/* Wave A primitive styles: sheet (spec 2026-11-08-finhub-standard-adoption, A-step that owns it). Only that step edits this file. */
+
+/*
+ * The Sheet's motion (A.1, AC10/AC11). The native modal `<dialog>` stays; these keyframes are all that is
+ * added. Entering, the dim fades to `backdrop` while the sheet rises from below over `--duration-slow` with
+ * `--ease-enter`. Leaving (`data-closing`, set by `sheet.tsx`), both reverse over `--duration-base` with
+ * `--ease-exit`. The component takes the dialog off the page after that duration by a timer that reads the
+ * same token, never on an animation event (AC2).
+ *
+ * Keyframes, not transitions: the dialog is shown by `showModal()` on mount, and a transition would need a
+ * second render to have a state to start from. Only opacity and transform move.
+ */
+@keyframes sheet-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sheet-fall {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes sheet-dim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-dim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  animation: sheet-rise var(--duration-slow) var(--ease-enter) both;
+}
+
+.sheet::backdrop {
+  background: var(--color-backdrop);
+  animation: sheet-dim-in var(--duration-slow) var(--ease-enter) both;
+}
+
+.sheet[data-closing] {
+  animation: sheet-fall var(--duration-base) var(--ease-exit) both;
+}
+
+.sheet[data-closing]::backdrop {
+  animation: sheet-dim-out var(--duration-base) var(--ease-exit) both;
+}
+
+/*
+ * AC2 is one global rule on `*, *::before, *::after` in `globals.css`, and `::backdrop` is not matched by it.
+ * The dim is part of this component, so its zero lives here, with the same delays and durations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .sheet::backdrop,
+  .sheet[data-closing]::backdrop {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

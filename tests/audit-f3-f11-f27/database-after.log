@@ -1,0 +1,5 @@
+ transactions | budget_plans | budget_pins | budget_one_offs | household_members | auth_users | e2e_snapshots 
+--------------+--------------+-------------+-----------------+-------------------+------------+---------------
+            0 |            0 |           0 |               0 |                 0 |          0 |             0
+(1 row)
+

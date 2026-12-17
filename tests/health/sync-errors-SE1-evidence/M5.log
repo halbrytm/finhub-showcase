@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 1 failed) 29ms
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/health/sync-errors-SE1.test.ts:288:51
+    286|   it("manual failures add no N, budget skips neither add nor end it; u…
+    287|     const runs = [run(PREV), bad(CURRENT), bad(at("2026-11-06", "07:15…
+    288|     expect(banner(runs, { now: evening }).streak).toBe(2);
+       |                                                   ^
+    289|     expect(evaluate([...runs].reverse(), { now: evening })).toEqual(ev…
+    290|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Start at  13:41:35
+   Duration  184ms (transform 62ms, setup 0ms, import 87ms, tests 29ms, environment 0ms)
+

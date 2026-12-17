@@ -1,0 +1,1769 @@
+=== Unmodified external-copy baseline ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+
+ Test Files  1 passed (1)
+      Tests  162 passed | 10 skipped (172)
+   Start at  16:29:07
+   Duration  11.77s (transform 65ms, setup 0ms, import 104ms, tests 11.61s, environment 0ms)
+
+
+=== remove-empty-protection ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 4 failed | 168 skipped) 1452ms
+     × last_year; edited=false; confirmed=0 97ms
+     × last_year; edited=false; confirmed=0.5 53ms
+     × drobne-last_year; edited=false; confirmed=0 65ms
+     × drobne-last_year; edited=false; confirmed=0.5 52ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 168 skipped (172)
+   Start at  16:29:19
+   Duration  1.62s (transform 66ms, setup 0ms, import 104ms, tests 1.45s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 1,
+      "refund_edited": false,
+-     "refund_minor": "919",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 2,
+      "refund_edited": false,
+-     "refund_minor": "1838",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 3,
+      "refund_edited": false,
+-     "refund_minor": "-707",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 4,
+      "refund_edited": false,
+-     "refund_minor": "3676",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 5,
+      "refund_edited": false,
+-     "refund_minor": "4595",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 6,
+      "refund_edited": false,
+-     "refund_minor": "5514",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 7,
+      "refund_edited": false,
+-     "refund_minor": "6433",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 8,
+      "refund_edited": false,
+-     "refund_minor": "7352",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 9,
+      "refund_edited": false,
+-     "refund_minor": "8271",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 10,
+      "refund_edited": false,
+-     "refund_minor": "9190",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 11,
+      "refund_edited": false,
+-     "refund_minor": "10109",
++     "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "ac9c00cf-7e3a-47ce-bcd3-72de7181dbf6",
+      "month": 12,
+      "refund_edited": false,
+-     "refund_minor": "11028",
++     "refund_minor": "0",
+    },
+  ]
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0.5
+AssertionError: expected { ok: false, …(2) } to deeply equal { ok: true }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
++   "overwrites": 0,
++   "reason": "overwrites-changed",
+  }
+
+ ❯ assertKept tests/budget-fix-168.test.ts:78:39
+     76|   const members = [...await sql`select * from public.budget_drobne_mem…
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+       |                                       ^
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 1,
+      "refund_edited": false,
+@@ -16,92 +16,92 @@
+      "month": 2,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 3,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 4,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 5,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 6,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 7,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 8,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 9,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 10,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 11,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "0f1908c4-4e72-4e0c-a609-4a6515e8b0a6",
+      "month": 12,
+      "refund_edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+CAUGHT remove-empty-protection -> last_year; edited=false; confirmed=0
+=== ignore-source-transactions ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 2 failed | 170 skipped) 1355ms
+     × last_year: correct W4 count allows prefill and resets flags 103ms
+     × drobne-last_year: correct W4 count allows prefill and resets flags 60ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 170 skipped (172)
+   Start at  16:29:21
+   Duration  1.52s (transform 66ms, setup 0ms, import 105ms, tests 1.35s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: correct W4 count allows prefill and resets flags
+AssertionError: expected [ '-12345', '0', '30309', …(9) ] to deeply equal [ '0', '0', '0', '0', '0', '0', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
+-   "0",
++   "-12345",
+    "0",
+-   "120000",
++   "30309",
++   "40412",
++   "50515",
++   "60618",
++   "70721",
++   "80824",
++   "90927",
++   "101030",
++   "111133",
++   "999999999999999",
+  ]
+
+ ❯ assertPrefilled tests/budget-fix-168.test.ts:161:40
+    159|   const after=await months(target(op));
+    160|   const average=mode(op)==='average';
+    161|   expect(after.map(m=>m.amount_minor)).toEqual(Array.from({length:12},…
+       |                                        ^
+    162|   expect(after.map(m=>m.refund_minor)).toEqual(Array.from({length:12},…
+    163|   expect(after.every(m=>m.edited===false && m.refund_edited===false)).…
+ ❯ tests/budget-fix-168.test.ts:185:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+CAUGHT ignore-source-transactions -> last_year: correct W4 count allows prefill and resets flags
+=== ignore-previous-plan ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 2 failed | 170 skipped) 1330ms
+     × last_year: Y−1 plan alone (no transactions) still prefills, after W4 103ms
+     × drobne-last_year: Y−1 plan alone (no transactions) still prefills, after W4 67ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 170 skipped (172)
+   Start at  16:29:22
+   Duration  1.50s (transform 66ms, setup 0ms, import 105ms, tests 1.33s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: Y−1 plan alone (no transactions) still prefills, after W4
+AssertionError: expected { ok: true } to deeply equal { ok: false, reason: 'confirm', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "overwrites": 3,
+-   "reason": "confirm",
++   "ok": true,
+  }
+
+ ❯ tests/budget-fix-168.test.ts:190:32
+    188|       await sql`insert into public.budget_plans(year) values (${CUR-1}…
+    189|       await prepare(op,true);
+    190|       expect(await invoke(op)).toEqual({ok:false,reason:'confirm',over…
+       |                                ^
+    191|       expect(await invoke(op,3)).toEqual({ok:true});
+    192|       expect((await months(target(op))).every(m=>m.amount_minor==='0' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+CAUGHT ignore-previous-plan -> last_year: Y−1 plan alone (no transactions) still prefills, after W4
+=== zero-kept-amounts ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 4 failed | 168 skipped) 1442ms
+     × last_year; edited=false; confirmed=0 86ms
+     × last_year; edited=false; confirmed=0.5 60ms
+     × drobne-last_year; edited=false; confirmed=0 49ms
+     × drobne-last_year; edited=false; confirmed=0.5 50ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 168 skipped (172)
+   Start at  16:29:24
+   Duration  1.61s (transform 65ms, setup 0ms, import 104ms, tests 1.44s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 1,
+      "refund_edited": false,
+@@ -16,92 +16,92 @@
+      "month": 2,
+      "refund_edited": false,
+      "refund_minor": "1838",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 3,
+      "refund_edited": false,
+      "refund_minor": "-707",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 4,
+      "refund_edited": false,
+      "refund_minor": "3676",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 5,
+      "refund_edited": false,
+      "refund_minor": "4595",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 6,
+      "refund_edited": false,
+      "refund_minor": "5514",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 7,
+      "refund_edited": false,
+      "refund_minor": "6433",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 8,
+      "refund_edited": false,
+      "refund_minor": "7352",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 9,
+      "refund_edited": false,
+      "refund_minor": "8271",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 10,
+      "refund_edited": false,
+      "refund_minor": "9190",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 11,
+      "refund_edited": false,
+      "refund_minor": "10109",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "3b4f9c7b-264a-4bb2-b647-8091f793d9c3",
+      "month": 12,
+      "refund_edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 1,
+      "refund_edited": false,
+@@ -16,92 +16,92 @@
+      "month": 2,
+      "refund_edited": false,
+      "refund_minor": "1838",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 3,
+      "refund_edited": false,
+      "refund_minor": "-707",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 4,
+      "refund_edited": false,
+      "refund_minor": "3676",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 5,
+      "refund_edited": false,
+      "refund_minor": "4595",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 6,
+      "refund_edited": false,
+      "refund_minor": "5514",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 7,
+      "refund_edited": false,
+      "refund_minor": "6433",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 8,
+      "refund_edited": false,
+      "refund_minor": "7352",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 9,
+      "refund_edited": false,
+      "refund_minor": "8271",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 10,
+      "refund_edited": false,
+      "refund_minor": "9190",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 11,
+      "refund_edited": false,
+      "refund_minor": "10109",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "39c36955-aa8a-4629-aa50-772052c7720f",
+      "month": 12,
+      "refund_edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 1,
+      "refund_edited": false,
+@@ -16,92 +16,92 @@
+      "month": 2,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 3,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 4,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 5,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 6,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 7,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 8,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 9,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 10,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 11,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "e65e3b43-520a-471b-b07d-596658a42f8a",
+      "month": 12,
+      "refund_edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "amount_minor": "-12345",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 1,
+      "refund_edited": false,
+@@ -16,92 +16,92 @@
+      "month": 2,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "30309",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 3,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "40412",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 4,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "50515",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 5,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "60618",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 6,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "70721",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 7,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "80824",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 8,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "90927",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 9,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "101030",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 10,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "111133",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 11,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+-     "amount_minor": "999999999999999",
++     "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "9561046c-36c4-48aa-8e86-3d0a8ab596fb",
+      "month": 12,
+      "refund_edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+CAUGHT zero-kept-amounts -> last_year; edited=false; confirmed=0
+=== zero-kept-refunds ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 2 failed | 168 skipped) 1499ms
+     × last_year; edited=false; confirmed=0 98ms
+     × last_year; edited=false; confirmed=0.5 70ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 168 skipped (172)
+   Start at  16:29:26
+   Duration  1.67s (transform 66ms, setup 0ms, import 104ms, tests 1.50s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -4,107 +4,107 @@
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 1,
+      "refund_edited": false,
+-     "refund_minor": "919",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 2,
+      "refund_edited": false,
+-     "refund_minor": "1838",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 3,
+      "refund_edited": false,
+-     "refund_minor": "-707",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "40412",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 4,
+      "refund_edited": false,
+-     "refund_minor": "3676",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "50515",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 5,
+      "refund_edited": false,
+-     "refund_minor": "4595",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "60618",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 6,
+      "refund_edited": false,
+-     "refund_minor": "5514",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "70721",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 7,
+      "refund_edited": false,
+-     "refund_minor": "6433",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "80824",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 8,
+      "refund_edited": false,
+-     "refund_minor": "7352",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "90927",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 9,
+      "refund_edited": false,
+-     "refund_minor": "8271",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "101030",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 10,
+      "refund_edited": false,
+-     "refund_minor": "9190",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "111133",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 11,
+      "refund_edited": false,
+-     "refund_minor": "10109",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "35f25de9-7299-45d3-83aa-0e048bb928a5",
+      "month": 12,
+      "refund_edited": false,
+-     "refund_minor": "11028",
++     "refund_minor": "0",
+    },
+  ]
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -4,107 +4,107 @@
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 1,
+      "refund_edited": false,
+-     "refund_minor": "919",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 2,
+      "refund_edited": false,
+-     "refund_minor": "1838",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 3,
+      "refund_edited": false,
+-     "refund_minor": "-707",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "40412",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 4,
+      "refund_edited": false,
+-     "refund_minor": "3676",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "50515",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 5,
+      "refund_edited": false,
+-     "refund_minor": "4595",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "60618",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 6,
+      "refund_edited": false,
+-     "refund_minor": "5514",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "70721",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 7,
+      "refund_edited": false,
+-     "refund_minor": "6433",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "80824",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 8,
+      "refund_edited": false,
+-     "refund_minor": "7352",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "90927",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 9,
+      "refund_edited": false,
+-     "refund_minor": "8271",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "101030",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 10,
+      "refund_edited": false,
+-     "refund_minor": "9190",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "111133",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 11,
+      "refund_edited": false,
+-     "refund_minor": "10109",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "f54ad0fb-d6ef-4134-95f6-db4cd311493a",
+      "month": 12,
+      "refund_edited": false,
+-     "refund_minor": "11028",
++     "refund_minor": "0",
+    },
+  ]
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+CAUGHT zero-kept-refunds -> last_year; edited=false; confirmed=0
+=== erase-both-flags ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 4 failed | 168 skipped) 1464ms
+     × last_year; edited=true; confirmed=0 94ms
+     × last_year; edited=true; confirmed=0.5 73ms
+     × drobne-last_year; edited=true; confirmed=0 67ms
+     × drobne-last_year; edited=true; confirmed=0.5 64ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 168 skipped (172)
+   Start at  16:29:28
+   Duration  1.63s (transform 70ms, setup 0ms, import 111ms, tests 1.46s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -9,14 +9,14 @@
+      "refund_minor": "919",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "95b42836-2b68-4b83-a6d7-d2852aeb9cbe",
+      "month": 2,
+-     "refund_edited": true,
++     "refund_edited": false,
+      "refund_minor": "1838",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+@@ -99,11 +99,11 @@
+      "refund_minor": "10109",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "95b42836-2b68-4b83-a6d7-d2852aeb9cbe",
+      "month": 12,
+      "refund_edited": false,
+      "refund_minor": "11028",
+    },
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -9,14 +9,14 @@
+      "refund_minor": "919",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "91c2b845-44e2-4c3b-8bc8-0348fcf334b4",
+      "month": 2,
+-     "refund_edited": true,
++     "refund_edited": false,
+      "refund_minor": "1838",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+@@ -99,11 +99,11 @@
+      "refund_minor": "10109",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "91c2b845-44e2-4c3b-8bc8-0348fcf334b4",
+      "month": 12,
+      "refund_edited": false,
+      "refund_minor": "11028",
+    },
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -9,14 +9,14 @@
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "f28ee15b-1894-4ad2-bd26-dd569a451afc",
+      "month": 2,
+-     "refund_edited": true,
++     "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+@@ -99,11 +99,11 @@
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "f28ee15b-1894-4ad2-bd26-dd569a451afc",
+      "month": 12,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -9,14 +9,14 @@
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "e922b1e7-7d8b-42a7-b5be-71d37c810433",
+      "month": 2,
+-     "refund_edited": true,
++     "refund_edited": false,
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "30309",
+      "currency": "PLN",
+@@ -99,11 +99,11 @@
+      "refund_minor": "0",
+    },
+    {
+      "amount_minor": "999999999999999",
+      "currency": "PLN",
+-     "edited": true,
++     "edited": false,
+      "line_id": "e922b1e7-7d8b-42a7-b5be-71d37c810433",
+      "month": 12,
+      "refund_edited": false,
+      "refund_minor": "0",
+    },
+
+ ❯ assertKept tests/budget-fix-168.test.ts:79:28
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+       |                            ^
+     80|   expect(await months(nextLine)).toEqual(next);
+     81|   expect(await baseline()).toEqual(frozen);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+CAUGHT erase-both-flags -> last_year; edited=true; confirmed=0
+=== trust-client-confirmation ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 2 failed | 170 skipped) 1364ms
+     × last_year; edited=true; confirmed=999 93ms
+     × drobne-last_year; edited=true; confirmed=999 59ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 170 skipped (172)
+   Start at  16:29:29
+   Duration  1.53s (transform 66ms, setup 0ms, import 105ms, tests 1.36s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=999
+AssertionError: expected { ok: false, …(2) } to deeply equal { ok: true }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
++   "overwrites": 3,
++   "reason": "overwrites-changed",
+  }
+
+ ❯ assertKept tests/budget-fix-168.test.ts:78:39
+     76|   const members = [...await sql`select * from public.budget_drobne_mem…
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+       |                                       ^
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+CAUGHT trust-client-confirmation -> last_year; edited=true; confirmed=999
+=== recompute-Y-plus-1 ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 4 failed | 168 skipped) 1467ms
+     × last_year; edited=false; confirmed=0 98ms
+     × last_year; edited=false; confirmed=0.5 65ms
+     × drobne-last_year; edited=false; confirmed=0 58ms
+     × drobne-last_year; edited=false; confirmed=0.5 58ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 168 skipped (172)
+   Start at  16:29:31
+   Duration  1.63s (transform 66ms, setup 0ms, import 104ms, tests 1.47s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "8134cdd3-c898-4795-8f0c-3a150eed229f",
+      "month": 1,
+      "refund_edited": false,
+-     "refund_minor": "919",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:80:34
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+       |                                  ^
+     81|   expect(await baseline()).toEqual(frozen);
+     82|   expect([...await sql`select * from public.budget_drobne_members orde…
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0.5
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(9) ] to deeply equal [ { …(7) }, { …(7) }, { …(7) }, …(9) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "currency": "PLN",
+      "edited": false,
+      "line_id": "501b9d63-bd8d-4f0f-8ef1-ff22eadfee1b",
+      "month": 1,
+      "refund_edited": false,
+-     "refund_minor": "919",
++     "refund_minor": "0",
+    },
+    {
+      "amount_minor": "0",
+      "currency": "PLN",
+      "edited": false,
+
+ ❯ assertKept tests/budget-fix-168.test.ts:80:34
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+       |                                  ^
+     81|   expect(await baseline()).toEqual(frozen);
+     82|   expect([...await sql`select * from public.budget_drobne_members orde…
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0.5
+AssertionError: expected { ok: false, reason: 'invalid' } to deeply equal { ok: true }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
++   "reason": "invalid",
+  }
+
+ ❯ assertKept tests/budget-fix-168.test.ts:78:39
+     76|   const members = [...await sql`select * from public.budget_drobne_mem…
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+       |                                       ^
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+CAUGHT recompute-Y-plus-1 -> last_year; edited=false; confirmed=0
+=== require-W4-before-empty-check ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 1 failed | 171 skipped) 1262ms
+     × refund; edited=true; confirmed=undefined 78ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 171 skipped (172)
+   Start at  16:29:33
+   Duration  1.43s (transform 68ms, setup 0ms, import 107ms, tests 1.26s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=undefined
+AssertionError: expected { ok: false, reason: 'confirm', …(1) } to deeply equal { ok: true }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
++   "overwrites": 3,
++   "reason": "confirm",
+  }
+
+ ❯ assertKept tests/budget-fix-168.test.ts:78:39
+     76|   const members = [...await sql`select * from public.budget_drobne_mem…
+     77|   expect(before).toHaveLength(12);
+     78|   expect(await invoke(op, confirmed)).toEqual({ ok: true });
+       |                                       ^
+     79|   expect(await months(id)).toEqual(before);
+     80|   expect(await months(nextLine)).toEqual(next);
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+CAUGHT require-W4-before-empty-check -> refund; edited=true; confirmed=undefined
+=== trust-client-empty-claim ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 1 failed | 171 skipped) 1312ms
+     × refund: client cannot skip W4 with undefined 103ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 171 skipped (172)
+   Start at  16:29:34
+   Duration  1.48s (transform 66ms, setup 0ms, import 104ms, tests 1.31s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with undefined
+AssertionError: expected { ok: true } to deeply equal { ok: false, reason: 'confirm', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "overwrites": 3,
+-   "reason": "confirm",
++   "ok": true,
+  }
+
+ ❯ tests/budget-fix-168.test.ts:177:44
+    175|         await prepare(op,true); await addDecember(op);
+    176|         const before=await months(target(op)), setting=await settings(…
+    177|         expect(await invoke(op,confirmed)).toEqual({ok:false,reason:co…
+       |                                            ^
+    178|         expect(await months(target(op))).toEqual(before); expect(await…
+    179|         expect(await months(nextLine)).toEqual(next);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+CAUGHT trust-client-empty-claim -> refund: client cannot skip W4 with undefined
+=== forget-new-setting ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-JYfP5U
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 2 failed | 170 skipped) 1296ms
+     × refund; edited=false; confirmed=0 90ms
+     × refund; edited=false; confirmed=0.5 63ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 170 skipped (172)
+   Start at  16:29:36
+   Duration  1.46s (transform 66ms, setup 0ms, import 105ms, tests 1.30s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=0.5
+AssertionError: expected { mode: 'average', …(3) } to deeply equal { mode: 'average', …(3) }
+
+- Expected
++ Received
+
+  {
+    "mode": "average",
+-   "refund_delay": 6,
+-   "refund_percent": 43,
+-   "refunded": true,
++   "refund_delay": null,
++   "refund_percent": null,
++   "refunded": false,
+  }
+
+ ❯ assertKept tests/budget-fix-168.test.ts:83:30
+     81|   expect(await baseline()).toEqual(frozen);
+     82|   expect([...await sql`select * from public.budget_drobne_members orde…
+     83|   expect(await settings(id)).toEqual(op === 'refund'
+       |                              ^
+     84|     ? { mode: 'average', refunded: true, refund_percent: 43, refund_de…
+     85|     : { mode: mode(op), refunded: id === line, refund_percent: id === …
+ ❯ tests/budget-fix-168.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+CAUGHT forget-new-setting -> refund; edited=false; confirmed=0
+11/11 mutations caught by assertions; unmodified external-copy baseline passed.

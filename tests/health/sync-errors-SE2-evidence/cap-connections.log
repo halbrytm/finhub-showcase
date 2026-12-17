@@ -1,0 +1,60 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 2 failed) 1927ms
+     × AC16,24–26,29,30,33: schedule first, P6 act next; uncapped ordered problems include both failed banks and P7 code only 70ms
+     × AC16: act, then oldest (never arrived first), then consent; Home cap does not cap connections 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC16,24–26,29,30,33: schedule first, P6 act next; uncapped ordered problems include both failed banks and P7 code only
+AssertionError: expected [ Array(1) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "3cc6ff14-b3ba-4fd1-a080-cd4dbb4c6271",
+-   "23d1f98e-59ce-470c-bf21-36f23d311d5a",
+-   "8ee3922e-692e-447d-b915-1f24a448809b",
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:112:44
+    110|     expect(syncCardStateOf(d.health, d.sync)).toEqual({ tone: 'red', t…
+    111|     const lines = syncProblemLines(d.health, d.sync, d.now);
+    112|     expect(lines.map(l => l.connectionId)).toEqual([iskra.id, m.id, r.id…
+       |                                            ^
+    113|     expect(lines.map(l => l.codeLine)).toEqual([null, null, 'Kod błędu…
+    114|     expect(lines.every(l => !l.detail?.includes('Kolejna próba'))).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC16: act, then oldest (never arrived first), then consent; Home cap does not cap connections
+AssertionError: expected [ …(2) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "10782c82-c904-427f-9b6e-a413ddbd7f45",
+    "e7e31d89-5a86-43b2-bf88-8f71071da7a7",
+-   "05e04299-cef1-4e16-883f-abc4b2233e8e",
+-   "ef6dc3ec-65c6-4663-ad34-9eb240dc60b8",
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:156:105
+    154|     const d = await readHomeHealth();
+    155|     const input = { ...d, dismissals: [] };
+    156|     expect(composeBanners(input,'connections').map(b => 'connectionId'…
+       |                                                                                                         ^
+    157|     expect(composeBanners(input,'home').map(b => 'connectionId' in b ?…
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 56 passed (58)
+   Start at  14:40:17
+   Duration  2.40s (transform 127ms, setup 0ms, import 345ms, tests 1.94s, environment 0ms)
+

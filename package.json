@@ -1,0 +1,65 @@
+{
+  "name": "finhub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "prepare": "if git rev-parse --git-dir >/dev/null 2>&1; then git config core.hooksPath scripts/git-hooks; fi",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "pretest": "node scripts/test-env/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pretest:e2e": "playwright install webkit",
+    "test:e2e": "playwright test",
+    "db:start": "node scripts/test-env/index.ts",
+    "db:stop": "bash scripts/docker-idle/stop.sh",
+    "db:reset": "supabase db reset",
+    "db:restart": "supabase stop && supabase start",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "web:guide": "DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.0",
+    "web:scan": "DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.0 legacy-scan src",
+    "ship-check": "bash scripts/ship-check/run.sh",
+    "verify": "bash scripts/verify/verify.sh",
+    "backup": "node scripts/production-backup/index.ts",
+    "backup:schedule:install": "bash scripts/backup-schedule/install.sh",
+    "backup:schedule:uninstall": "bash scripts/backup-schedule/install.sh --uninstall",
+    "probe:pending": "node scripts/pending-probe/index.ts",
+    "import:history": "node scripts/import-history/index.ts",
+    "import:corrections": "node scripts/import-history/import-corrections.ts",
+    "seed:mixed-merchants": "node scripts/seed-mixed-merchants/index.ts",
+    "redaction:nightly:install": "node scripts/redaction-guard/install-nightly.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.0",
+    "posthog-js": "1.447.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "postgres": "4.2.0",
+    "supabase": "3.5.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "overrides": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,80 @@
+diff --git a/src/lib/budget/data.ts b/src/lib/budget/data.ts
+index 4da013f..cc26f94 100644
+--- a/src/lib/budget/data.ts
++++ b/src/lib/budget/data.ts
+@@ -172,6 +172,9 @@ export type PrefillRead =
+       /** Y's members, to pass to prefillLine's Drobne request in part 2. */
+       drobneMembers: string[];
+       missingSeedNames: string[];
++      /** Y−1 has no plan and no visible transaction in [Y−1-01-01, Y-01-01): a re-prefill of an
++       * existing line would have nothing to read and would write zeros over it (#168). */
++      previousYearEmpty: boolean;
+     }
+   | { ok: false; reason: "no-complete-months" };
+ 
+@@ -220,6 +223,7 @@ export async function readPrefillContext(supabase: Supabase, year: number, now:
+   return {
+     ok: true, planId: current?.id ?? null, sides, drobneMembers: members,
+     missingSeedNames: seeded?.missingSeedNames ?? [],
++    previousYearEmpty: previous === undefined && rows.length === 0,
+     context: {
+       year, today, previousPlan,
+       previousYear: { rows: rows.map((row) => toListRow(row, categoryFlags)), ...marks, sides: pieceSides },
+diff --git a/src/lib/budget/edit.ts b/src/lib/budget/edit.ts
+index 7c34a75..a6f8afc 100644
+--- a/src/lib/budget/edit.ts
++++ b/src/lib/budget/edit.ts
+@@ -314,6 +314,21 @@ function contextFor(loaded: Extract<PrefillRead, { ok: true }>, categoryId: stri
+   return side === undefined ? context : { ...context, categories: [...context.categories, { id: categoryId, side }] };
+ }
+ 
++/** A re-prefill whose Y−1 is empty (#168): the new setting, the line's twelve months exactly as
++ * stored — amounts, refunds and both hand-edit flags. Nothing is overwritten, so the count the RPC
++ * compares (BU052) is the stored one, not the client's, and Y+1's refunds (p% of Y's unchanged
++ * amounts) need no write. `members` is the Drobne basis a mode change carries. */
++function keepMonths(
++  line: LineState, setting: { mode: LineMode; refund: LineState["refund"] }, members: string[] | null,
++) {
++  return {
++    line: { mode: setting.mode, refund: setting.refund, months: line.months.map((m) => ({ ...m })) },
++    nextYear: null,
++    confirmedOverwrites: overwritesOf(line.months),
++    ...(members !== null && line.kind === "drobne" ? { members } : {}),
++  };
++}
++
+ /** The confirmation step shared by both re-prefills (brief decision 3: two calls). */
+ function confirmation(months: readonly PlanLineMonth[], confirmed: unknown): LineOutcome | null {
+   const overwrites = overwritesOf(months);
+@@ -461,9 +476,13 @@ export async function performSwitchLineMode(
+   return saveLine(supabase, lineId, async ({ line, next }) => {
+     if (line.mode === mode) return { outcome: { ok: true } };
+     const refused = confirmation(line.months, confirmed);
+-    if (refused !== null) return { outcome: refused };
+     const loaded = await readPrefillContext(supabase, line.year, now);
+-    if (!loaded.ok) return { outcome: { ok: false, reason: "no-complete-months" } };
++    if (!loaded.ok) return { outcome: refused ?? { ok: false, reason: "no-complete-months" } };
++    if (loaded.previousYearEmpty) {
++      // #168: Y−1 has nothing to prefill from — store the mode, keep every month as stored.
++      return { write: keepMonths(line, { mode, refund: line.refund }, loaded.drobneMembers) };
++    }
++    if (refused !== null) return { outcome: refused };
+     const request: LineRequest = line.kind === "drobne"
+       ? { kind: "drobne", members: loaded.drobneMembers, mode }
+       : { kind: "category", categoryId: line.categoryId!, mode, refund: line.refund };
+@@ -525,9 +544,13 @@ export async function performSetLineRefunded(
+     const side = await readSide(supabase, line.planId, line.categoryId);
+     if (side !== "wydatki") return { outcome: { ok: false, reason: "not-wydatki" } };
+     const refused = confirmation(line.months, confirmed);
+-    if (refused !== null) return { outcome: refused };
+     const loaded = await readPrefillContext(supabase, line.year, now);
+-    if (!loaded.ok) return { outcome: { ok: false, reason: "no-complete-months" } };
++    if (!loaded.ok) return { outcome: refused ?? { ok: false, reason: "no-complete-months" } };
++    if (loaded.previousYearEmpty) {
++      // #168: Y−1 has nothing to prefill from — store p and n, keep every month as stored.
++      return { write: keepMonths(line, { mode: line.mode, refund }, null) };
++    }
++    if (refused !== null) return { outcome: refused };
+     const prefilled = prefillLine(contextFor(loaded, line.categoryId), {
+       kind: "category", categoryId: line.categoryId, mode: line.mode, refund,
+     });

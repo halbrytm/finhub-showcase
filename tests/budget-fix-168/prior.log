@@ -1,0 +1,91 @@
+=== Current #168 source, retained expired-HOLD regression tests ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-PoxpMQ
+
+ ❯ tests/budget-fix-168.test.ts (172 tests | 10 failed | 162 skipped) 3174ms
+     × average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined 288ms
+     × average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999 245ms
+     × last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined 283ms
+     × last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999 294ms
+     × drobne-average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined 283ms
+     × drobne-average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999 80ms
+     × drobne-last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined 56ms
+     × drobne-last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999 55ms
+     × refund: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined 60ms
+     × refund: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999 57ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 162 skipped (172)
+   Start at  16:28:16
+   Duration  3.34s (transform 66ms, setup 0ms, import 104ms, tests 3.17s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: an expired HOLD is still a transaction, not an empty Y−1; confirmed=undefined
+AssertionError: expected { ok: true } to deeply equal { ok: false, reason: 'confirm', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "overwrites": 3,
+-   "reason": "confirm",
++   "ok": true,
+  }
+
+ ❯ tests/budget-fix-168.test.ts:206:40
+    204|     const before=await months(target(op)), setting=await settings(targ…
+    205|     // R2/R3 say transactions, not visible/counted ones; old W4 behavi…
+    206|     expect(await invoke(op,confirmed)).toEqual({ok:false,reason:confir…
+       |                                        ^
+    207|     expect(await months(target(op))).toEqual(before); expect(await set…
+    208|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: an expired HOLD is still a transaction, not an empty Y−1; confirmed=999
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "overwrites": 3,
+-   "reason": "overwrites-changed",
++   "ok": true,
+  }
+
+ ❯ tests/budget-fix-168.test.ts:206:40
+    204|     const before=await months(target(op)), setting=await settings(targ…
+    205|     // R2/R3 say transactions, not visible/counted ones; old W4 behavi…
+    206|     expect(await invoke(op,confirmed)).toEqual({ok:false,reason:confir…
+       |                                        ^
+    207|     expect(await months(target(op))).toEqual(before); expect(await set…
+    208|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+
+=== Pre-fix source, identical expired-HOLD regression tests ===
+
+ RUN  v4.1.12 /private/tmp/finhub-168-mutation-PoxpMQ
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed | 162 skipped (172)
+   Start at  16:28:20
+   Duration  1.85s (transform 68ms, setup 0ms, import 108ms, tests 1.68s, environment 0ms)
+
+
+REGRESSION CONFIRMED: current source fails; identical tests pass on pre-fix data.ts/edit.ts.

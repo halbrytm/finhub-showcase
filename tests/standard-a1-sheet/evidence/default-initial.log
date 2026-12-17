@@ -1,0 +1,766 @@
+[WebServer] (node:76001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76034) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76039) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 450 tests using 1 worker
+
+(node:76121) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+L1 measurement {"path":"/","timing":"goto","total":4,"late":0,"maxIdentical":1,"firstRequests":[{"path":"/transakcje","ms":3,"prefetch":true},{"path":"/transakcje","ms":7,"prefetch":true},{"path":"/miesiac","ms":26,"prefetch":true},{"path":"/wiecej","ms":26,"prefetch":true}]}
+  ✓    1 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /, clear after goto, ten seconds then tab and reload (10.9s)
+L1 measurement {"path":"/","timing":"hydration","total":0,"late":0,"maxIdentical":0,"firstRequests":[]}
+  ✓    2 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /, clear after hydration, ten seconds then tab and reload (10.7s)
+L1 measurement {"path":"/transakcje","timing":"goto","total":2,"late":0,"maxIdentical":1,"firstRequests":[{"path":"/","ms":11,"prefetch":true},{"path":"/wiecej","ms":11,"prefetch":true}]}
+  ✓    3 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /transakcje, clear after goto, ten seconds then tab and reload (10.6s)
+L1 measurement {"path":"/transakcje","timing":"hydration","total":2,"late":0,"maxIdentical":1,"firstRequests":[{"path":"/","ms":2,"prefetch":true},{"path":"/wiecej","ms":2,"prefetch":true}]}
+  ✓    4 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /transakcje, clear after hydration, ten seconds then tab and reload (10.6s)
+L1 measurement {"path":"/wiecej","timing":"goto","total":9,"late":0,"maxIdentical":1,"firstRequests":[{"path":"/wiecej/polaczenia","ms":4,"prefetch":true},{"path":"/wiecej/gotowka","ms":5,"prefetch":true},{"path":"/wiecej/aktualizacja-salda","ms":5,"prefetch":true},{"path":"/wiecej/kategorie","ms":5,"prefetch":true},{"path":"/wiecej/sprzedawcy","ms":7,"prefetch":true},{"path":"/wiecej/powiadomienia","ms":7,"prefetch":true},{"path":"/","ms":8,"prefetch":true},{"path":"/transakcje","ms":9,"prefetch":true},{"path":"/miesiac","ms":10,"prefetch":true}]}
+  ✓    5 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /wiecej, clear after goto, ten seconds then tab and reload (10.6s)
+L1 measurement {"path":"/wiecej","timing":"hydration","total":9,"late":0,"maxIdentical":1,"firstRequests":[{"path":"/wiecej/sprzedawcy","ms":4,"prefetch":true},{"path":"/wiecej/powiadomienia","ms":4,"prefetch":true},{"path":"/wiecej/polaczenia","ms":4,"prefetch":true},{"path":"/wiecej/gotowka","ms":4,"prefetch":true},{"path":"/wiecej/aktualizacja-salda","ms":6,"prefetch":true},{"path":"/wiecej/kategorie","ms":6,"prefetch":true},{"path":"/","ms":16,"prefetch":true},{"path":"/transakcje","ms":17,"prefetch":true},{"path":"/miesiac","ms":17,"prefetch":true}]}
+  ✓    6 [webkit-iphone] › tests/e2e/auth-prefetch-loop.spec.ts:10:5 › Task 03 L1/L2: /wiecej, clear after hydration, ten seconds then tab and reload (10.6s)
+  ✓    7 [webkit-iphone] › tests/e2e/auth.spec.ts:29:1 › AC1: signed-out pages, nested and lookalike paths show only the login, never household data (2.5s)
+  ✓    8 [webkit-iphone] › tests/e2e/auth.spec.ts:39:1 › AC3: password reaches the code, not data; short, long and non-numeric codes never unlock; the code opens Home; /login at aal2 returns Home (1.4s)
+  ✓    9 [webkit-iphone] › tests/e2e/auth.spec.ts:70:1 › AC3a: enrolment exposes URI, copyable secret and QR, but only its first code opens the app (1.5s)
+  ✓   10 [webkit-iphone] › tests/e2e/auth.spec.ts:99:1 › AC4: a non-member sees the refusal, never data, and keeps no server-side session (772ms)
+  ✓   11 [webkit-iphone] › tests/e2e/auth.spec.ts:108:1 › AC5: copied device cookies reopen without login, but logout invalidates them (1.4s)
+  ✓   12 [webkit-iphone] › tests/e2e/auth.spec.ts:130:1 › adversarial: a member visiting the non-member sign-out URL stays signed in (1.1s)
+  ✓   13 [webkit-iphone] › tests/e2e/auth.spec.ts:138:1 › adversarial: deleting the GoTrue session before JWT expiry returns login, not data (774ms)
+  ✓   14 [webkit-iphone] › tests/e2e/auth.spec.ts:247:1 › cookies: password, aal2 and sign-out writes carry the flags, the browser cannot read them, and no session-bearing or action response may be stored (1.1s)
+  ✓   15 [webkit-iphone] › tests/e2e/auth.spec.ts:284:1 › cookies: forwarded HTTPS makes password, aal2, refresh and sign-out writes Secure; a refresh after an expired token writes the same flags over HTTP (1.8s)
+  ✓   16 [webkit-iphone] › tests/e2e/auth.spec.ts:367:1 › access: anon, a member at aal1 and an aal2 non-member get no page and no route handler; a member's malformed or unknown ids are refused (7.2s)
+  ✓   17 [webkit-iphone] › tests/e2e/auth.spec.ts:400:1 › #114: all five screens return no household payload for anon, aal1, outsider or revoked cookies (669ms)
+  ✓   18 [webkit-iphone] › tests/e2e/auth.spec.ts:444:3 › Package 6 C route guard: anonymous receives 307 without household data (7ms)
+  ✓   19 [webkit-iphone] › tests/e2e/auth.spec.ts:444:3 › Package 6 C route guard: aal1 receives 401 without household data (107ms)
+  ✓   20 [webkit-iphone] › tests/e2e/auth.spec.ts:444:3 › Package 6 C route guard: outsider receives 403 without household data (81ms)
+  -   21 [webkit-iphone] › tests/e2e/budget-216-shots.spec.ts:19:1 › #216 B1: Weterynarz plan 0 in the lines and in Nieplanowane; Media Expert ⚡; Paliwo over plan only in its line
+  ✓   22 [webkit-iphone] › tests/e2e/cash.spec.ts:32:1 › AC29/AC30/§4.3: an invalid entry names its fields and saves nothing; add, edit, a cancelled and a confirmed delete each update the cash row and the filtered totals (3.4s)
+  ✓   23 [webkit-iphone] › tests/e2e/cash.spec.ts:93:1 › #82 §4.3/AC23/§4.6: no add in the list's header; at 390 pt the title and switcher share a row; the entry sits in RĘCZNIE above Aktualizacja salda; its fields in order, the amount focused (603ms)
+  ✓   24 [webkit-iphone] › tests/e2e/cash.spec.ts:121:1 › #82/§4.4: an edited date keeps the source list; on the details a cash entry has no bank lines, its comment opens in place with author and time, and the menu's Edytuj and Usuń use their own returns (2.4s)
+  ✓   25 [webkit-iphone] › tests/e2e/cash.spec.ts:169:1 › G1/G2/G4 #143: create with optional comment, see its author/time in details, rename in place and cancel; bank details have no rename (1.3s)
+  ✓   26 [webkit-iphone] › tests/e2e/cash.spec.ts:220:1 › G2 #143 partial-save outcome: the member sees the warning and cannot submit a duplicate (523ms)
+  ✓   27 [webkit-iphone] › tests/e2e/category-picker.spec.ts:42:3 › merchant-retro AC21a/D-5: list drawer names the merchant and other count; zero stays unchanged (1.1s)
+  ✓   28 [webkit-iphone] › tests/e2e/category-picker.spec.ts:42:3 › merchant-retro AC21a/D-5: details drawer names the merchant and other count; zero stays unchanged (1.2s)
+  ✓   29 [webkit-iphone] › tests/e2e/category-picker.spec.ts:42:3 › merchant-retro AC21a/D-5: description fallback drawer names the merchant and other count; zero stays unchanged (1.2s)
+  ✓   30 [webkit-iphone] › tests/e2e/category-picker.spec.ts:95:1 › K-AC1/K-AC2: badges on Transakcje, Home and Miesiąc, plus details Zmień, open the same screen, and back writes nothing (1.3s)
+  ✓   31 [webkit-iphone] › tests/e2e/category-picker.spec.ts:126:1 › K-AC3/K-AC4/K-AC5/K-AC9: eight tiles, inline groups, empty-focus continuity, diacritic search, no match and clear (418ms)
+  ✓   32 [webkit-iphone] › tests/e2e/category-picker.spec.ts:190:1 › K-AC1/K-AC2/K-AC5: the category screen hides the shell, starts unfocused, and restores the list's scroll on back and on a pick; the account sheet pins the page (1.5s)
+  ✓   33 [webkit-iphone] › tests/e2e/category-picker.spec.ts:218:1 › K-AC2/K-AC1: Escape closes an unfocused category screen without a backdrop (370ms)
+  ✓   34 [webkit-iphone] › tests/e2e/category-picker.spec.ts:226:1 › B2-1/#82: closing the category picker returns to the cash screen, not a nested sheet (413ms)
+  ✓   35 [webkit-iphone] › tests/e2e/details.spec.ts:23:1 › details AC21: Home, Transakcje and Miesiąc rows open details, a badge opens the drawer, and back keeps the origin and its month (1.3s)
+  ✓   36 [webkit-iphone] › tests/e2e/details.spec.ts:53:1 › details 2026-10-27: the category badge opens the category drawer, categorised or not; the header card has no colour strip (563ms)
+  ✓   37 [webkit-iphone] › tests/e2e/details.spec.ts:71:1 › details AC25/AC26: the Ignoruj switch takes the row out of the totals and back; a closed month's row keeps it enabled (soft close) (1.7s)
+  ✓   38 [webkit-iphone] › tests/e2e/details.spec.ts:97:1 › details §9/holds AC13/AC12 (#208): malformed, absent and expired ids are not found, a paired hold opens its booked row; a pending hold shows its line, fully on screen; booked rows have none; back stays local (2.6s)
+  ✓   39 [webkit-iphone] › tests/e2e/details.spec.ts:165:1 › comment AC9–AC12: no „Edytuj”, an empty card reads „Dodaj komentarz”; a tap opens the field focused with counter and buttons; Zapisz saves and names author and time (584ms)
+  ✓   40 [webkit-iphone] › tests/e2e/details.spec.ts:186:1 › comment AC14: over 500 characters the counter is red and Zapisz is off; nothing is saved (271ms)
+  ✓   41 [webkit-iphone] › tests/e2e/details.spec.ts:203:1 › comment AC15: Anuluj, leaving by address and leaving by client Back all discard the draft and keep the stored comment (749ms)
+  ✓   42 [webkit-iphone] › tests/e2e/details.spec.ts:230:1 › comment #180 S3: the other member saves while the field is open; Zapisz is refused in Polish and the typed text stays (473ms)
+  ✓   43 [webkit-iphone] › tests/e2e/details.spec.ts:254:1 › comment C2 (§4.4): with the field open, „Zapisz” and „Anuluj” are inside the viewport and above the tab bar (264ms)
+  ✓   44 [webkit-iphone] › tests/e2e/details.spec.ts:277:1 › comments AC17/S3/AC2: Home and Transakcje show the first line; the last editor is named to both members; a comment clears only its writer's highlight (1.4s)
+  ✓   45 [webkit-iphone] › tests/e2e/details.spec.ts:326:1 › comments phone fit: with a short viewport the field and Zapisz stay visible and the page body is pinned (320ms)
+  ✓   46 [webkit-iphone] › tests/e2e/details.spec.ts:355:1 › opening AC20/AC21: a row opened from Transakcje, Home or Miesiąc keeps its paint until details replace it, clears for the opener only, comes back by client Back without a reload, and stays cleared on every later list; the untouched row and the other member keep theirs (3.1s)
+  ✓   47 [webkit-iphone] › tests/e2e/details.spec.ts:425:1 › opening S5: lists, hovered rows, Podziel/Połącz and their Back links, and a paired partner's link do not clear before an explicit open; the tap does (4.2s)
+  ✓   48 [webkit-iphone] › tests/e2e/details.spec.ts:473:1 › C1/C2 (2026-10-15): Komentarz sits directly under Kategoria, before Opis z banku and Ustawienia (231ms)
+  ✓   49 [webkit-iphone] › tests/e2e/details.spec.ts:506:3 › Budżet E3 on details › §4.10/B3a: Jednorazowy in a year with no plan is unavailable, in the frame's words (238ms)
+  ✓   50 [webkit-iphone] › tests/e2e/details.spec.ts:521:3 › Budżet E3 on details › AC40/§4.10: Jednorazowy flags the piece and clears it again; the category card is unchanged (AC41) (471ms)
+  ✓   51 [webkit-iphone] › tests/e2e/details.spec.ts:539:3 › Budżet E3 on details › §4.10: Przypnij do pozycji opens the picker; the chosen item is pinned and named on details (503ms)
+  ✓   52 [webkit-iphone] › tests/e2e/details.spec.ts:559:3 › Budżet E3 on details › B5d: no category shows „Najpierw nadaj kategorię”, which opens the drawer; a pick turns it into B5's rows (651ms)
+  ✓   53 [webkit-iphone] › tests/e2e/details.spec.ts:588:3 › Budżet E3 on details › B5d/AC34: an own transfer and an uncategorised row ignored in settlements still have no BUDŻET section, and no hint (499ms)
+  ✓   54 [webkit-iphone] › tests/e2e/details.spec.ts:605:1 › budget E2-c picker opens prefilled B4, saves new item and returns to pinned details with confirmation (621ms)
+  ✓   55 [webkit-iphone] › tests/e2e/details.spec.ts:619:1 › package 6 D AC11/AC15: B7 lists OTWARTE, then „Zrealizowane · n” collapsed; a tap opens it and a marked item takes the pin (522ms)
+  ✓   56 [webkit-iphone] › tests/e2e/details.spec.ts:643:1 › #205: provenance in the badge row, right-aligned 11 px, no divider; comment stamp 11 px right, 3 px under, no divider (235ms)
+  ✓   57 [webkit-iphone] › tests/e2e/drawers-at-once.spec.ts:35:1 › single drawer: the list and the row's tick are on the first paint while the toggle is still on its way (3.6s)
+  ✓   58 [webkit-iphone] › tests/e2e/drawers-at-once.spec.ts:47:1 › single drawer: a pick before the toggle lands is held (glint) and applied when it lands (3.4s)
+  ✓   59 [webkit-iphone] › tests/e2e/drawers-at-once.spec.ts:61:1 › bulk drawer: the list is there at once; the warning arrives later in its reserved room (4.6s)
+  ✓   60 [webkit-iphone] › tests/e2e/drawers-at-once.spec.ts:91:1 › bulk: rooms whose parts arrive hidden collapse when the screen is quiet (3.7s)
+  ✓   61 [webkit-iphone] › tests/e2e/drawers-at-once.spec.ts:99:1 › bulk: a finger on the sheet when the counts land keeps the gap (3.8s)
+  ✓   62 [webkit-iphone] › tests/e2e/home-cards-frame.spec.ts:11:1 › home cards #88: header icon, short bar, tight rows, as frame E5 (280ms)
+  ✓   63 [webkit-iphone] › tests/e2e/home.spec.ts:28:1 › seen: a direct Transakcje visit does not open the app; Home, returning to the foreground and Odśwież do (695ms)
+  ✓   64 [webkit-iphone] › tests/e2e/home.spec.ts:46:1 › highlight: a pick, a bulk pick and an own-transfer mark clear only the editor's new rows, at once, after Cofnij and after reload (4.7s)
+  ✓   65 [webkit-iphone] › tests/e2e/home.spec.ts:104:1 › days: Dziś above the 852 pt fold, every day of the week in full, only earlier new rows behind the button, and Odśwież reads without a sync (453ms)
+  ✓   66 [webkit-iphone] › tests/e2e/home.spec.ts:147:1 › banners: a red banner has no dismiss; a consent banner dismissed at its level stays away until a worse level, and a renewal does not bring it back (1.4s)
+  ✓   67 [webkit-iphone] › tests/e2e/home.spec.ts:193:1 › #52: Home's bulk pick sends the months of the rows it holds and writes only the selected new rows; select-all on a day with none uncategorised adds nothing; Transakcje sends the selected rows’ months (4.0s)
+  ✓   68 [webkit-iphone] › tests/e2e/home.spec.ts:250:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.3s)
+  ✓   69 [webkit-iphone] › tests/e2e/home.spec.ts:295:1 › #210: Home's „Wszystkie bez kategorii” leaves an ignored row unselected, as Transakcje does (1.2s)
+  ✓   70 [webkit-iphone] › tests/e2e/home.spec.ts:311:1 › SE2 AC1,3,17,27,34: balance banner ink, two-line hierarchy, note on the debt row and unbroken tier at phone widths (866ms)
+  ✓   71 [webkit-iphone] › tests/e2e/home.spec.ts:361:1 › SE2 AC16,29,33: dead schedule is first, P6 act keeps Odnów, consent is last and only two banners render (408ms)
+  -   72 [webkit-iphone] › tests/e2e/home.spec.ts:389:1 › SE2 clock AC28: second scheduled failed chain renders frame SE2 verbatim
+  -   73 [webkit-iphone] › tests/e2e/home.spec.ts:408:1 › SE2 clock AC12,32: limit banner renders frame SE4 verbatim
+  ✓   74 [webkit-iphone] › tests/e2e/miesiac.spec.ts:75:1 › AC6: one switcher shares its month through both tabs; forward is disabled on the current month, whose link opens its uncategorised rows (681ms)
+  ✓   75 [webkit-iphone] › tests/e2e/miesiac.spec.ts:110:1 › AC33/AC7/AC38: a complete past month closes in one tap, records who and when, shows closed on both tabs, and the unlock sheet's Anuluj keeps it closed while Odblokuj opens it (3.2s)
+  ✓   76 [webkit-iphone] › tests/e2e/miesiac.spec.ts:154:1 › AC34: closing a month with gaps asks first and names exactly what is missing; Anuluj writes nothing; Zamknij mimo to closes (2.9s)
+  ✓   77 [webkit-iphone] › tests/e2e/miesiac.spec.ts:178:1 › soft close AC6–AC9/AC12: the closed line names who, the change count opens exactly the changed rows, the filter clears, re-closing recounts, and the unlock sheet says what it does (971ms)
+  ✓   78 [webkit-iphone] › tests/e2e/miesiac.spec.ts:218:1 › past open month: a four-row preview, an overflow link to the filtered list, and a pick from the preview updates count and list (967ms)
+  ✓   79 [webkit-iphone] › tests/e2e/miesiac.spec.ts:256:1 › #95 AC1: the title left and the switcher right on one row, the period beneath (237ms)
+  ✓   80 [webkit-iphone] › tests/e2e/miesiac.spec.ts:267:1 › #95 AC2–AC7: Pozostałe expands in order without navigating, with chevrons and two ways to fold, figures and bar unchanged; a member line opens the month's filtered list (763ms)
+  ✓   81 [webkit-iphone] › tests/e2e/miesiac.spec.ts:312:1 › #95 AC8: entry, reload, tab re-entry and both directions of month switching start collapsed (763ms)
+  ✓   82 [webkit-iphone] › tests/e2e/miesiac.spec.ts:352:1 › pressed: Miesiąc's lines get an 8 px rounded #EFEBDF layer that moves nothing; tab bar, month arrows, filter button, a Więcej row, a transaction row and its badge press #EFEBDF; an accent button #185A4A, a disabled one nothing (2.1s)
+  ✓   83 [webkit-iphone] › tests/e2e/miesiac.spec.ts:425:2 › budget-e1 phone navigation › Miesiąc always opens Przepływ after Budżet was shown; the switch keeps a historical month both ways; tab highlight, sheet focus and Drobne (1.2s)
+  ✓   84 [webkit-iphone] › tests/e2e/miesiac.spec.ts:444:2 › budget-e1 phone navigation › Anuluj on a new item returns to the month at the place „+ Dodaj” was tapped (580ms)
+  ✓   85 [webkit-iphone] › tests/e2e/miesiac.spec.ts:456:2 › budget-e1 phone navigation › R1 switch to Przepływ from a FUTURE budget month opens the current month (432ms)
+  ✓   86 [webkit-iphone] › tests/e2e/miesiac.spec.ts:462:2 › budget-e1 phone navigation › §4.10 B2 create stays on the shown month, now draft (485ms)
+  ✓   87 [webkit-iphone] › tests/e2e/miesiac.spec.ts:480:2 › budget-e1 phone navigation › package-6 AC4/AC5: the header row reads Plan · Faktycznie · Bilans and stays pinned under the top while its card scrolls, leaving with the card’s end (774ms)
+  ✓   88 [webkit-iphone] › tests/e2e/miesiac.spec.ts:513:2 › budget-e1 phone navigation › package-6 AC6: expanded „+ n linii bez ruchu” survives leaving through a line and coming Back, for that month only (734ms)
+  ✓   89 [webkit-iphone] › tests/e2e/miesiac.spec.ts:542:2 › budget-e1 phone navigation › package-6 AC7: while expanded, „Zwiń” at the section’s end collapses it — and it stays collapsed after Back (598ms)
+{"scenario":"budget-e1-local-production-build","samples":[134,144,124,129,123,126,131,109,131,149],"medianMs":130,"method":"Playwright click start to summary visible plus two animation frames, WebKit, local DB"}
+  ✓   90 [webkit-iphone] › tests/e2e/miesiac.spec.ts:566:1 › budget-e1 local diagnostic: ten switch opens to painted figures (not the production AC56 gate) (2.5s)
+  ✓   91 [webkit-iphone] › tests/e2e/miesiac.spec.ts:576:1 › budget E2-a/b B1 item and overdue chevrons open B3; add opens B4; month survives Back (892ms)
+  ✓   92 [webkit-iphone] › tests/e2e/miesiac.spec.ts:590:1 › #207: „Zapisz pozycję” pinned above the tab bar; no top-bar Zapisz; title centred; „Usuń pozycję” scrolls clear (679ms)
+  ✓   93 [webkit-iphone] › tests/e2e/miesiac.spec.ts:619:1 › budget E2 offline form retains edits and sends queued save on reconnect without a second tap (480ms)
+  ✓   94 [webkit-iphone] › tests/e2e/miesiac.spec.ts:632:1 › package 6 AC16/AC17: B3 pills in their group tint with ink text; over plan the bar splits at Σ payments, excess red; inflows row with saldo (463ms)
+  ✓   95 [webkit-iphone] › tests/e2e/miesiac.spec.ts:677:1 › package 6 D AC12–AC14: B3 „Oznacz jako zrealizowaną” at its end; marked leaves ZALEGŁE; „Przywróć jako otwartą” brings it back (1.3s)
+  ✓   96 [webkit-iphone] › tests/e2e/miesiac.spec.ts:707:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens (2.0s)
+  ✓   97 [webkit-iphone] › tests/e2e/miesiac.spec.ts:782:3 › audit-f4-f5 › audit-f4-f5 C1 Budżet closed month: padlock after the title before the chevron, in the pinned bar, on closed sheet cells, and the closed banner with Odblokuj directly under the header (1.6s)
+  ✓   98 [webkit-iphone] › tests/e2e/miesiac.spec.ts:842:3 › audit-f4-f5 › audit-f4-f5 C1 Budżet open months: no padlock after the title or in the pinned bar, no banner, no Odblokuj, and no padlock on an open sheet cell (961ms)
+  ✓   99 [webkit-iphone] › tests/e2e/miesiac.spec.ts:867:3 › audit-f4-f5 › audit-f4-f5 C2 Miesiąc closed month keeps „Bez kategorii w tym miesiącu” with its drawer, as a past open month; a pick works and counts as changed after the close (827ms)
+  ✓  100 [webkit-iphone] › tests/e2e/miesiac.spec.ts:901:3 › audit-f4-f5 › audit-f4-f5 C2 a closed month with nothing uncategorised draws no empty list (398ms)
+  ✓  101 [webkit-iphone] › tests/e2e/miesiac.spec.ts:923:2 › #206 prefill from a transaction › P1 P2 P4 P5 P7: list title, unchanged money, picker save returns pinned details; month Add stays blank (1.3s)
+  ✓  102 [webkit-iphone] › tests/e2e/miesiac.spec.ts:943:2 › #206 prefill from a transaction › P2 P3 P4 P8: a CRDT refund qualifies and opens as income, never showing a refunds section (552ms)
+  ✓  103 [webkit-iphone] › tests/e2e/miesiac.spec.ts:953:2 › #206 prefill from a transaction › P3 P4 P5: every split piece has its own amount/category, and all prefilled fields remain editable (2.2s)
+  ✓  104 [webkit-iphone] › tests/e2e/miesiac.spec.ts:989:2 › #206 prefill from a transaction › #175 a save whose response is lost, then „Ponów”: one item and one pin (740ms)
+  ✘  105 [webkit-iphone] › tests/e2e/miesiac.spec.ts:1017:1 › standard A.1 live unlock cannot dismiss while the action is in flight (6.7s)
+(node:76390) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  106 [webkit-iphone] › tests/e2e/pairing.spec.ts:29:1 › Sosna AC10/14/17/12/18/AC5: an upload, a repeat and an older file show the current balance and a masked account, never an alarm; a file over 1 MB is refused before it is sent (1.1s)
+  ✓  107 [webkit-iphone] › tests/e2e/pairing.spec.ts:125:1 › pairing AC16/31/32/33, T3–T6, S15/16: an offer on both sides, the picker, both sides marked on the list, an immediate break, Cofnij, a broken row offered again; Połącz only in ⋯ for an ordinary row; cash, expired hold, pre-2026 and bad ids never reach the picker; an unsafe wroc is ignored (4.2s)
+  ✓  108 [webkit-iphone] › tests/e2e/pairing.spec.ts:212:1 › #141 AC31/44: pending hold offered in picker, details link both ways, hourglass remains, break and Cofnij (1.2s)
+  ✓  109 [webkit-iphone] › tests/e2e/place-memory.spec.ts:57:3 › Transakcje: deep in the stream, details, then back link — same rows held, same place (2.1s)
+  ✓  110 [webkit-iphone] › tests/e2e/place-memory.spec.ts:57:3 › Transakcje: deep in the stream, details, then browser Back — same rows held, same place (2.0s)
+  ✓  111 [webkit-iphone] › tests/e2e/place-memory.spec.ts:79:1 › Home: scrolled down, details, then the back link — same place (1.7s)
+  ✓  112 [webkit-iphone] › tests/e2e/place-memory.spec.ts:97:1 › T1/T5 #142: re-tap after paging older months reaches current month without losing search or filters (613ms)
+  ✓  113 [webkit-iphone] › tests/e2e/place-memory.spec.ts:117:3 › T1/T5 #142 reload: older stream reaches current month keeping filters, search and mode (554ms)
+  ✓  114 [webkit-iphone] › tests/e2e/place-memory.spec.ts:117:3 › T1/T5 #142 reload: older one-month reaches current month keeping filters, search and mode (496ms)
+  ✓  115 [webkit-iphone] › tests/e2e/place-memory.spec.ts:117:3 › T1/T5 #142 reload: older amount sort reaches current month keeping filters, search and mode (513ms)
+  ✓  116 [webkit-iphone] › tests/e2e/place-memory.spec.ts:117:3 › T1/T5 #142 reload: older category sort reaches current month keeping filters, search and mode (513ms)
+  ✓  117 [webkit-iphone] › tests/e2e/place-memory.spec.ts:146:1 › T2 #142: Home re-tap reaches the top (280ms)
+  ✓  118 [webkit-iphone] › tests/e2e/place-memory.spec.ts:155:1 › T2 #142: Miesiąc re-tap reaches the top but keeps the chosen past month (276ms)
+  ✓  119 [webkit-iphone] › tests/e2e/place-memory.spec.ts:166:3 › T3/T4 #142: tab tap from another tab is a fresh visit at the top and current month (1.2s)
+  ✓  120 [webkit-iphone] › tests/e2e/place-memory.spec.ts:166:3 › T3/T4 #142: tab tap from details is a fresh visit at the top and current month (1.1s)
+  ✓  121 [webkit-iphone] › tests/e2e/place-memory.spec.ts:188:1 › T3 #142 adversarial: entering Transakcje from a past Miesiąc starts that month without restoring its remembered place (654ms)
+  -  122 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:17:1 › AC57/58 wide twelve-month grid; AC2 typed edit reloads; AC57a selection, keyboard undo/redo; AC5 approved edit
+  -  123 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:24:1 › AC57b real pointer drag, success toast and one-click undo; mixed item inert and suggestions grey
+  -  124 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:28:1 › pinned month header and hover row/column
+  -  125 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:33:1 › AC57c both net rows remain pinned with shadow until grid end
+  ✓  126 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:40:1 › phone sideways scroll keeps names visible and tap opens numeric editor (398ms)
+  ✓  127 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:46:1 › W1c expansion survives reload; blocked storage does not break toggle (671ms)
+  ✓  128 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:50:1 › E4-a B1 existing year link opens grid and Back returns to month (1.2s)
+  ✓  129 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:53:1 › route guard refuses outsider and aal1 member before grid data (674ms)
+  -  130 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:56:1 › frame shots W1 draft/approved/drag, W1c and W1d, B1
+  ✓  131 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:66:1 › E5 W2 settings entry points, refusals, field errors; W2 phone full-screen; frame shots (974ms)
+  ✓  132 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:88:1 › E5 W5 new item from „+ Pozycja” (category, payment, next-year refund) and edit from the name; phone full screen (901ms)
+  ✓  133 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:105:1 › E5 W5 edit opens from an item name with „Usuń pozycję”; phone full screen (514ms)
+  -  134 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:112:1 › E5 W5 save and a grid write on the same item made while W5 is open: neither is lost
+  -  135 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:120:1 › E5 W5 save while a grid write on the same item is still on its way: neither is lost
+  -  136 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:137:1 › E5 W4 reopens with the months the server now counts, and the second confirmation goes through
+  -  137 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:150:1 › E5 W3 suggestion count, BU023 W3b second click, approved grid; W4 and suggestion frame shots
+  -  138 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:161:1 › E5 W3 without suggestions has no discarded list
+  -  139 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:171:1 › E5 round 2 W5 takes a month changed only in the grid silently, and keeps the month it changed itself
+  -  140 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:183:1 › E5 round 2 W5 and the grid changed the same month: the save is refused with the copy, that month reloads, the next save goes
+  -  141 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:201:1 › E5 round 2 a grid write on the item made while the W5 save is on its way: neither is lost
+  -  142 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:212:1 › E5 round 2 undoing a grid edit after a W5 save of the same item keeps what W5 saved
+  -  143 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:222:1 › E5 round 2 wide: the category screen is in view the moment it opens; the grid stays visible and where it was
+  -  144 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:240:1 › E5 round 2 wide: Escape on the category screen opened from W5 closes that screen only
+  ✓  145 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:247:1 › E5 round 2 phone: after a category pick in W5 the grid keeps its sideways and vertical scroll (563ms)
+  -  146 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:261:1 › E5 round 2 W4 reopened after another month got both amount and refund hand-edited names it once and goes through
+  -  147 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:277:1 › E5 round 5 wide: the month field opens a dropdown under it; arrows and Enter pick; Escape and a press outside close it, W5 stays
+  ✓  148 [webkit-iphone] › tests/e2e/plan-grid.spec.ts:293:1 › E5 round 5 phone: the month field keeps the sheet (513ms)
+  -  149 [webkit-iphone] › tests/e2e/plan-sort-214-shots.spec.ts:14:1 › #214 the three orders, items spanning two years and one suggestion
+  -  150 [webkit-iphone] › tests/e2e/plan-sort-214-shots.spec.ts:42:1 › #215 „Przelew własny” rename sheet locked
+  ✓  151 [webkit-iphone] › tests/e2e/rows-204.spec.ts:14:1 › #204: pin line above the comment, one-off icon after the account, split with two pins, long name truncated (689ms)
+  ✓  152 [webkit-iphone] › tests/e2e/savings.spec.ts:55:1 › §8: with no positions, Home's „Oszczędności i inwestycje” card is no link and keeps its empty text (241ms)
+  ✓  153 [webkit-iphone] › tests/e2e/savings.spec.ts:79:3 › with the frames' content › AC1: tapping Home's card anywhere opens the savings screen; Back returns to Home (644ms)
+  ✓  154 [webkit-iphone] › tests/e2e/savings.spec.ts:100:3 › with the frames' content › AC9: on entry the chart is in Stan, no month selected, every bar at full colour; the current month outlined and „*” (328ms)
+  ✓  155 [webkit-iphone] › tests/e2e/savings.spec.ts:123:3 › with the frames' content › AC12/AC13: a tapped month is selected — others fade, its label bold, header, list and interest show it; tapping it again clears (1.1s)
+  ✓  156 [webkit-iphone] › tests/e2e/savings.spec.ts:151:3 › with the frames' content › AC13: „pokaż dziś ×” clears the selection and shows today; the current month tapped reads „na dziś” (410ms)
+  ✓  157 [webkit-iphone] › tests/e2e/savings.spec.ts:165:3 › with the frames' content › Zmiana: changes listed signed, a 0 level and a negative level (a withdrawal month), the zero line, the archive line in Zmiana only (757ms)
+  ✓  158 [webkit-iphone] › tests/e2e/savings.spec.ts:194:3 › with the frames' content › AC16/AC17: a position opened with Zmiana and a month opens on them; Back (browser and „‹ Oszczędności”) keeps mode and selection (655ms)
+  ✓  159 [webkit-iphone] › tests/e2e/savings.spec.ts:230:3 › with the frames' content › AC17 across a reload: the address alone restores mode and selection (552ms)
+  ✓  160 [webkit-iphone] › tests/e2e/savings.spec.ts:242:3 › with the frames' content › detail: „Miesiąc po miesiącu” newest first, seven then „Pokaż wcześniejsze miesiące”; a tapped old month opens the list and is highlighted (590ms)
+  ✓  161 [webkit-iphone] › tests/e2e/savings.spec.ts:263:3 › with the frames' content › AC19: a statement month row opens Transakcje filtered by that account and that month (312ms)
+  ✓  162 [webkit-iphone] › tests/e2e/savings.spec.ts:278:3 › with the frames' content › AC21: a statement detail offers „Wgraj wyciąg” and „Transakcje” side by side at the bottom; a manual one offers neither (690ms)
+  ✓  163 [webkit-iphone] › tests/e2e/savings.spec.ts:309:3 › with the frames' content › AC20: „Zaktualizuj stan” opens this item's update with no picker, and a save returns to the detail (mode and month kept) (582ms)
+  ✓  164 [webkit-iphone] › tests/e2e/savings.spec.ts:342:3 › with the frames' content › AC20, what the member sees: back on the detail after the save, its header shows the balance just saved (470ms)
+  ✓  165 [webkit-iphone] › tests/e2e/savings.spec.ts:364:3 › with the frames' content › ED222 ED14/15: savings return toast survives ?wroc, Cofnij refreshes the detail figures without reload and keeps its mode (1.2s)
+  ✓  166 [webkit-iphone] › tests/e2e/savings.spec.ts:402:3 › with the frames' content › return target: only a same-app path is followed; another site, protocol-relative or a script URL is ignored (3.2s)
+  ✓  167 [webkit-iphone] › tests/e2e/savings.spec.ts:470:3 › with the frames' content › AC22a: selecting and clearing a month fades the bars and the changed numbers, 150–300 ms, opacity only (1.2s)
+  ✓  168 [webkit-iphone] › tests/e2e/savings.spec.ts:488:3 › with the frames' content › AC22b/AC22c: switching mode moves each bar segment and slides the thumb, by transforms, 150–300 ms; no height animates (505ms)
+  ✓  169 [webkit-iphone] › tests/e2e/savings.spec.ts:510:3 › with the frames' content › AC23: with reduced motion every change is immediate (duration 0) — selection, clearing, mode switch, on both screens (872ms)
+  ✓  170 [webkit-iphone] › tests/e2e/savings.spec.ts:572:3 › S4 whole history › S4 AC12a/b/13: pan changes only the chart; selection is kept even offscreen; selected tap keeps window, × restores today (3.6s)
+  ✓  171 [webkit-iphone] › tests/e2e/savings.spec.ts:614:3 › S4 whole history › S4 AC12a/b: each swipe moves at most 12 months and clamps both ends; today action returns the window (1.0s)
+  ✓  172 [webkit-iphone] › tests/e2e/savings.spec.ts:630:3 › S4 whole history › S4 AC17: both Back paths keep the originating window, mode and selection after detail interactions (2.5s)
+  ✓  173 [webkit-iphone] › tests/e2e/savings.spec.ts:655:3 › S4 whole history › S4 AC12d: year line sits between Dec/Jan, labels below months outside plot, both modes on both screens (2.4s)
+  ✓  174 [webkit-iphone] › tests/e2e/savings.spec.ts:688:3 › S4 whole history › S4 AC12d: a window with no December→January inside shows no year and no year line (736ms)
+  ✓  175 [webkit-iphone] › tests/e2e/savings.spec.ts:698:3 › S4 whole history › S4 AC22e/AC23: swipe snap and today use only transform, 150–300 ms; reduced motion is immediate on both screens (2.9s)
+  ✓  176 [webkit-iphone] › tests/e2e/savings.spec.ts:736:3 › S4 whole history › S4 trusted phone touch: horizontal pans without a click-selection, sub-8 px selects, vertical scrolls the page (3.3s)
+  ✓  177 [webkit-iphone] › tests/e2e/savings.spec.ts:771:1 › S4 §8: twelve months or fewer retain twelve bars and disable panning on both screens (786ms)
+  -  178 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:97:1 › fidelity shots
+  -  179 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:129:1 › fidelity shots K1-K3: the category screen
+  -  180 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:179:1 › fidelity shots P1-P7: the split
+  -  181 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:266:1 › fidelity shots package 4: M1, M2 (Miesiąc), C1, C2 (comment in place), Home's seven days
+  -  182 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:346:1 › fidelity shots #99: the pressed state (§4.7)
+  -  183 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:382:1 › fidelity shots package 3: L1, L2, L3, L4, L3b, L5 (the transaction list)
+  -  184 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:465:1 › fidelity shots package 1: P1 (a tab tap: Miesiąc highlighted at once over the old screen, the loading glint)
+  -  185 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:490:1 › fidelity shots package 1: 1e (#119) the category sheets at once and after the counts land
+  -  186 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:533:1 › fidelity shots O2–O3d: the savings screen and the position detail
+  -  187 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:587:1 › fidelity shots S4: O2e, year markers and older-year labels on both screens
+  -  188 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:615:1 › budget-e1 B1 approved/current, draft, B1b, B1c, B2, B9, over-plan and expanded Drobne
+  -  189 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:638:1 › budget-e3 B5 unpinned, B5b pinned, B6 split, B7 picker, B8 bulk Pozycja, B8b toast
+  -  190 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:665:1 › budget E2 fidelity B3 B4 B4b B4c B4d B1 B7
+  -  191 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:681:1 › package 6 A: Więcej → Kategorie grouped by colour group
+  -  192 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:689:1 › package 6 B: AC5 sticky header mid-card and past its end; AC6/AC7 expanded lines with Zwiń
+  -  193 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:708:1 › package-6-d B3b open and marked, B1 after marking, B7c collapsed and open, B8 Pozycja
+  -  194 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:731:1 › closed-month shots
+  -  195 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers
+  -  196 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:807:1 › audit-f4-f5 Budżet and Miesiąc on a closed month
+  -  197 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:854:1 › frame shots #204 #205 #207
+  -  198 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:952:1 › frame shots #173 error boundary
+  -  199 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:964:1 › frame shots #190
+  -  200 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:1004:1 › frame shots #218 ED1–ED7: pencil and trash, warning, edit, both sheets, the Cofnij toasts
+  -  201 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:1101:1 › current shots 2026-10-31: Home, gesture, comment, selection, Miesiąc, Więcej screens, sign-in, cash
+  -  202 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:1202:1 › budget-e1 B1e next-year card on the current month
+  ✓  203 [webkit-iphone] › tests/e2e/search-filters.spec.ts:37:3 › search first, then „Bez kategorii” applies (Pokaż wyniki) (926ms)
+  ✓  204 [webkit-iphone] › tests/e2e/search-filters.spec.ts:37:3 › search first, then „Bez kategorii” applies (Back) (852ms)
+  ✓  205 [webkit-iphone] › tests/e2e/search-filters.spec.ts:51:1 › filter on with a search, then switching it off brings the categorised match back (1.3s)
+before filter: http://localhost:3100/transakcje?q=old7307e1&miesiac=2026-08 after: http://localhost:3100/transakcje?miesiac=2026-06&q=old7307e1&bez=1
+  ✓  206 [webkit-iphone] › tests/e2e/search-filters.spec.ts:64:1 › search whose matches start months back (the switcher follows them), then „Bez kategorii” applies (4.3s)
+urls: /transakcje/filtry?q=lat7307e1&miesiac=2026-10 -> /transakcje/filtry?q=lat7307e1&miesiac=2026-10 -> /transakcje/filtry?miesiac=2026-10&q=lat7307e1&bez=1 -> /transakcje/filtry?miesiac=2026-10&q=lat7307e1&bez=1 -> /transakcje?q=lat7307e1&miesiac=2026-10 -> /transakcje?q=lat7307e1&miesiac=2026-10 -> /transakcje?miesiac=2026-10&q=lat7307e1&bez=1 -> /transakcje?miesiac=2026-07&q=lat7307e1&bez=1 -> /transakcje?miesiac=2026-07&q=lat7307e1&bez=1 final: http://localhost:3100/transakcje?miesiac=2026-07&q=lat7307e1&bez=1
+  ✓  207 [webkit-iphone] › tests/e2e/search-filters.spec.ts:99:1 › production-like latency on every request from the start: typed search, then „Bez kategorii” applies (9.3s)
+list before: http://localhost:3100/transakcje?q=cl7307e1&miesiac=2026-10
+list after: http://localhost:3100/transakcje?miesiac=2026-09&q=cl7307e1&bez=1
+  ✓  208 [webkit-iphone] › tests/e2e/search-filters.spec.ts:129:1 › the search lands on a closed month: „Bez kategorii” still applies (4.3s)
+  ✓  209 [webkit-iphone] › tests/e2e/search-filters.spec.ts:157:1 › Filtry tapped while the typed search is still loading: the filters screen and the list keep the search (6.6s)
+  ✓  210 [webkit-iphone] › tests/e2e/search-filters.spec.ts:178:1 › the month follow does not overwrite the filtered address while it is still loading (4.5s)
+  ✓  211 [webkit-iphone] › tests/e2e/shell.spec.ts:12:1 › PWA: Polish document, iOS standalone metadata, fetchable manifest and PNG install icons (270ms)
+  ✓  212 [webkit-iphone] › tests/e2e/shell.spec.ts:36:1 › service worker › #148 P2: /sw.js is served as a script without a session (never redirected to /login), and the shell registers it at scope / (216ms)
+  ✓  213 [webkit-iphone] › tests/e2e/shell.spec.ts:60:1 › safe-area inset declarations protect content and the bottom bar (228ms)
+  ✓  214 [webkit-iphone] › tests/e2e/shell.spec.ts:71:1 › the 390 pt column and fixed tab bar are both centred on a wide viewport (226ms)
+  ✓  215 [webkit-iphone] › tests/e2e/shell.spec.ts:85:1 › Figtree with Polish coverage, tabular numerals, and exact design colours (232ms)
+  ✓  216 [webkit-iphone] › tests/e2e/shell.spec.ts:126:1 › opens on Home; four tabs in order, pinned to the bottom, mark the active route and switch screens by tap (1.7s)
+  ✓  217 [webkit-iphone] › tests/e2e/shell.spec.ts:152:1 › a nested missing route keeps its parent tab active; an unrelated lookalike path never activates Transakcje (415ms)
+  ✓  218 [webkit-iphone] › tests/e2e/shell.spec.ts:161:1 › runtime assets stay on this origin; utilities are emitted only from src (750ms)
+  ✓  219 [webkit-iphone] › tests/e2e/shell.spec.ts:202:1 › #115 AC1/AC2: a tab tap highlights the tab at once, keeps the old screen, and shows the glint until the new screen is in (2.0s)
+  ✓  220 [webkit-iphone] › tests/e2e/shell.spec.ts:225:1 › #115 AC1: a second tab tap during a load wins — its tab is highlighted and its screen arrives (3.0s)
+  ✓  221 [webkit-iphone] › tests/e2e/shell.spec.ts:240:1 › #115 AC3: a navigation answered quickly never shows the glint (1.0s)
+  ✓  222 [webkit-iphone] › tests/e2e/split.spec.ts:58:1 › AC4/AC5/AC7–AC10/AC12: initial state, focus, the remainder at each keystroke, red and Maksymalnie when over, empty/zero/odd input, remove, Back (936ms)
+  ✓  223 [webkit-iphone] › tests/e2e/split.spec.ts:117:1 › AC6: the part picker offers eight eligible frequent tiles, no header or memory, and excludes the remainder, the other parts and own transfers on all three entry paths; its Back returns (664ms)
+  ✓  224 [webkit-iphone] › tests/e2e/split.spec.ts:143:1 › AC11/AC15/AC3: one save shows the ordered parts and the source line; Edytuj reopens; no pairing or memory offered (661ms)
+  ✓  225 [webkit-iphone] › tests/e2e/split.spec.ts:173:1 › AC11: a network failure keeps the entries and saves nothing; a retry saves (518ms)
+  ✓  226 [webkit-iphone] › tests/e2e/split.spec.ts:190:1 › AC15/AC16: twenty parts — whole amount and two badges with +18 on the list, every part on the details (639ms)
+  ✓  227 [webkit-iphone] › tests/e2e/split.spec.ts:216:1 › AC16/§4: at 390 pt a long category pair both fit and the longer name ellipsises (241ms)
+  ✓  228 [webkit-iphone] › tests/e2e/split.spec.ts:241:1 › AC17/AC19: per-category rows show the part, the whole and the badges; long-pressing one appearance selects all three; a plain row is unchanged; Back returns to the view (2.6s)
+  ✓  229 [webkit-iphone] › tests/e2e/split.spec.ts:281:1 › AC26: a bulk pick over a split row and a plain one writes the plain row, skips the split one, says so, and leaves the split unchanged (1.6s)
+  ✓  230 [webkit-iphone] › tests/e2e/split.spec.ts:299:1 › AC30: a split cash entry's sheet links the read-only category to Podziel; amount, date and note stay editable, keep the split, and a smaller amount drops it (1.2s)
+  ✓  231 [webkit-iphone] › tests/e2e/split.spec.ts:325:1 › AC32: from Transakcje and from Home, a save and a client Back redraw the badges, and removing the parts redraws the plain badge, with no document reload (2.3s)
+[WebServer] save_split failed SP002
+  ✓  232 [webkit-iphone] › tests/e2e/split.spec.ts:355:1 › §8: a hold booked mid-edit gets the exact copy, its draft is discarded, „Otwórz zaksięgowaną” opens the booked row, and neither row is saved (596ms)
+  ✓  233 [webkit-iphone] › tests/e2e/split.spec.ts:385:1 › #230 replaces #193 A2: right swipe never opens Podziel or category; the split and plain badges still do (1.5s)
+  -  234 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B1 list, details and edit routes
+  -  235 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B1 split actions in today’s menu and Przypnij
+  -  236 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B1 comment sheet and toasts; B2 header, cards, day lists, earlier and swipe
+  -  237 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B2 sync banners and B5 sync problem
+  -  238 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B3 flow, close sheets, budget, items, form and savings
+  -  239 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:222:1 › B4 plan grid: hover, editor, toast, panel, dialog
+  -  240 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B5 settings, cash refusal, balance forms, deletion and undo
+  -  241 [webkit-iphone] › tests/e2e/standard-baseline.shots.spec.ts:49:112 › B6 login, code, enrolment, refusal and not-found
+  ✓  242 [webkit-iphone] › tests/e2e/standard-swipe.spec.ts:50:1 › AC30 a released row's face returns to 0 over duration-base with ease-enter, under the panel it uncovered (1.1s)
+  ✓  243 [webkit-iphone] › tests/e2e/standard-swipe.spec.ts:73:1 › AC31 the panels: eye for Widziane, message-square for Komentarz, 22 px, t-caption at 700 white, fading in over 200 ms (1.1s)
+  -  244 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:38:1 › SE1 h9zbK, AC34 at 320: one balance part failed
+  -  245 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:48:1 › SE2 C88OH and SW1 H6LOpk: card transactions, second failure in a row
+  -  246 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:60:1 › SP1 D5xjS: Połączenia with a balance banner and an unknown error
+  -  247 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:72:1 › SE3 urdzM: Lazur third failure, Orbita unknown error
+  -  248 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:84:1 › SE4 HZi8H: Iskra without accounts, Lazur limit
+  -  249 [webkit-iphone] › tests/e2e/sync-errors.shots.spec.ts:95:1 › HM4 bVlqK swipe right mid-gesture; #231 L narrowed by a filter and by a search
+  ✓  250 [webkit-iphone] › tests/e2e/top-band-room.spec.ts:38:1 › top band: Miesiąc's view switch, Home's header and the category screen start below the 12 pt band of the home-screen app (582ms)
+  ✓  251 [webkit-iphone] › tests/e2e/top-band-room.spec.ts:60:1 › selection on Home: the next day stays where it was, and the room for the bottom bar is at the end of the page (1.2s)
+  ✓  252 [webkit-iphone] › tests/e2e/transakcje.spec.ts:68:1 › AC8–AC14: bounded month, resolved dates, search, filters, uncategorised count and nets (3.2s)
+  ✓  253 [webkit-iphone] › tests/e2e/transakcje.spec.ts:120:1 › AC17: three keyset pages, ties at both boundaries, and an insert above the cursor (606ms)
+  ✓  254 [webkit-iphone] › tests/e2e/transakcje.spec.ts:159:1 › AC9/AC13: both views list the same filtered rows and address-based sorting preserves the URL state (1.3s)
+  ✓  255 [webkit-iphone] › tests/e2e/transakcje.spec.ts:194:1 › gestures AC15/AC16: HM4 right marks a new row seen, left opens that row's empty comment, on a bank, a pending hold and a cash row (621ms)
+  ✓  256 [webkit-iphone] › tests/e2e/transakcje.spec.ts:221:1 › comment drawer #180 S3: the other member saves while the drawer is open; Zapisz is refused in Polish, the typed text stays, and closing and opening again shows their text (546ms)
+  ✓  257 [webkit-iphone] › tests/e2e/transakcje.spec.ts:249:1 › gestures AC15/AC16/edge: short and edge right swipes open nothing; in a closed month a right swipe marks seen (HM4) and a left opens the comment (1.5s)
+  ✓  258 [webkit-iphone] › tests/e2e/transakcje.spec.ts:275:1 › gestures regression: badge tap, long-press selection and vertical drag remain distinct from swipes (1.3s)
+  ✓  259 [webkit-iphone] › tests/e2e/transakcje.spec.ts:304:1 › bulk AC27/AC21/AC26/AC28: long-press selection, overwrite warning, no memory by default, selected rows only, own-transfer mark, one Cofnij each (2.8s)
+  ✓  260 [webkit-iphone] › tests/e2e/transakcje.spec.ts:383:1 › selection: all matches reach beyond page one under a search, and a changed address ends the selection (4.0s)
+  ✓  261 [webkit-iphone] › tests/e2e/transakcje.spec.ts:417:1 › #50: an own-transfer pick and back update a page-2 day net without losing pages or scroll; another member's edit follows on render (5.7s)
+  ✓  262 [webkit-iphone] › tests/e2e/transakcje.spec.ts:455:1 › #51: Transakcje and Home show the other member's later category; an immediate Cofnij restores screen and database (8.9s)
+  ✓  263 [webkit-iphone] › tests/e2e/transakcje.spec.ts:501:1 › #51 round 2: a picked new row stays cleared across renders while an untouched new row stays new (1.2s)
+  ✓  264 [webkit-iphone] › tests/e2e/transakcje.spec.ts:564:1 › holds AC11: a pending hold's amount is in secondary ink with an hourglass beneath and screen-reader text, otherwise drawn as its booked twin, in the list, the by-category view and Miesiąc's preview (779ms)
+3b WebKit prepend delta px: 0.75 overflow-anchor support: true
+  ✓  265 [webkit-iphone] › tests/e2e/transakcje.spec.ts:643:3 › 3b held stream › AC2: prepend preserves visible anchor within 1 px, reaches today in order and stops requesting (1.4s)
+  ✓  266 [webkit-iphone] › tests/e2e/transakcje.spec.ts:675:3 › 3b held stream › empty opening automatically loads newer rows and never draws an empty state (594ms)
+  ✓  267 [webkit-iphone] › tests/e2e/transakcje.spec.ts:683:3 › 3b held stream › AC1: scrolling down crosses both month boundaries without a tap (758ms)
+  ✓  268 [webkit-iphone] › tests/e2e/transakcje.spec.ts:690:3 › 3b held stream › §4.1/AC34: older row pick never flashes back; other member wins after refresh; whole-day net changes (6.5s)
+  ✓  269 [webkit-iphone] › tests/e2e/transakcje.spec.ts:739:3 › 3b held stream › §4.1: a comment changed by the other member replaces my standing comment after the next refresh (1.9s)
+  ✓  270 [webkit-iphone] › tests/e2e/transakcje.spec.ts:767:3 › 3b held stream › failed re-read preserves rows and standing patch silently; the next render retries (1.6s)
+AC31 second hold events: [
+  {
+    type: 'pointerdown',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 252,
+    time: 2697,
+    top: 216.75,
+    scrollY: 0
+  },
+  {
+    type: 'pointerup',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 252,
+    time: 3574,
+    top: 216.75,
+    scrollY: 0
+  }
+]
+  ✓  271 [webkit-iphone] › tests/e2e/transakcje.spec.ts:787:3 › 3b held stream › AC31: select-all includes unseen months; manual selection spans months; address resets selection (5.6s)
+  ✓  272 [webkit-iphone] › tests/e2e/transakcje.spec.ts:827:3 › 3b held stream › Miesiąc select-all is bounded despite uncategorised rows in other months (1.6s)
+  ✓  273 [webkit-iphone] › tests/e2e/transakcje.spec.ts:842:3 › 3b held stream › cash added by another session enters held range on refresh without a jump or restart (1.9s)
+  ✓  274 [webkit-iphone] › tests/e2e/transakcje.spec.ts:880:3 › 3b held stream › cash edit inside held range returns without restarting at the opening page (2.1s)
+  ✓  275 [webkit-iphone] › tests/e2e/transakcje.spec.ts:949:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day (1.3s)
+  ✓  276 [webkit-iphone] › tests/e2e/transakcje.spec.ts:973:3 › list 4 stream screen › AC4: next and previous jump from the followed middle month, push history; boundaries disable arrows; empty target follows actual rows (1.8s)
+  ✓  277 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1004:3 › list 4 stream screen › AC5/AC6/AC7: one name-only header per paged month; whole-day net across page split; no account strip and account remains (1.1s)
+  ✓  278 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1025:3 › list 4 stream screen › AC5/AC30: one-month category sort has its month header and banner directly beneath it (509ms)
+  ✓  279 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1033:3 › list 4 stream screen › AC27/AC29: Miesiąc category link is bounded; arrows keep category and switch only the month (862ms)
+  ✓  280 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1057:3 › list 4 stream screen › AC30/AC35: two closed banners belong under their headers; unlock sheet and action name banner month even while switcher names another (2.4s)
+  ✓  281 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1090:3 › list 4 stream screen › AC36 refresh: rewritten month keeps selection, picks, comment and every painted scroll position; genuine top stays top (3.4s)
+  ✓  282 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1158:3 › month follow waits for the member › opened on a short oldest month, the address keeps it until the member scrolls, then follows (1.5s)
+  ✓  283 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1191:3 › list 5 header and search display › AC8/AC9: top header replaces chips totals toggle; opaque pinned bar returns to full header and follows at its bottom (923ms)
+  ✓  284 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1226:3 › list 5 header and search display › AC10: both counters count filters not search/sort/range; repeated accounts count as one (1.7s)
+  ✓  285 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1247:3 › list 5 header and search display › AC24 display (#231): all-history line covers unloaded matches; month sums, day lines, no row dates; clear removes q only (1.2s)
+  ✓  286 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1279:3 › list 5 header and search display › #231 A1/A2/A5: a filter alone puts the month sum on the month line (15/400 ink) and the line above; the full list keeps the bare name (839ms)
+  ✓  287 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1308:3 › list 5 header and search display › #231 A4: a filtered list and a search matching the same rows show the same month lines, day lines and line above (858ms)
+  ✓  288 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1328:3 › list 5 header and search display › #231 A3: no row date in Po kategoriach while narrowed; sorts 3–4 keep dates and no day lines; the line shows in every sort (2.3s)
+  ✓  289 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1352:3 › list 5 header and search display › #231 Narrowed: zmienione on a closed month turns the extras on; on an open month it does not (743ms)
+  ✓  290 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1370:3 › list 5 header and search display › §4.9 pressed: filter, clear and compact arrows paint without moving (776ms)
+  ✓  291 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1393:3 › list 5 header and search display › AC24 display: one-month locative, currency dash, no-match zero; typing waits then replaces address (884ms)
+  ✓  292 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1456:3 › list-6 filters flow › AC11 current address populates every section; static route and no tabs (508ms)
+  ✓  293 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1471:37 › list-6 filters flow › AC12 several filters apply across months using Pokaż wyniki (586ms)
+  ✓  294 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1471:37 › list-6 filters flow › AC12 several filters apply across months using browser Back (552ms)
+  ✓  295 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1487:3 › list-6 filters flow › AC18 clear stays on screen, resets all filters but preserves sort and search (469ms)
+  ✓  296 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1503:3 › list-6 filters flow › AC20/AC21 sort sheet chooses largest first in the selected month only (629ms)
+  ✓  297 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1521:3 › list-6 filters flow › AC22/AC23 picker search, eight tiles, groups and two-category OR; no write requests (723ms)
+  ✓  298 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1541:38 › list-6 filters flow › picker browser Back preserves new selection (593ms)
+  ✓  299 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1541:38 › list-6 filters flow › picker browser Back preserves cleared selection (597ms)
+  ✓  300 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1553:3 › list-6 filters flow › reload keeps pending amount; browser Back applies it; invalid and reversed ranges (751ms)
+  ✓  301 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1571:3 › list-6 filters flow › inactive category is first, selected, and can be removed (547ms)
+  ✓  302 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1581:3 › list-6 filters flow › AC28 switches changed/gaps off and returns to the stream (615ms)
+  ✓  303 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1595:3 › list-6 filters flow › direct filters URL with clean storage pushes the list (625ms)
+  ✓  304 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1605:3 › list-6 filters flow › typed identical pending URL must not reuse a stale list origin (961ms)
+  ✓  305 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1616:3 › list-6 filters flow › typed different URL discards abandoned filters (973ms)
+  ✓  306 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1626:3 › list-6 filters flow › stale picker hand-back must not overwrite a different typed filters URL (458ms)
+  ✓  307 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1638:3 › list-6 filters flow › §4.9 category search field has a pressed state (565ms)
+  ✓  308 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1662:3 › Package 6 C selection › AC8 AC9 AC10: narrowed select-all crosses months, opens the same three modes and places the complete note above Save (2.1s)
+  ✓  309 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1694:3 › Package 6 C selection › AC9: filter alone uses all route; no filter/search preserves old button and old route (2.6s)
+  ✓  310 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1706:1 › #209: a list emptied by a pick shows the row again after Cofnij, without leaving the screen (802ms)
+  ✓  311 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1722:1 › #213 T11: selecting more rows than a bulk action takes says so and keeps the actions off (2.1s)
+  ✓  312 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1775:3 › #230 HM4 AC1–3 Home: right swipe and Cofnij change only my highlight, including after reload (854ms)
+  ✓  313 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1775:3 › #230 HM4 AC1–3 Transakcje: right swipe and Cofnij change only my highlight, including after reload (841ms)
+  ✓  314 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1808:1 › #230 HM4 AC4: a fresh details mark and my own cash row cannot move right; left still works (557ms)
+[WebServer] transaction_cleared on swipe failed 42501
+  ✓  315 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1841:1 › #230 HM4 adversarial: failed mark restores highlight and existing failed toast (321ms)
+  ✓  316 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1854:1 › #230 HM4 adversarial: undo after another tab removed the mark shows no error and restores highlight (349ms)
+  ✓  317 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1871:1 › #230 HM4 toast offers Cofnij for four seconds and then expires; mark persists on reload (4.4s)
+  ✓  318 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1891:1 › #230 HM4 adversarial: Cofnij tapped before the mark has been written still takes back that mark (2.3s)
+  ✓  319 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1919:1 › #230 HM4 adversarial: Cofnij never takes back a fresh mark the swipe did not add (1.3s)
+  ✓  320 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1939:1 › #230 HM4 adversarial: a double tap on Cofnij undoes once, shows no error, and touches no other row (1.4s)
+  ✓  321 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1967:1 › #230 HM4: in selection mode a right swipe on a new row marks nothing (2.2s)
+  -  322 [webkit-iphone] › tests/e2e/usage-events.spec.ts:442:1 › B3/B1 navigation: reload, a link from Miesiąc, Back, a tab and a Więcej entry each send one screen_viewed with the right screen, from_screen, via and ready_ms
+  -  323 [webkit-iphone] › tests/e2e/usage-events.spec.ts:514:1 › B1 'every screen change': a settled search and a month switch are not screen changes and send no screen_viewed
+  -  324 [webkit-iphone] › tests/e2e/usage-events.spec.ts:539:1 › B1/B3 adversarial: a month switch's own history entry, left by Back and re-entered by Forward, is the same screen and sends no screen_viewed; the next tab and Back each send one, timed from their own tap or Back
+  -  325 [webkit-iphone] › tests/e2e/usage-events.spec.ts:575:1 › B3/B1 slow navigation: a screen that takes over 1500 ms sends navigation_slow once with the same ready_ms, and glint_shown
+  -  326 [webkit-iphone] › tests/e2e/usage-events.spec.ts:598:1 › B3 adversarial: a tab tapped while a row's navigation is still pending sends one screen_viewed, for the tab, timed from the tab's tap
+  -  327 [webkit-iphone] › tests/e2e/usage-events.spec.ts:623:1 › B1/B2 search: search_settled once with buckets only, then the opened result sends search_result_opened — no text, no id
+  -  328 [webkit-iphone] › tests/e2e/usage-events.spec.ts:656:1 › B1 categorising, single: a pick sends category_sheet_closed and category_changed once; Cofnij sends undo_used; a dismissal omits picked_from; an uncategorised row's pick is no change
+  -  329 [webkit-iphone] › tests/e2e/usage-events.spec.ts:696:1 › B1 multi-select: Anuluj ends it cancelled; a bulk pick ends it categorised, with the bulk sheet, one category_changed for the one row that had a category, and bulk undo
+  -  330 [webkit-iphone] › tests/e2e/usage-events.spec.ts:729:1 › B1 filters and sort: applied, cleared, sort_chosen, unchanged and back_applied, each once with the active count and kinds
+  -  331 [webkit-iphone] › tests/e2e/usage-events.spec.ts:783:1 › B3 adversarial: the browser's Back from the filters screen is one screen_viewed via back, from /transakcje/filtry, timed from the Back
+  -  332 [webkit-iphone] › tests/e2e/usage-events.spec.ts:806:1 › B4 repeated_tap: three taps within 1 s on a data-track element send one; two quick taps and three across 1.2 s send none
+  -  333 [webkit-iphone] › tests/e2e/usage-events.spec.ts:841:1 › B1 details: a new row tapped on the list sends mark_seen_auto once with the tap's ergonomics, a row not new and a direct open send none; the ignore switch ignore_toggle, Podziel split_open, and Back from the split ends the flow abandoned once
+  -  334 [webkit-iphone] › tests/e2e/usage-events.spec.ts:929:1 › B1 flows: the split left by the tab bar ends abandoned exactly once; the pair screen's back link ends abandoned once
+  -  335 [webkit-iphone] › tests/e2e/usage-events.spec.ts:952:1 › B1 cash and balance: a new cash entry saved ends cash_new saved once (its sheet is 'cash'); a balance update saved ends balance_update saved once, nothing more on leaving
+  -  336 [webkit-iphone] › tests/e2e/usage-events.spec.ts:993:1 › B1 Miesiąc: ‹ and › send month_jump; Anuluj on the close sheet sends opened_not_closed once; Zamknij mimo to sends closed and no second opened_not_closed; Odblokuj sends unlocked
+  -  337 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1031:1 › B1/B3 Miesiąc checklist: its uncategorised item (a link down the same screen) sends miesiac_link_opened bez_kategorii once and no screen_viewed; the next tab tap is still a tab from /miesiac
+  -  338 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1055:1 › B1 error_shown: a comment save that fails sends error_shown save once, with the screen and none of the action measures
+  -  339 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1072:1 › B1 category_changed from the details screen: via details, with the row's previous source; once
+  -  340 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1087:1 › B1 app_opened resume: the page hidden and shown again sends one app_opened resume (visibilitychange simulated: Playwright cannot background a WebKit tab)
+  -  341 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1109:1 › T1 #142 screen_viewed via tab_retap: older-month follow reaches the top and measures scroll before the move
+  -  342 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1147:3 › #142 screen_viewed via tab_retap on Home: top bucket, no duplicate navigation or action measures
+  -  343 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1147:3 › #142 screen_viewed via tab_retap on Miesiąc: top bucket, no duplicate navigation or action measures
+  -  344 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1161:3 › #142 screen_viewed via tab_retap reload in older stream: top bucket, no action measures
+  -  345 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1161:3 › #142 screen_viewed via tab_retap reload in older one-month: top bucket, no action measures
+  -  346 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1191:3 › #142 re-tap scroll bucket 0 → 0: measured before scrolling the screen to zero
+  -  347 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1191:3 › #142 re-tap scroll bucket 150 → 1-200: measured before scrolling the screen to zero
+  -  348 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1191:3 › #142 re-tap scroll bucket 201 → 201-600: measured before scrolling the screen to zero
+  -  349 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1191:3 › #142 re-tap scroll bucket 750 → 600+: measured before scrolling the screen to zero
+  -  350 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1212:1 › #143 delivery: comment saved with cash_new, detail_action cash_rename, then cash_edit saved without comment
+  -  351 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1266:1 › Savings: savings_chart for mode and month on both screens (months_back bucketed), savings_position_opened with kind and with_month, savings_action for each of the four, and balance_update from savings_detail
+  -  352 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1360:1 › #146 screen_viewed via notification: the tap marker sends via notification with notification_kind for one of the five kinds, none otherwise, and leaves the address; a reload afterwards is a reload
+  -  353 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1387:1 › #146 notification_setting_changed: a switch sends kind and on; the mode sheet adds mode; the threshold sheet adds its bucket — each once, from the tap
+  -  354 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1422:1 › #146 notifications_enable: outcome granted, denied or dismissed from the prompt — once per tap, and no endpoint in any body
+  -  355 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1453:1 › Savings S4 usage: one window_panned per moving swipe, end-month bucket including 12+, window_today; both screens
+  -  356 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1493:1 › Savings S4 usage trusted touch: first pan after reload carries every required action property
+  -  357 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1520:1 › Package 6 C usage: select all sends one bucketed action and no event for legacy uncategorised
+  -  358 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1540:1 › #228 M3: Miesiąc budget → Plan roku → FinHub sends no second app_opened and no reload; each move is one screen_viewed with from_screen
+  -  359 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1568:1 › #230 HM4 AC6: only completed row swipes send direction; seen undo sends undo_used seen
+  -  360 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1617:1 › #229 B own capture: $pageview, $pageleave, $web_vitals, $dead_click and $$heatmap leave masked — route templates, numbers, tags; nothing is fetched from PostHog
+  -  361 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1672:1 › #229 adversarial, beyond the ACs (pre-existing since #120): a campaign value in the address (?utm_source=) leaves on FinHub's own events and $identify — §0 drops query values
+  -  362 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1687:1 › #229 round 2 adversarial: arriving from a search engine whose address carries ?q=<typed>, the typed keyword (PostHog's ph_keyword) leaves on no event — §0 never sends typed search text or a query value
+  -  363 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1703:1 › #229 A transaction context: a 49,99 EUR credit in a slug-named category carries in, <50, foreign, its group's slug, bank, its age — on the list (tx_new) and on details; comment flows from the drawer and the card; the kebab
+  -  364 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1797:1 › #229 A list controls: the search's × sends search_cleared once; a long press multi_select_started; „Odznacz wszystko” selection_cleared; the filter's category picker category_picker_closed once
+  -  365 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1832:1 › #229 A cash delete: the menu's Usuń sends cash_delete_open; „Nie, zostaw” ends cash_delete abandoned; „Tak, usuń” ends it deleted, with the cash context; no cash_edit
+  -  366 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1861:1 › #229 A month lock: Odblokuj then Anuluj sends opened_not_unlocked once, from the banner on Transakcje and from Miesiąc's button
+  -  367 [webkit-iphone] › tests/e2e/usage-events.spec.ts:1887:1 › #229 A Więcej admin: Kategorie search once per search, add and rename on the saved result, the menu on the tap; Sprzedawcy search, filter and open on the tap; Home's ↻
+  ✓  368 [webkit-iphone] › tests/e2e/wiecej.spec.ts:21:1 › AC13: Więcej shows healthy banks, today's backup, the signed-in member by name, the household when set, and the job-4 links; the other member sees their own name (527ms)
+[WebServer] category add failed FH001
+[WebServer] category add failed FH002
+[WebServer] category add failed FH003
+  ✓  369 [webkit-iphone] › tests/e2e/wiecej.spec.ts:75:1 › Kategorie AC1/AC2/AC18: add names three distinct failures, offers Inne, then the category appears in the list and the drawer in its group's colour (2.6s)
+[WebServer] category rename failed FH001
+  ✓  370 [webkit-iphone] › tests/e2e/wiecej.spec.ts:112:1 › Kategorie AC2/AC3/AC6/AC7: a rename shows on the row, the drawer and Miesiąc; retiring leaves the old transactions their badge but the picker without it; restoring brings it back (4.1s)
+[WebServer] category deactivate failed FH012
+  ✓  371 [webkit-iphone] › tests/e2e/wiecej.spec.ts:160:1 › Kategorie #180 S1: two merchants taught while the sheet is open → Zapomnij is refused in Polish; opened again it shows 3 and forgets them (3.1s)
+  ✘  372 [webkit-iphone] › tests/e2e/wiecej.spec.ts:193:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu (30.4s)
+(node:76785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  373 [webkit-iphone] › tests/e2e/wiecej.spec.ts:236:1 › package-6 AC1: the Kategorie search field is at least 16 px, so focusing it does not zoom an iPhone (492ms)
+  ✓  374 [webkit-iphone] › tests/e2e/wiecej.spec.ts:249:1 › iOS zoom: the new-category name field and the Sprzedawcy search are at least 16 px (584ms)
+  ✓  375 [webkit-iphone] › tests/e2e/wiecej.spec.ts:262:1 › package-6 AC2: Kategorie lists its rows under the colour-group headings, in the order and words of the category screen K1 (646ms)
+  ✓  376 [webkit-iphone] › tests/e2e/wiecej.spec.ts:318:1 › Sprzedawcy AC9/§4.2/§9/AC17: one row per pair and per settings-only merchant, counts that ignore paired and expired holds, name and kind from the latest visible row, texts, order, and chips that count what they show (788ms)
+  ✓  377 [webkit-iphone] › tests/e2e/wiecej.spec.ts:423:1 › Sprzedawcy AC10/AC11/AC14: change a merchant's category and turn always-ask on and off through the sheet; forget a pair and a settings-only row (2.7s)
+  ✓  378 [webkit-iphone] › tests/e2e/wiecej.spec.ts:477:1 › Połączenia AC10: a renewal box with the four steps verbatim and the command for the card's own bank, which Kopiuj copies (264ms)
+  ✓  379 [webkit-iphone] › tests/e2e/wiecej.spec.ts:542:1 › manual balances › manual AC2/AC3/AC6/AC7/AC14/AC23: Więcej creates an item in each group, refuses bad names, and Home shows it in a row that is not a control (2.5s)
+  ✘  380 [webkit-iphone] › tests/e2e/wiecej.spec.ts:583:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation (7.4s)
+(node:76814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  381 [webkit-iphone] › tests/e2e/wiecej.spec.ts:668:1 › manual balances › ED1/2/6/6a: every row has 32×40 actions with 16px icons; pencil highlights and prefills; warning includes the unlisted date and clears on own/empty date; cancel resets (827ms)
+  ✓  382 [webkit-iphone] › tests/e2e/wiecej.spec.ts:709:38 › manual balances › ED3/ED4: edit same date saves without a sheet and returns to the balances list (515ms)
+  ✓  383 [webkit-iphone] › tests/e2e/wiecej.spec.ts:709:38 › manual balances › ED3/ED4: edit empty date saves without a sheet and returns to the balances list (471ms)
+  ✓  384 [webkit-iphone] › tests/e2e/wiecej.spec.ts:728:1 › manual balances › ED5/5c: unlisted target asks, cancel sends no action; changed target is named again before reconfirming (2.8s)
+  ✓  385 [webkit-iphone] › tests/e2e/wiecej.spec.ts:754:1 › manual balances › ED2/6/6a: first pencil, live full-history warnings and cancel restore the opening form (422ms)
+  ✘  386 [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: delete confirmation ignores a second phone tap while pending (7.0s)
+(node:76838) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  387 [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: replace confirmation ignores a second phone tap while pending (5.6s)
+(node:76851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ED7 phone tap diagnostic {"before":{"x":328.5,"y":534.75,"width":32,"height":40},"after":{"x":328.5,"y":587.75,"width":32,"height":40},"events":[{"type":"pointerdown","target":"Usuń wpis z 07.11.2026","y":546.75},{"type":"pointerup","target":"Usuń wpis z 07.11.2026","y":546.75},{"type":"mousedown","target":"Usuń wpis z 07.11.2026","y":546.75},{"type":"mouseup","target":"Usuń wpis z 07.11.2026","y":546.75},{"type":"click","target":"Usuń wpis z 07.11.2026","y":546.75},{"type":"blur","target":"INPUT","y":305.75}]}
+  ✓  388 [webkit-iphone] › tests/e2e/wiecej.spec.ts:817:1 › manual balances › ED7: a real phone tap on trash while the edited amount is focused opens the sheet (499ms)
+  ✓  389 [webkit-iphone] › tests/e2e/wiecej.spec.ts:836:1 › manual balances › ED5b: failed edit request shows failure line, keeps form and history (1.3s)
+  ✓  390 [webkit-iphone] › tests/e2e/wiecej.spec.ts:851:1 › manual balances › ED7/8/9: trash asks, cancel sends no write; deleting the edited only entry resets the form, stays here, leaves a balance-less list item and no Home row (3.5s)
+  ✓  391 [webkit-iphone] › tests/e2e/wiecej.spec.ts:869:39 › manual balances › MB009: other member deletes first, edit shows its exact line, reloads history and offers no undo (1.5s)
+  ✓  392 [webkit-iphone] › tests/e2e/wiecej.spec.ts:869:39 › manual balances › MB009: other member deletes first, delete shows its exact line, reloads history and offers no undo (1.6s)
+  ✓  393 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: save toast is on the landing screen, above tabs, and expires after four seconds without a restore (466ms)
+  ✓  394 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: edit toast is on the landing screen, above tabs, and expires after four seconds without a restore (508ms)
+  ✓  395 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: delete toast is on the landing screen, above tabs, and expires after four seconds without a restore (1.2s)
+  ✓  396 [webkit-iphone] › tests/e2e/wiecej.spec.ts:957:1 › manual balances › ED222 ED14: new-item save offers no Cofnij toast (459ms)
+  ✓  397 [webkit-iphone] › tests/e2e/wiecej.spec.ts:968:1 › manual balances › ED222 ED15: save adds an entry, Cofnij from the list removes it and refreshes the shown balance (512ms)
+  ✓  398 [webkit-iphone] › tests/e2e/wiecej.spec.ts:978:35 › manual balances › ED222 ED16: overwrite save Cofnij restores previous amount and note (536ms)
+  ✓  399 [webkit-iphone] › tests/e2e/wiecej.spec.ts:978:35 › manual balances › ED222 ED16: same-date edit Cofnij restores previous amount and note (496ms)
+  ✓  400 [webkit-iphone] › tests/e2e/wiecej.spec.ts:992:39 › manual balances › ED222 ED17: moving edit onto empty date, Cofnij restores both dates on screen (527ms)
+  ✓  401 [webkit-iphone] › tests/e2e/wiecej.spec.ts:992:39 › manual balances › ED222 ED17: moving edit onto occupied date, Cofnij restores both dates on screen (1.4s)
+  ✓  402 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1012:1 › manual balances › ED222 ED18: delete Cofnij restores the row, date, amount and note without leaving the item screen (1.2s)
+  ✓  403 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1019:58 › manual balances › ED222 ED19: other member changes moving edit's source; final failure has no retry and neither date is undone (1.8s)
+  ✓  404 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1019:58 › manual balances › ED222 ED19: other member changes moving edit's target; final failure has no retry and neither date is undone (1.8s)
+  ✓  405 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1047:1 › manual balances › ED222 ED21: failed restore offers Ponów; retry with connection back restores the row; ED7 failure has its icon (1.4s)
+  ✓  406 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1065:1 › manual balances › ED222 ED21a: archived meanwhile gives final archived toast with no retry; ED7 refusal has its icon (2.5s)
+  ✓  407 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1083:1 › manual balances › ED222 Cofnij once: real double tap sends one restore, disabled pending even beyond four seconds (5.4s)
+  ✓  408 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1102:1 › manual balances › ED222 adversarial: second write replaces first toast; tab navigation preserves only the latest undo and refreshes Home (791ms)
+  ✓  409 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1145:3 › Powiadomienia › Więcej links to Powiadomienia (296ms)
+  ✓  410 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1153:3 › Powiadomienia › AC4/AC2: in a Safari tab — whatever the permission — where notifications work and no button; the kinds stay editable; nothing asks (957ms)
+  ✓  411 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1170:3 › Powiadomienia › AC5c/AC2: the home-screen app with permission denied shows how to allow it in iOS Settings, and no button (538ms)
+  ✓  412 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1180:3 › Powiadomienia › N1b/AC5: a stored subscription shows „Powiadomienia włączone na tym telefonie”; „Wyłącz na tym telefonie” deletes the row and unsubscribes, asking nothing (300ms)
+  ✓  413 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1196:3 › Powiadomienia › AC5b: a browser subscription with no stored row (the sender deleted it) is not „on” (197ms)
+  -  414 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1202:3 › Powiadomienia › AC1/AC2/AC3: permission not asked yet — „Włącz powiadomienia”; nothing asks on load or on return; the tap asks once, subscribes and stores this member's row
+  -  415 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1221:3 › Powiadomienia › AC5b: permission granted, not subscribed — the button again; its tap subscribes with no new prompt
+  -  416 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1235:3 › Powiadomienia › AC2/AC5c: a prompt answered „deny” stores nothing and shows the iOS Settings hint
+  ✓  417 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1247:3 › Powiadomienia › no VAPID key: the button shows disabled with a not-available caption, and asks nothing (529ms)
+  ✓  418 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1260:3 › Powiadomienia › §4.1 the member's kinds: a switch, the mode sheet and the threshold sheet show the change and keep it after a reload (822ms)
+  ✓  419 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1301:1 › budget-e4 E4-b: Więcej asks once, creates next year, opens its grid (1.9s)
+  ✓  420 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1315:1 › #191: a Kategorie row opens Transakcje filtered to it for the month it counts; „⋯” only opens the menu (444ms)
+  ✓  421 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1335:1 › SE2 AC24–26,30,34: Połączenia renders every ordered problem, P7 code only, unbroken tiers; BANKI clamps to two lines (1.3s)
+(node:76935) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  422 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:17:1 › AC57/58 wide twelve-month grid; AC2 typed edit reloads; AC57a selection, keyboard undo/redo; AC5 approved edit (1.2s)
+  ✓  423 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:24:1 › AC57b real pointer drag, success toast and one-click undo; mixed item inert and suggestions grey (646ms)
+  ✓  424 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:28:1 › pinned month header and hover row/column (463ms)
+  ✓  425 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:33:1 › AC57c both net rows remain pinned with shadow until grid end (430ms)
+  -  426 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:40:1 › phone sideways scroll keeps names visible and tap opens numeric editor
+  ✓  427 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:46:1 › W1c expansion survives reload; blocked storage does not break toggle (652ms)
+  ✓  428 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:50:1 › E4-a B1 existing year link opens grid and Back returns to month (1.3s)
+  ✓  429 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:53:1 › route guard refuses outsider and aal1 member before grid data (695ms)
+  -  430 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:56:1 › frame shots W1 draft/approved/drag, W1c and W1d, B1
+  ✓  431 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:66:1 › E5 W2 settings entry points, refusals, field errors; W2 phone full-screen; frame shots (1.0s)
+  ✓  432 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:88:1 › E5 W5 new item from „+ Pozycja” (category, payment, next-year refund) and edit from the name; phone full screen (806ms)
+  ✓  433 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:105:1 › E5 W5 edit opens from an item name with „Usuń pozycję”; phone full screen (424ms)
+  ✓  434 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:112:1 › E5 W5 save and a grid write on the same item made while W5 is open: neither is lost (696ms)
+  ✓  435 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:120:1 › E5 W5 save while a grid write on the same item is still on its way: neither is lost (753ms)
+  ✓  436 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:137:1 › E5 W4 reopens with the months the server now counts, and the second confirmation goes through (726ms)
+  ✓  437 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:150:1 › E5 W3 suggestion count, BU023 W3b second click, approved grid; W4 and suggestion frame shots (838ms)
+  ✓  438 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:161:1 › E5 W3 without suggestions has no discarded list (439ms)
+  ✓  439 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:171:1 › E5 round 2 W5 takes a month changed only in the grid silently, and keeps the month it changed itself (637ms)
+  ✓  440 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:183:1 › E5 round 2 W5 and the grid changed the same month: the save is refused with the copy, that month reloads, the next save goes (718ms)
+  ✓  441 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:201:1 › E5 round 2 a grid write on the item made while the W5 save is on its way: neither is lost (1.4s)
+  ✓  442 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:212:1 › E5 round 2 undoing a grid edit after a W5 save of the same item keeps what W5 saved (703ms)
+  ✓  443 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:222:1 › E5 round 2 wide: the category screen is in view the moment it opens; the grid stays visible and where it was (578ms)
+  ✓  444 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:240:1 › E5 round 2 wide: Escape on the category screen opened from W5 closes that screen only (498ms)
+  -  445 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:247:1 › E5 round 2 phone: after a category pick in W5 the grid keeps its sideways and vertical scroll
+  ✓  446 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:261:1 › E5 round 2 W4 reopened after another month got both amount and refund hand-edited names it once and goes through (700ms)
+  ✓  447 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:277:1 › E5 round 5 wide: the month field opens a dropdown under it; arrows and Enter pick; Escape and a press outside close it, W5 stays (603ms)
+  -  448 [webkit-desktop-planning] › tests/e2e/plan-grid.spec.ts:293:1 › E5 round 5 phone: the month field keeps the sheet
+  -  449 [webkit-desktop-planning] › tests/e2e/plan-sort-214-shots.spec.ts:14:1 › #214 the three orders, items spanning two years and one suggestion
+  -  450 [webkit-desktop-planning] › tests/e2e/plan-sort-214-shots.spec.ts:42:1 › #215 „Przelew własny” rename sheet locked
+
+
+  1) [webkit-iphone] › tests/e2e/miesiac.spec.ts:1017:1 › standard A.1 live unlock cannot dismiss while the action is in flight 
+
+    Error: route.abort: Route is already handled!
+
+      1031 |         intercepted = true;
+      1032 |         await held;
+    > 1033 |         await route.abort('failed'); // Simulated failure: do not mutate the closed month.
+           |                     ^
+      1034 |       } else await route.continue();
+      1035 |     });
+      1036 |     await sheet.getByRole('button', { name: 'Odblokuj', exact: true }).click();
+        at /path/to/finhub/tests/e2e/miesiac.spec.ts:1033:21
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('dialog')
+    Expected: ""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('dialog') with timeout 5000ms
+      - waiting for getByRole('dialog')
+
+
+      1042 |     await page.keyboard.press('Escape');
+      1043 |     await page.waitForTimeout(450);
+    > 1044 |     await expect(sheet).toHaveAttribute('open', '');
+           |                         ^
+      1045 |     release();
+      1046 |     await expect(sheet.getByRole('alert')).toBeVisible();
+      1047 |     await sheet.getByRole('button', { name: 'Anuluj' }).click();
+        at /path/to/finhub/tests/e2e/miesiac.spec.ts:1044:25
+
+    Error Context: test-results/miesiac-standard-A-1-live--0751f-ile-the-action-is-in-flight-webkit-iphone/error-context.md
+
+    Error Context: test-results/miesiac-standard-A-1-live--0751f-ile-the-action-is-in-flight-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/miesiac-standard-A-1-live--0751f-ile-the-action-is-in-flight-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/miesiac-standard-A-1-live--0751f-ile-the-action-is-in-flight-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-iphone] › tests/e2e/wiecej.spec.ts:193:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> /Users/owner/Library/Caches/ms-playwright/webkit-2370/pw_run.sh --inspector-pipe --headless --no-startup-window
+    <launched> pid=76391
+    [pid=76391] <gracefully close start>
+    Call log:
+      - waiting for getByTestId('kategoria-row').filter({ has: getByTestId('kategoria-name').getByText('Invented Kategorie 45dd4d0b Menu 07', { exact: true }) }).getByRole('button', { name: 'Opcje: Invented Kategorie 45dd4d0b Menu 07' })
+        - locator resolved to <button type="button" aria-haspopup="menu" aria-expanded="false" data-testid="kategoria-menu-button" aria-label="Opcje: Invented Kategorie 45dd4d0b Menu 07" class="press -mr-2 flex size-10 shrink-0 items-center justify-center self-center rounded-full text-[20px] font-bold text-ink-muted focus-ring">⋯</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" data-closing="" aria-labelledby="_r_e_" class="sheet m-0 mx-auto mt-auto mb-[var(--sheet-bottom,0px)] max-h-[var(--sheet-h,92dvh)] w-full max-w-[390px] overflow-hidden rounded-t-sheet bg-canvas p-0 text-ink shadow-sheet">…</dialog> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" data-closing="" aria-labelledby="_r_e_" class="sheet m-0 mx-auto mt-auto mb-[var(--sheet-bottom,0px)] max-h-[var(--sheet-h,92dvh)] w-full max-w-[390px] overflow-hidden rounded-t-sheet bg-canvas p-0 text-ink shadow-sheet">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <dialog open="" data-closing="" aria-labelledby="_r_e_" class="sheet m-0 mx-auto mt-auto mb-[var(--sheet-bottom,0px)] max-h-[var(--sheet-h,92dvh)] w-full max-w-[390px] overflow-hidden rounded-t-sheet bg-canvas p-0 text-ink shadow-sheet">…</dialog> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span class="text-[10px] leading-tight font-bold">Więcej</span> from <nav aria-label="Nawigacja główna" class="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[390px]">…</nav> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      60 |   page.getByTestId("kategoria-row").filter({ has: page.getByTestId("kategoria-name").getByText(name, { exact: true }) });
+      61 | async function openMenu(page: Page, name: string) {
+    > 62 |   await kategoria(page, name).getByRole("button", { name: `Opcje: ${name}` }).click();
+         |                                                                               ^
+      63 |   return kategoria(page, name).getByRole("menu");
+      64 | }
+      65 | async function openDrawer(page: Page, label: string) {
+        at openMenu (/path/to/finhub/tests/e2e/wiecej.spec.ts:62:79)
+        at /path/to/finhub/tests/e2e/wiecej.spec.ts:215:18
+
+    Error Context: test-results/wiecej-Kategorie-AC7-§4-1--c0805--and-dot-but-not-their-menu-webkit-iphone/error-context.md
+
+    Error Context: test-results/wiecej-Kategorie-AC7-§4-1--c0805--and-dot-but-not-their-menu-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wiecej-Kategorie-AC7-§4-1--c0805--and-dot-but-not-their-menu-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/wiecej-Kategorie-AC7-§4-1--c0805--and-dot-but-not-their-menu-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [webkit-iphone] › tests/e2e/wiecej.spec.ts:583:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Invented #71 fe05fde5 Screen Renamed' })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Invented #71 fe05fde5 Screen Renamed' }) resolved to 2 elements:
+        1) <h1 class="text-[26px] leading-tight font-bold break-words text-ink">Invented #71 fe05fde5 Screen Renamed</h1> aka getByRole('heading', { name: 'Invented #71 fe05fde5 Screen Renamed', exact: true })
+        2) <h2 id="_r_8_" class="t-headline">Archiwizować Invented #71 fe05fde5 Screen Renamed…</h2> aka getByRole('heading', { name: 'Archiwizować Invented #71' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Invented #71 fe05fde5 Screen Renamed' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Invented #71 fe05fde5 Screen Renamed' })
+
+
+      640 |   await expect(page.getByRole("dialog")).toContainText(`Archiwizować ${renamed}? Zniknie z Home; historia zostanie.`);
+      641 |   await page.getByRole("button", { name: "Anuluj" }).click();
+    > 642 |   await expect(page.getByRole("heading", { name: renamed })).toBeVisible();
+          |                                                              ^
+      643 |   await page.getByRole("button", { name: "Archiwizuj" }).click();
+      644 |   await page.getByRole("dialog").getByRole("button", { name: "Archiwizuj" }).click();
+      645 |   await expect(page).toHaveURL(/\/wiecej\/aktualizacja-salda$/);
+        at /path/to/finhub/tests/e2e/wiecej.spec.ts:642:62
+
+    Error Context: test-results/wiecej-manual-balances-man-70ccf-ves-only-after-confirmation-webkit-iphone/error-context.md
+
+    Error Context: test-results/wiecej-manual-balances-man-70ccf-ves-only-after-confirmation-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wiecej-manual-balances-man-70ccf-ves-only-after-confirmation-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/wiecej-manual-balances-man-70ccf-ves-only-after-confirmation-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: delete confirmation ignores a second phone tap while pending 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('dialog').getByRole('button', { name: 'Usuwam…', exact: true })
+    Expected: disabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('dialog').getByRole('button', { name: 'Usuwam…', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Usuwam…', exact: true })
+
+
+      801 |   try {
+      802 |     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    > 803 |     await expect(sheet.getByRole('button', { name: move ? 'Zastępuję…' : 'Usuwam…', exact: true })).toBeDisabled();
+          |                                                                                                     ^
+      804 |     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      805 |     expect(posts).toBe(1);
+      806 |   } finally { release(); }
+        at /path/to/finhub/tests/e2e/wiecej.spec.ts:803:101
+
+    Error Context: test-results/wiecej-manual-balances-ED5-34385-ond-phone-tap-while-pending-webkit-iphone/error-context.md
+
+    Error Context: test-results/wiecej-manual-balances-ED5-34385-ond-phone-tap-while-pending-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wiecej-manual-balances-ED5-34385-ond-phone-tap-while-pending-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/wiecej-manual-balances-ED5-34385-ond-phone-tap-while-pending-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: replace confirmation ignores a second phone tap while pending 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('dialog').getByRole('button', { name: 'Zastępuję…', exact: true })
+    Expected: disabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('dialog').getByRole('button', { name: 'Zastępuję…', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Zastępuję…', exact: true })
+
+
+      801 |   try {
+      802 |     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    > 803 |     await expect(sheet.getByRole('button', { name: move ? 'Zastępuję…' : 'Usuwam…', exact: true })).toBeDisabled();
+          |                                                                                                     ^
+      804 |     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      805 |     expect(posts).toBe(1);
+      806 |   } finally { release(); }
+        at /path/to/finhub/tests/e2e/wiecej.spec.ts:803:101
+
+    Error Context: test-results/wiecej-manual-balances-ED5-c34c6-ond-phone-tap-while-pending-webkit-iphone/error-context.md
+
+    Error Context: test-results/wiecej-manual-balances-ED5-c34c6-ond-phone-tap-while-pending-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/wiecej-manual-balances-ED5-c34c6-ond-phone-tap-while-pending-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/wiecej-manual-balances-ED5-c34c6-ond-phone-tap-while-pending-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [webkit-iphone] › tests/e2e/miesiac.spec.ts:1017:1 › standard A.1 live unlock cannot dismiss while the action is in flight 
+    [webkit-iphone] › tests/e2e/wiecej.spec.ts:193:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu 
+    [webkit-iphone] › tests/e2e/wiecej.spec.ts:583:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation 
+    [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: delete confirmation ignores a second phone tap while pending 
+    [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: replace confirmation ignores a second phone tap while pending 
+  117 skipped
+  328 passed (10.0m)

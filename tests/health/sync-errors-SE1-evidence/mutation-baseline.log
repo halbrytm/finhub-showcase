@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+
+ Test Files  1 passed (1)
+      Tests  134 passed (134)
+   Start at  13:45:35
+   Duration  240ms (transform 83ms, setup 0ms, import 116ms, tests 38ms, environment 0ms)
+

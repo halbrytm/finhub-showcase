@@ -1,0 +1,377 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 22 failed) 40ms
+     × a partial page chain is not arrival, despite stored pages 3ms
+     × a thrown transactions step fails that part only, not its sibling or next account 0ms
+     × hold 429 fails that account's transactions even though booked pages arrived 0ms
+     × several failures name the first cause; several stoppers propagate the first 0ms
+     × never synced, never worked wins over budget skips; first failure is not fallback 1ms
+     × failure wins over newer skip; limit survives unrelated run and clears on worked success 0ms
+     × all parts, first match 1ms
+     × all transactions 0ms
+     × one card transactions 0ms
+     × one current transactions 0ms
+     × two of three transactions 0ms
+     × two card accounts sharing a label use one-account transactions form 0ms
+     × all-transactions row precedes ambiguous-one-account row on a single account 0ms
+     × N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change) 1ms
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 1ms
+     × manual success of the part ends its N even if a different part still fails 0ms
+     × first ever manual failure is N=0, but still a failure banner 0ms
+     × within one tier transactions outrank a balance with a longer streak 1ms
+     × same-tier same-kind uses longest streak, then account-id order, never input order 0ms
+     × case 2: page 1 stored at 20:00 is not arrival; next morning second failure 0ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+     × case 4: all four calls http_400 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > a partial page chain is not arrival, despite stored pages
+AssertionError: expected [ true, null ] to deeply equal [ false, 'network_error' ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   "network_error",
++   true,
++   null,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:93:40
+     91|     const r = run(CURRENT, [failure("b", "transactions")]);
+     92|     r.connectionOutcomes = [{ ...outcome([failure("b", "transactions")…
+     93|     expect(parts(r)["transactions:b"]).toEqual([false, "network_error"…
+       |                                        ^
+     94|     expect(parts(r)["balance:b"]).toEqual([true, null]);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > a thrown transactions step fails that part only, not its sibling or next account
+AssertionError: expected [ true, null ] to deeply equal [ false, 'unexpected_error' ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   "unexpected_error",
++   true,
++   null,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:98:28
+     96|   it.each(["balance", "transactions"] as const)("a thrown %s step fail…
+     97|     const p = parts(run(CURRENT, [failure("a", kind, "unexpected_error…
+     98|     expect(p[`${kind}:a`]).toEqual([false, "unexpected_error"]);
+       |                            ^
+     99|     expect(Object.values(p).filter(([arrived]) => !arrived)).toHaveLen…
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > hold 429 fails that account's transactions even though booked pages arrived
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+@@ -6,12 +6,12 @@
+    "balance:b": [
+      true,
+      null,
+    ],
+    "transactions:a": [
+-     false,
+-     "http_429",
++     true,
++     null,
+    ],
+    "transactions:b": [
+      true,
+      null,
+    ],
+
+ ❯ tests/health/sync-errors-SE1.test.ts:105:70
+    103|   });
+    104|   it("hold 429 fails that account's transactions even though booked pa…
+    105|     expect(parts(run(CURRENT, [failure("a", "holds", "http_429")]))).t…
+       |                                                                      ^
+    106|       "transactions:a": [false, "http_429"], "balance:a": [true, null],
+    107|       "transactions:b": [true, null], "balance:b": [true, null],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC11,31 — stored runs to arrived parts > several failures name the first cause; several stoppers propagate the first
+AssertionError: expected [ true, null ] to deeply equal [ false, 'network_error' ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   "network_error",
++   true,
++   null,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:125:33
+    123|     const p = parts(run(CURRENT, [failure("a", "transactions", "networ…
+    124|       failure("a", "holds", "http_429"), { endpoint: "unknown", error_…
+    125|     expect(p["transactions:a"]).toEqual([false, "network_error"]);
+       |                                 ^
+    126|     expect(p["transactions:b"]).toEqual([false, "http_429"]);
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC1,2,12–14 — bank kinds, first matching rule, finished runs only > never synced, never worked wins over budget skips; first failure is not fallback
+AssertionError: expected 'fallback-2' to be 'failure' // Object.is equality
+
+Expected: "failure"
+Received: "fallback-2"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:191:91
+    189|     expect(evaluate([], { connection }).kind).toBe("fallback-1");
+    190|     expect(evaluate([skip()], { connection }).kind).toBe("fallback-1");
+    191|     expect(evaluate([run(CURRENT, [failure("a", "transactions")])], { …
+       |                                                                                           ^
+    192|   });
+    193|   it("failure wins over newer skip; limit survives unrelated run and c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC1,2,12–14 — bank kinds, first matching rule, finished runs only > failure wins over newer skip; limit survives unrelated run and clears on worked success
+AssertionError: expected 'limit' to be 'failure' // Object.is equality
+
+Expected: "failure"
+Received: "limit"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:195:45
+    193|   it("failure wins over newer skip; limit survives unrelated run and c…
+    194|     const failed = run(PREV, [failure("a", "transactions")]);
+    195|     expect(evaluate([failed, skip()]).kind).toBe("failure");
+       |                                             ^
+    196|     const other = run(at("2026-11-06", "07:20:00"));
+    197|     other.connectionOutcomes = [outcome([], [], "other-connection")];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > all parts, first match
+AssertionError: expected 'Lazur: salda nieaktualne od wczoraj o…' to be 'Lazur: brak nowych danych od wczoraj …' // Object.is equality
+
+Expected: "Lazur: brak nowych danych od wczoraj od 20:00"
+Received: "Lazur: salda nieaktualne od wczoraj od 20:00"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:228:21
+    226|     const ids = accts.map(a => a.id);
+    227|     const b = banner([run(PREV, [], ids), run(CURRENT, failures, ids)]…
+    228|     expect(b.title).toBe(`${title} od wczoraj od 20:00`);
+       |                     ^
+    229|   });
+    230|   it.each(["balance", "transactions"] as const)("two card accounts sha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > all transactions
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > one card transactions
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > one current transactions
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > two of three transactions
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:227:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > two card accounts sharing a label use one-account transactions form
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:232:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC3–6 — all title rows, oldest covered {when}, ambiguous labels > all-transactions row precedes ambiguous-one-account row on a single account
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:236:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change)
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:282:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent
+AssertionError: expected a banner, got fallback-2: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:288:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > manual success of the part ends its N even if a different part still fails
+AssertionError: expected a banner, got fallback-2: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:293:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > first ever manual failure is N=0, but still a failure banner
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:296:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > within one tier transactions outrank a balance with a longer streak
+AssertionError: expected [ { kind: 'balance', …(1) }, 2 ] to deeply equal [ { kind: 'transactions', …(1) }, 1 ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "accountId": "b",
+-     "kind": "transactions",
++     "accountId": "a",
++     "kind": "balance",
+    },
+-   1,
++   2,
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:309:36
+    307|   it("within one tier transactions outrank a balance with a longer str…
+    308|     const b = banner([run(PREV), run(CURRENT, [failure("a", "balance")…
+    309|     expect([b.headline, b.streak]).toEqual([{ kind: "transactions", ac…
+       |                                    ^
+    310|   });
+    311|   it("same-tier same-kind uses longest streak, then account-id order, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC7,8,10 — streaks and headline priority > same-tier same-kind uses longest streak, then account-id order, never input order
+AssertionError: expected a banner, got fallback-2: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:312:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 2: page 1 stored at 20:00 is not arrival; next morning second failure
+AssertionError: expected a banner, got none: expected null not to be null
+ ❯ banner tests/health/sync-errors-SE1.test.ts:61:70
+     59| function banner(runs: SyncRunRecord[], over: Partial<BankSyncInput> = …
+     60|   const result = evaluate(runs, over);
+     61|   expect(result.banner, `expected a banner, got ${result.kind}`).not.t…
+       |                                                                      ^
+     62|   return result.banner!;
+     63| }
+ ❯ tests/health/sync-errors-SE1.test.ts:389:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 3: third scheduled failure and Orbita P7 exact wording
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "detail": "Bank nie odpowiedział, 3. nieudana próba z rzędu. Kolejna próba jutro o 7:00. Zgłoś do sprawdzenia.",
+-   "title": "Lazur: brak nowych danych od wczoraj od 20:00",
++   "title": "Lazur: salda nieaktualne od wczoraj od 20:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:403:139
+    401|     const now = new Date(at("2026-11-07", "20:30:00"));
+    402|     const allFail = (t: string) => run(t, accounts.flatMap(a => [failu…
+    403|     expect(banner([run(at("2026-11-06", "20:00:00")), ...["07", "13", …
+       |                                                                                                                                           ^
+    404|       title: "Lazur: brak nowych danych od wczoraj od 20:00",
+    405|       detail: "Bank nie odpowiedział, 3. nieudana próba z rzędu. Kolej…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.11 exact worked cases / AC27,28,32 > case 4: all four calls http_400
+AssertionError: expected { kind: 'failure', …(13) } to match object { …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "detail": "Bank zgłosił błąd. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
+-   "title": "Lazur: brak nowych danych od wczoraj od 20:00",
++   "title": "Lazur: salda nieaktualne od wczoraj od 20:00",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:412:153
+    410|   });
+    411|   it("case 4: all four calls http_400", () => {
+    412|     expect(banner([run(PREV), run(CURRENT, accounts.flatMap(a => [fail…
+       |                                                                                                                                                         ^
+    413|       title: "Lazur: brak nowych danych od wczoraj od 20:00", detail: …
+    414|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 112 passed (134)
+   Start at  13:41:34
+   Duration  214ms (transform 61ms, setup 0ms, import 87ms, tests 40ms, environment 0ms)
+

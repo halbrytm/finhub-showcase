@@ -1,0 +1,104 @@
+/* The planning screen (task E5, round 2), which has no `[data-app-shell]`: on the phone its item panel
+   (W5) is the full screen, a fixed layer the category screen opened from its form would lie under. So
+   under 768 px the planning screen — the grid and the panel over it — is hidden the same way while the
+   category screen is open, kept mounted, so what was typed in the form stays. On a wide screen the
+   panel is beside the grid and nothing is hidden (W5 note: „Siatka zostaje widoczna”). */
+@media (width < 48rem) {
+  html[data-category-screen] [data-plan-screen] {
+    display: none;
+  }
+}
+
+/* The same category screen on a wide planning screen (round 3): drawn in the document's flow it would
+   land below the 1440 px grid, out of view. It is drawn where the item panel is instead — fixed on the
+   right, the panel's 400 px and its left border, over the panel and above it (z-40) — so it is in view
+   the moment it opens and the grid beside it stays visible and where it was (`sheet.tsx` does not
+   scroll the page when it is drawn so). Its own content scrolls inside it. */
+@media (width >= 48rem) {
+  body:has([data-plan-screen]) > [data-category-screen-root] {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 50;
+    width: 400px;
+    max-width: none;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 1px solid var(--color-card-line);
+  }
+}
+
+/*
+ * Plan roku, the grid (task E4, frame W1 `s4IVF` and its note „zmiany 2026-10-27”): hovering a cell
+ * highlights its row and its column — the pinned header and totals too — and the cell itself a step
+ * darker (W1: `#8A7A4A14`, the hovered cell `#8A7A4A1A`). As an overlay (`background-image`), so every
+ * cell keeps its own background under it (a suggestion's, the year column's). The screen sets the
+ * column in `data-hc` on `.plan-grid` as the pointer moves, without a render; only a pointer that can
+ * hover draws it (W1 note: the phone has no hover). The selected and the covered cells draw no overlay.
+ */
+.plan-grid {
+  --plan-hover: var(--color-plan-hover);
+  --plan-hover-cell: var(--color-plan-hover-cell);
+}
+
+@media (hover: hover) {
+  .plan-grid [data-plan-row]:hover > [data-col],
+  .plan-grid [data-plan-row]:hover > [data-plan-label],
+  .plan-grid[data-hc="1"] [data-col="1"],
+  .plan-grid[data-hc="2"] [data-col="2"],
+  .plan-grid[data-hc="3"] [data-col="3"],
+  .plan-grid[data-hc="4"] [data-col="4"],
+  .plan-grid[data-hc="5"] [data-col="5"],
+  .plan-grid[data-hc="6"] [data-col="6"],
+  .plan-grid[data-hc="7"] [data-col="7"],
+  .plan-grid[data-hc="8"] [data-col="8"],
+  .plan-grid[data-hc="9"] [data-col="9"],
+  .plan-grid[data-hc="10"] [data-col="10"],
+  .plan-grid[data-hc="11"] [data-col="11"],
+  .plan-grid[data-hc="12"] [data-col="12"] {
+    background-image: linear-gradient(var(--plan-hover), var(--plan-hover));
+  }
+
+  .plan-grid [data-plan-row] > [data-col]:hover {
+    background-image: linear-gradient(var(--plan-hover-cell), var(--plan-hover-cell));
+  }
+}
+
+.plan-grid [data-col][data-selected],
+.plan-grid [data-col][data-covered] {
+  background-image: none;
+}
+
+/*
+ * The phone (under 768 px; the W1 note: the screen scrolls sideways): a figure that has reached the
+ * pinned name column's edge is hidden whole rather than cut to a sliver beside it. The screen sets
+ * `data-under-label` on it as the page scrolls (`plan-grid.tsx`). No transition: motion unchanged.
+ */
+@media (width < 48rem) {
+  .plan-grid [data-under-label] {
+    visibility: hidden;
+  }
+}
+
+/* AC66: this screen has no tab bar. Keep Toast's own 10 px bottom padding and lifecycle. */
+[data-plan-toast] > div {
+  bottom: 0;
+}
+
+/* AC66, the item form drawn as the plan's panel (W5): its toast stands at the panel's bottom edge with the Toast's own
+   10 px padding, inside the panel — the full screen on a phone, the 400 px panel on the right from 768 px. */
+[data-panel-toast] > div {
+  bottom: 0;
+}
+@media (width >= 48rem) {
+  [data-panel-toast] > div {
+    left: auto;
+    right: 0;
+    width: 400px;
+    max-width: none;
+    margin: 0;
+  }
+}

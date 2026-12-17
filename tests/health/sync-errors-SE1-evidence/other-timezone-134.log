@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /path/to/finhub
+
+
+ Test Files  1 passed (1)
+      Tests  134 passed (134)
+   Start at  02:43:50
+   Duration  178ms (transform 60ms, setup 0ms, import 83ms, tests 29ms, environment 0ms)
+

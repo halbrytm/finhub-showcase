@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec supabase_db_FinHubClaude psql *)",
+      "Bash(npm run web:guide *)",
+      "Bash(npm run web:scan)"
+    ],
+    "deny": [
+      "Bash(npx supabase db push*)",
+      "Bash(supabase db push*)",
+      "Bash(npx supabase db query*)",
+      "Bash(supabase db query*)",
+      "Bash(npx supabase db reset --linked*)",
+      "Bash(supabase db reset --linked*)",
+      "Bash(npx supabase functions deploy*)",
+      "Bash(supabase functions deploy*)",
+      "Bash(npx supabase functions delete*)",
+      "Bash(supabase functions delete*)",
+      "Bash(npx supabase config push*)",
+      "Bash(supabase config push*)",
+      "Bash(npx supabase secrets set*)",
+      "Bash(supabase secrets set*)",
+      "Bash(npx supabase migration repair*)",
+      "Bash(supabase migration repair*)",
+      "Bash(*supabase*--linked*)",
+      "Bash(*supabase*--remote*)",
+      "Bash(*supabase*--yes*)",
+      "Bash(*SUPABASE_YES*)",
+      "Bash(*supabase*--project-ref*)",
+      "Bash(*supabase*--db-url*)",
+      "Bash(*supabase*db dump*)",
+      "Bash(*npm run backup*)",
+      "Bash(*node scripts/production-backup*)",
+      "Bash(*probe:pending*)",
+      "Bash(*node scripts/pending-probe*)",
+      "Bash(*supabase*db push*)",
+      "Bash(*supabase*db query*)",
+      "Bash(*supabase*functions deploy*)",
+      "Bash(*supabase*functions delete*)",
+      "Bash(*supabase*config push*)",
+      "Bash(*supabase*secrets set*)",
+      "Bash(*supabase*secrets unset*)",
+      "Bash(*supabase*migration up*)",
+      "Bash(*supabase*migration repair*)",
+      "Bash(*db:reset*--linked*)",
+      "Bash(*db:reset*--remote*)",
+      "Bash(*db:reset*--yes*)"
+    ]
+  }
+}

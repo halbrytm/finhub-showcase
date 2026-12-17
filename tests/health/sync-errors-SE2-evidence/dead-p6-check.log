@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 1 failed) 2044ms
+     × AC16,24–26,29,30,33: schedule first, P6 act next; uncapped ordered problems include both failed banks and P7 code only 106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC16,24–26,29,30,33: schedule first, P6 act next; uncapped ordered problems include both failed banks and P7 code only
+AssertionError: expected [ 'Iskra: brak nowych danych', …(1) ] to deeply equal [ 'Iskra: brak nowych danych', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "Iskra: brak nowych danych",
+-   "Bank nie udostępnił żadnych kont. Połącz konta w panelu Enable Banking, potem odnów zgodę na laptopie.",
++   "Bank nie udostępnił żadnych kont. Zgłoś do sprawdzenia.",
+  ]
+
+ ❯ tests/health/sync-errors-SE2.test.ts:108:17
+    106|     expect((await banners()).map(b => b.kind)).toEqual(['schedule', 'f…
+    107|     const act = twoLines((await banners())[1]!);
+    108|     expect(act).toEqual(['Iskra: brak nowych danych', 'Bank nie udostępn…
+       |                 ^
+    109|     expect((await banners())[1]).toMatchObject({ act: true });
+    110|     expect(syncCardStateOf(d.health, d.sync)).toEqual({ tone: 'red', t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 57 passed (58)
+   Start at  14:40:29
+   Duration  2.52s (transform 126ms, setup 0ms, import 346ms, tests 2.05s, environment 0ms)
+

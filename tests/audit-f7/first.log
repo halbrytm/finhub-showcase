@@ -1,0 +1,40 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run audit-f7
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/audit-f7/loader.test.ts (7 tests | 1 failed) 2228ms
+     × Z5: one additional paged item read, no per-item request, including the 1001st item 96ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z5: one additional paged item read, no per-item request, including the 1001st item
+PostgresError: BU009: an item needs at least one payment
+ ❯ ErrorResponse node_modules/postgres/src/connection.js:815:30
+ ❯ handle node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError node_modules/postgres/src/query.js:170:23
+ ❯ new Query node_modules/postgres/src/query.js:36:24
+ ❯ sql node_modules/postgres/src/index.js:112:11
+ ❯ tests/audit-f7/loader.test.ts:158:45
+    156|     const f = await fixture();
+    157|     // 1001 IDs exercise both the row cap and 100-ID progress batches;…
+    158|     const rows = await sql<{ id: string }[]>`insert into public.budget…
+       |                                             ^
+    159|       select ${f.previous.id}, 'Invented F7 bulk ' || n, 'wydatek', ${…
+    160|       from generate_series(1,1001) g(n) returning id`;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  19:41:56
+   Duration  2.40s (transform 65ms, setup 0ms, import 109ms, tests 2.23s, environment 0ms)
+

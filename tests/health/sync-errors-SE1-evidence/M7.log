@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 1 failed) 32ms
+     × four accesses: strict oldest boundary 0ms 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > §4.1 / AC32 — strict rolling access budget, manual claims, DST > four accesses: strict oldest boundary 0ms
+AssertionError: expected 'jutro o 13:00' to be 'jutro o 7:00' // Object.is equality
+
+Expected: "jutro o 7:00"
+Received: "jutro o 13:00"
+
+ ❯ tests/health/sync-errors-SE1.test.ts:345:79
+    343|   it.each([-1000, 0, 1000])("four accesses: strict oldest boundary %sm…
+    344|     const accesses = [new Date(ms(at("2026-11-07", "07:00:00")) + delt…
+    345|     expect(nextAttemptLine(accesses, new Date(at("2026-11-07", "20:30:…
+       |                                                                               ^
+    346|   });
+    347|   it("future access rows are not counted, input order irrelevant; same…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Start at  13:41:36
+   Duration  189ms (transform 63ms, setup 0ms, import 89ms, tests 32ms, environment 0ms)
+

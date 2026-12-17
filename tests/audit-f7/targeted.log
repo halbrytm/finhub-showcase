@@ -1,0 +1,23 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run audit-f7 budget-b7
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+{"scenario":"F7-three-prior-items","requests":15,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":2,"budget_item_refunds":2,"budget_pins":1,"budget_item_payments":1}}
+{"scenario":"F7-1001-prior-items","requests":56,"rounds":4,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":12,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":3,"budget_item_refunds":12,"budget_pins":11,"budget_item_payments":11}}
+{"scenario":"B7-no-plan-refund","requests":10,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_item_refunds":2,"budget_pins":1,"budget_item_payments":1}}
+{"scenario":"B7-no-plan-no-refund-this-month","requests":6,"rounds":2,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":1,"budget_item_refunds":1}}
+{"scenario":"B7-draft-refund","requests":14,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_item_refunds":2,"budget_pins":1,"budget_item_payments":1}}
+{"scenario":"B7-approved-refund","requests":15,"rounds":3,"tables":{"budget_plans":1,"accounts":1,"categories":1,"member_seen":1,"transactions":2,"budget_category_sides":1,"budget_lines":1,"budget_drobne_members":1,"budget_items":1,"budget_baseline":1,"budget_item_refunds":2,"budget_pins":1,"budget_item_payments":1}}
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  19:43:08
+   Duration  5.51s (transform 154ms, setup 0ms, import 288ms, tests 4.83s, environment 0ms)
+

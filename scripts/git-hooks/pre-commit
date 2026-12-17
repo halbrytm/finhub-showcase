@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Redaction guard — refuses a commit that would write real financial data
+# into the repository. Installed by `npm run prepare` (`core.hooksPath`
+# points here), so every commit from a clean checkout runs it. The escape
+# hatch is git's own `--no-verify`; this script does not build a second one.
+#
+# All logic lives in scripts/redaction-guard/ (scan.ts is pure, index.ts
+# does the git/filesystem I/O); this file only invokes it.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+exec node "$repo_root/scripts/redaction-guard/index.ts"

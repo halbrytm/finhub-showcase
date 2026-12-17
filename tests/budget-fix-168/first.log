@@ -1,0 +1,360 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run budget-fix-168
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/budget-fix-168.test.ts (161 tests | 161 failed) 6191ms
+     × average; edited=false; confirmed=undefined 31ms
+     × average; edited=false; confirmed=null 26ms
+     × average; edited=false; confirmed=0 26ms
+     × average; edited=false; confirmed=3 23ms
+     × average; edited=false; confirmed=-1 18ms
+     × average; edited=false; confirmed=999 20ms
+     × average; edited=false; confirmed=0.5 25ms
+     × average; edited=false; confirmed=NaN 25ms
+     × average; edited=false; confirmed=Infinity 25ms
+     × average; edited=true; confirmed=undefined 19ms
+     × average; edited=true; confirmed=null 18ms
+     × average; edited=true; confirmed=0 22ms
+     × average; edited=true; confirmed=3 25ms
+     × average; edited=true; confirmed=-1 24ms
+     × average; edited=true; confirmed=999 24ms
+     × average; edited=true; confirmed=0.5 25ms
+     × average; edited=true; confirmed=NaN 26ms
+     × average; edited=true; confirmed=Infinity 25ms
+     × last_year; edited=false; confirmed=undefined 26ms
+     × last_year; edited=false; confirmed=null 26ms
+     × last_year; edited=false; confirmed=0 26ms
+     × last_year; edited=false; confirmed=3 22ms
+     × last_year; edited=false; confirmed=-1 26ms
+     × last_year; edited=false; confirmed=999 26ms
+     × last_year; edited=false; confirmed=0.5 34ms
+     × last_year; edited=false; confirmed=NaN 25ms
+     × last_year; edited=false; confirmed=Infinity 25ms
+     × last_year; edited=true; confirmed=undefined 22ms
+     × last_year; edited=true; confirmed=null 20ms
+     × last_year; edited=true; confirmed=0 19ms
+     × last_year; edited=true; confirmed=3 20ms
+     × last_year; edited=true; confirmed=-1 25ms
+     × last_year; edited=true; confirmed=999 27ms
+     × last_year; edited=true; confirmed=0.5 24ms
+     × last_year; edited=true; confirmed=NaN 26ms
+     × last_year; edited=true; confirmed=Infinity 24ms
+     × drobne-average; edited=false; confirmed=undefined 27ms
+     × drobne-average; edited=false; confirmed=null 26ms
+     × drobne-average; edited=false; confirmed=0 26ms
+     × drobne-average; edited=false; confirmed=3 25ms
+     × drobne-average; edited=false; confirmed=-1 27ms
+     × drobne-average; edited=false; confirmed=999 26ms
+     × drobne-average; edited=false; confirmed=0.5 26ms
+     × drobne-average; edited=false; confirmed=NaN 28ms
+     × drobne-average; edited=false; confirmed=Infinity 25ms
+     × drobne-average; edited=true; confirmed=undefined 28ms
+     × drobne-average; edited=true; confirmed=null 26ms
+     × drobne-average; edited=true; confirmed=0 28ms
+     × drobne-average; edited=true; confirmed=3 28ms
+     × drobne-average; edited=true; confirmed=-1 28ms
+     × drobne-average; edited=true; confirmed=999 25ms
+     × drobne-average; edited=true; confirmed=0.5 26ms
+     × drobne-average; edited=true; confirmed=NaN 29ms
+     × drobne-average; edited=true; confirmed=Infinity 24ms
+     × drobne-last_year; edited=false; confirmed=undefined 27ms
+     × drobne-last_year; edited=false; confirmed=null 29ms
+     × drobne-last_year; edited=false; confirmed=0 28ms
+     × drobne-last_year; edited=false; confirmed=3 29ms
+     × drobne-last_year; edited=false; confirmed=-1 25ms
+     × drobne-last_year; edited=false; confirmed=999 28ms
+     × drobne-last_year; edited=false; confirmed=0.5 31ms
+     × drobne-last_year; edited=false; confirmed=NaN 23ms
+     × drobne-last_year; edited=false; confirmed=Infinity 23ms
+     × drobne-last_year; edited=true; confirmed=undefined 24ms
+     × drobne-last_year; edited=true; confirmed=null 28ms
+     × drobne-last_year; edited=true; confirmed=0 30ms
+     × drobne-last_year; edited=true; confirmed=3 26ms
+     × drobne-last_year; edited=true; confirmed=-1 28ms
+     × drobne-last_year; edited=true; confirmed=999 29ms
+     × drobne-last_year; edited=true; confirmed=0.5 29ms
+     × drobne-last_year; edited=true; confirmed=NaN 26ms
+     × drobne-last_year; edited=true; confirmed=Infinity 30ms
+     × refund; edited=false; confirmed=undefined 29ms
+     × refund; edited=false; confirmed=null 28ms
+     × refund; edited=false; confirmed=0 25ms
+     × refund; edited=false; confirmed=3 29ms
+     × refund; edited=false; confirmed=-1 29ms
+     × refund; edited=false; confirmed=999 28ms
+     × refund; edited=false; confirmed=0.5 28ms
+     × refund; edited=false; confirmed=NaN 30ms
+     × refund; edited=false; confirmed=Infinity 30ms
+     × refund; edited=true; confirmed=undefined 30ms
+     × refund; edited=true; confirmed=null 31ms
+     × refund; edited=true; confirmed=0 31ms
+     × refund; edited=true; confirmed=3 31ms
+     × refund; edited=true; confirmed=-1 28ms
+     × refund; edited=true; confirmed=999 25ms
+     × refund; edited=true; confirmed=0.5 31ms
+     × refund; edited=true; confirmed=NaN 31ms
+     × refund; edited=true; confirmed=Infinity 29ms
+     × average: frozen nonempty approved baseline stays byte-for-byte 31ms
+     × last_year: frozen nonempty approved baseline stays byte-for-byte 32ms
+     × drobne-average: frozen nonempty approved baseline stays byte-for-byte 28ms
+     × drobne-last_year: frozen nonempty approved baseline stays byte-for-byte 32ms
+     × refund: frozen nonempty approved baseline stays byte-for-byte 32ms
+     × refund-on keeps all-zero refunds as zero, including flags 35ms
+     × rows just outside [Y−1-01-01,Y-01-01) and a Y−2 plan do not enable prefill 31ms
+     × same-mode request with edited months is a successful no-op 32ms
+     × BU051 retry uses fresh stored months and fresh flags, not the old copy 32ms
+     × average: lone December transaction is not empty and prefill still runs 28ms
+     × average: client cannot skip W4 with undefined 32ms
+     × average: client cannot skip W4 with null 33ms
+     × average: client cannot skip W4 with 0 32ms
+     × average: client cannot skip W4 with -1 32ms
+     × average: client cannot skip W4 with 999 32ms
+     × average: client cannot skip W4 with 0.5 32ms
+     × average: client cannot skip W4 with NaN 26ms
+     × average: client cannot skip W4 with Infinity 30ms
+     × average: correct W4 count allows prefill and resets flags 31ms
+     × average: Y−1 plan alone (no transactions) still prefills, after W4 31ms
+     × last_year: lone December transaction is not empty and prefill still runs 32ms
+     × last_year: client cannot skip W4 with undefined 33ms
+     × last_year: client cannot skip W4 with null 35ms
+     × last_year: client cannot skip W4 with 0 27ms
+     × last_year: client cannot skip W4 with -1 32ms
+     × last_year: client cannot skip W4 with 999 30ms
+     × last_year: client cannot skip W4 with 0.5 34ms
+     × last_year: client cannot skip W4 with NaN 29ms
+     × last_year: client cannot skip W4 with Infinity 34ms
+     × last_year: correct W4 count allows prefill and resets flags 33ms
+     × last_year: Y−1 plan alone (no transactions) still prefills, after W4 32ms
+     × drobne-average: lone December transaction is not empty and prefill still runs 33ms
+     × drobne-average: client cannot skip W4 with undefined 34ms
+     × drobne-average: client cannot skip W4 with null 34ms
+     × drobne-average: client cannot skip W4 with 0 30ms
+     × drobne-average: client cannot skip W4 with -1 33ms
+     × drobne-average: client cannot skip W4 with 999 34ms
+     × drobne-average: client cannot skip W4 with 0.5 37ms
+     × drobne-average: client cannot skip W4 with NaN 34ms
+     × drobne-average: client cannot skip W4 with Infinity 33ms
+     × drobne-average: correct W4 count allows prefill and resets flags 28ms
+     × drobne-average: Y−1 plan alone (no transactions) still prefills, after W4 30ms
+     × drobne-last_year: lone December transaction is not empty and prefill still runs 34ms
+     × drobne-last_year: client cannot skip W4 with undefined 34ms
+     × drobne-last_year: client cannot skip W4 with null 33ms
+     × drobne-last_year: client cannot skip W4 with 0 35ms
+     × drobne-last_year: client cannot skip W4 with -1 33ms
+     × drobne-last_year: client cannot skip W4 with 999 36ms
+     × drobne-last_year: client cannot skip W4 with 0.5 36ms
+     × drobne-last_year: client cannot skip W4 with NaN 35ms
+     × drobne-last_year: client cannot skip W4 with Infinity 36ms
+     × drobne-last_year: correct W4 count allows prefill and resets flags 35ms
+     × drobne-last_year: Y−1 plan alone (no transactions) still prefills, after W4 37ms
+     × refund: lone December transaction is not empty and prefill still runs 35ms
+     × refund: client cannot skip W4 with undefined 36ms
+     × refund: client cannot skip W4 with null 36ms
+     × refund: client cannot skip W4 with 0 33ms
+     × refund: client cannot skip W4 with -1 35ms
+     × refund: client cannot skip W4 with 999 36ms
+     × refund: client cannot skip W4 with 0.5 34ms
+     × refund: client cannot skip W4 with NaN 36ms
+     × refund: client cannot skip W4 with Infinity 36ms
+     × refund: correct W4 count allows prefill and resets flags 35ms
+     × refund: Y−1 plan alone (no transactions) still prefills, after W4 37ms
+     × one transaction in January at inclusive lower boundary enables prefill 37ms
+     × a transaction in another category still makes Y−1 nonempty 35ms
+     × RPC basis race still refuses a stale W4 confirmation 39ms
+     × outsider cannot change last_year through the empty-year branch 37ms
+     × outsider cannot change refund through the empty-year branch 35ms
+     × aal1 cannot change last_year through the empty-year branch 36ms
+     × aal1 cannot change refund through the empty-year branch 36ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 161 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=false; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average; edited=true; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=false; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year; edited=true; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=false; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average; edited=true; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=false; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year; edited=true; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=false; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=null
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=0
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=3
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=-1
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=999
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund; edited=true; confirmed=Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > average: frozen nonempty approved baseline stays byte-for-byte
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > last_year: frozen nonempty approved baseline stays byte-for-byte
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-average: frozen nonempty approved baseline stays byte-for-byte
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > drobne-last_year: frozen nonempty approved baseline stays byte-for-byte
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund: frozen nonempty approved baseline stays byte-for-byte
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > refund-on keeps all-zero refunds as zero, including flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > rows just outside [Y−1-01-01,Y-01-01) and a Y−2 plan do not enable prefill
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > same-mode request with edited months is a successful no-op
+ FAIL  tests/budget-fix-168.test.ts > #168 R1/R3 empty Y−1: exact persisted rows, settings, Y+1 and no W4 loop > BU051 retry uses fresh stored months and fresh flags, not the old copy
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: lone December transaction is not empty and prefill still runs
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with null
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with 0
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with -1
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with 999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with 0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: client cannot skip W4 with Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > average: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: lone December transaction is not empty and prefill still runs
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with null
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with 0
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with -1
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with 999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with 0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: client cannot skip W4 with Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > last_year: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: lone December transaction is not empty and prefill still runs
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with null
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with 0
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with -1
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with 999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with 0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: client cannot skip W4 with Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-average: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: lone December transaction is not empty and prefill still runs
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with null
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with 0
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with -1
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with 999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with 0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: client cannot skip W4 with Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > drobne-last_year: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: lone December transaction is not empty and prefill still runs
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with undefined
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with null
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with 0
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with -1
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with 999
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with 0.5
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with NaN
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: client cannot skip W4 with Infinity
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: correct W4 count allows prefill and resets flags
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > refund: Y−1 plan alone (no transactions) still prefills, after W4
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > one transaction in January at inclusive lower boundary enables prefill
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > a transaction in another category still makes Y−1 nonempty
+ FAIL  tests/budget-fix-168.test.ts > #168 R2/R3 with source data: exact arithmetic and W4 still enforced > RPC basis race still refuses a stale W4 confirmation
+ FAIL  tests/budget-fix-168.test.ts > #168 access boundary > outsider cannot change last_year through the empty-year branch
+ FAIL  tests/budget-fix-168.test.ts > #168 access boundary > outsider cannot change refund through the empty-year branch
+ FAIL  tests/budget-fix-168.test.ts > #168 access boundary > aal1 cannot change last_year through the empty-year branch
+ FAIL  tests/budget-fix-168.test.ts > #168 access boundary > aal1 cannot change refund through the empty-year branch
+PostgresError: BU005: a refund on a line that is not refunded
+ ❯ ErrorResponse node_modules/postgres/src/connection.js:815:30
+ ❯ handle node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError node_modules/postgres/src/query.js:170:23
+ ❯ new Query node_modules/postgres/src/query.js:36:24
+ ❯ sql node_modules/postgres/src/index.js:112:11
+ ❯ tests/budget-fix-168.test.ts:39:14
+     37|   for (const id of [line, drobne, nextLine]) {
+     38|     // All columns are compared below, including currency. Include neg…
+     39|     await sql`insert into public.budget_line_months(line_id,month,amou…
+       |              ^
+     40|       select ${id},m,case when m=1 then -12345 when m=2 then 0 when m=…
+     41|         case when m=3 then -707 else m*919 end from generate_series(1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/161]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  161 failed (161)
+   Start at  16:13:13
+   Duration  6.38s (transform 72ms, setup 0ms, import 120ms, tests 6.19s, environment 0ms)
+

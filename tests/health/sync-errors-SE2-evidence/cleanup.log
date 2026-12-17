@@ -1,0 +1,12 @@
+     table_name      | count 
+---------------------+-------
+ bank_connections    |     0
+ accounts            |     0
+ balances            |     0
+ sync_runs           |     0
+ connection_accesses |     0
+ transactions        |     0
+ household_members   |     0
+ auth.users          |     0
+(8 rows)
+

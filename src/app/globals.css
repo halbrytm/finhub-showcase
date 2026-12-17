@@ -1,0 +1,496 @@
+/* Class detection is limited to src/. Without `source(...)` Tailwind scans every
+   tracked file in the repository, prose in .ai/ and docs/ included, and emits
+   utilities for words that happen to look like classes. */
+@import "tailwindcss" source("../");
+@import "../components/category-drawer/area.css";
+@import "./(plan)/area.css";
+@import "./(app)/oszczednosci/area.css";
+@import "../components/standard/sheet.css";
+@import "../components/standard/toast.css";
+@import "../components/standard/expand.css";
+@import "../components/standard/controls.css";
+@import "../components/standard/progress.css";
+@import "../components/standard/button-field-card.css";
+
+/* Approved standard: .ai/design/standard/project/tokens.json. */
+@theme static {
+  --color-canvas: #f6f3ea;
+  --color-surface: #ffffff;
+  --color-surface-tint: #faf8f2;
+  --color-line: #e2dccb;
+  --color-card-line: #e8e2d3;
+  --color-fill-muted: #efebdf;
+  --color-segment-track: #ece7da;
+  --color-ink: #191710;
+  --color-ink-muted: #6e6959;
+  --color-ink-faint: #a8a291;
+  --color-ink-pressed: #2e2b22;
+  --color-accent: #1f6f5c;
+  --color-accent-pressed: #185a4a;
+  --color-accent-soft: #e4eee8;
+  --color-accent-faint: #8fb79a;
+  --color-new-bg: #eaeff6;
+  --color-new-ink: #3d5a80;
+  --color-warning-bg: #f3e3c0;
+  --color-warning-ink: #6a4e12;
+  --color-warning-pressed: #574010;
+  --color-alarm: #a3342a;
+  --color-alarm-soft: #f4dedb;
+  --color-done: var(--color-grp-przychody-dot);
+  --color-toast: #1e2a24;
+  --color-toast-action: #9fd3ba;
+  --color-plan-suggestion: #fffbf0;
+  --color-plan-hover: #8a7a4a14;
+  --color-plan-hover-cell: #8a7a4a1a;
+  --color-icon-konta-ink: #3f6b57;
+  --color-icon-oszczednosci-tint: #ece7f3;
+  --color-icon-oszczednosci-ink: #5b4a7a;
+  --color-icon-zobowiazania-tint: #f3e3da;
+  --color-icon-zobowiazania-ink: #7a4330;
+  --color-chart-zero: #c9c2b0;
+  --color-backdrop: #17160f70;
+  --color-account-elazur: #6f89a3;
+  --color-account-karta: #b0785c;
+  --color-account-orbita: #8c8266;
+  --color-account-iskra: #ff6200;
+  --color-account-manual: #c2baa6;
+  --color-account-sosna: #6fa593;
+  --color-stale: #c9a45c;
+  --color-grp-auto-tint: #e9dccb;
+  --color-grp-auto-dot: #c9a27a;
+  --color-grp-auto-ink: #6a4a26;
+  --color-grp-codzienne-tint: #dce6d2;
+  --color-grp-codzienne-dot: #9db889;
+  --color-grp-codzienne-ink: #3f5a34;
+  --color-grp-dom-tint: #d9e2e8;
+  --color-grp-dom-dot: #8faabb;
+  --color-grp-dom-ink: #2f4a5c;
+  --color-grp-dzieci-tint: #f1e3c4;
+  --color-grp-dzieci-dot: #d6b465;
+  --color-grp-dzieci-ink: #6e5316;
+  --color-grp-firmowe-tint: #dadfea;
+  --color-grp-firmowe-dot: #95a2c2;
+  --color-grp-firmowe-ink: #3a4666;
+  --color-grp-neutral-tint: #eceae4;
+  --color-grp-neutral-dot: #c2baa6;
+  --color-grp-neutral-ink: #6e6959;
+  --color-grp-nieskat-tint: #e6e3da;
+  --color-grp-nieskat-dot: #b3ad99;
+  --color-grp-nieskat-ink: #5b5747;
+  --color-grp-osobiste-tint: #e8d9dc;
+  --color-grp-osobiste-dot: #c4929c;
+  --color-grp-osobiste-ink: #6b3a44;
+  --color-grp-oszczednosci-tint: #e4e6cf;
+  --color-grp-oszczednosci-dot: #aeb36a;
+  --color-grp-oszczednosci-ink: #555a22;
+  --color-grp-platnosci-tint: #d6e4e1;
+  --color-grp-platnosci-dot: #86b0a7;
+  --color-grp-platnosci-ink: #2e5a52;
+  --color-grp-przychody-tint: #d4e8dc;
+  --color-grp-przychody-dot: #6fae8c;
+  --color-grp-przychody-ink: #1f6f5c;
+  --color-grp-rozrywka-tint: #e3deea;
+  --color-grp-rozrywka-dot: #a796c2;
+  --color-grp-rozrywka-ink: #4b3e66;
+  --color-grp-nieistotne-tint: var(--color-grp-neutral-tint);
+  --color-grp-nieistotne-dot: var(--color-grp-neutral-dot);
+  --color-grp-nieistotne-ink: var(--color-grp-neutral-ink);
+  --spacing-tab-bar: 70px;
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-segment: 8px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+  --shadow-pop: 0 6px 20px #17160f26;
+  --shadow-sheet: 0 -6px 24px #17160f2e;
+  --shadow-dialog: 0 12px 32px #19171026;
+  --shadow-thumb: 0 1px 3px #17160f33; /* the switch thumb: the standard's bundle.css draws it; not yet in tokens.json (asked /pm-cpo, 2026-11-08) */
+  --ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --duration-instant: 0ms;
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+  --duration-slow: 500ms;
+  --opacity-disabled: 0.4;
+  --z-pinned: 30;
+  --z-band: 35;
+  --z-tabbar: 40;
+  --z-toast: 50;
+  --z-glint: 60;
+}
+
+@utility t-hero {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+@utility t-display {
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+@utility t-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+@utility t-headline {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+@utility t-field {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+@utility t-strong {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+@utility t-body {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+@utility t-small {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+@utility t-caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+@utility t-meta {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+@utility t-label {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+@utility t-micro {
+  font-size: 9px;
+  line-height: 11px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+/* `inline`, because the value is a variable set at runtime by next/font. */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* A sheet's own scrolling never chains into the page. The page itself is pinned while a sheet is
+   open (`src/lib/sheet/use-modal-scroll-lock.ts`); this covers the sheet's end of the gesture. */
+dialog {
+  overscroll-behavior: contain;
+}
+
+/*
+ * The pressed state of everything tappable (spec §4.7, AC23, task #99). Two shared utilities, so
+ * the colours exist once: `press` for surface-coloured elements (`var(--color-fill-muted)`) and `press-accent` for
+ * `accent`-filled ones (`var(--color-accent-pressed)`). They act only while a finger is down (`:active`), with no
+ * transition (a switch's own `transition-colors` is cut for the duration of the press), and not at
+ * all on a disabled or `aria-disabled` control. The pressed look is a background change inside the
+ * element's own shape: nothing changes size, border, padding or position, and it replaces any
+ * background the element has at rest, a „new” row's included, for as long as the finger is down.
+ * The specificity of the `:active:not(...)` chain beats every `bg-*` class and `disabled:` variant.
+ * `-webkit-tap-highlight-color` is switched off on these elements: the pressed look is the
+ * feedback, and the browser's grey flash would double it.
+ *
+ * iOS Safari fires `:active` only when a touch listener exists on the document: `TouchActive`
+ * (`src/components/touch-active.tsx`), mounted by the app shell and by the login layout.
+ *
+ * A list line without a card of its own does not use these (it would need a rectangle the size of
+ * the line): it draws `PressedLayer` (`src/components/pressed-layer.tsx`), 8 px beyond the line.
+ */
+@utility press {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-fill-muted);
+    transition-duration: 0s;
+  }
+}
+
+@utility press-accent {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-accent-pressed);
+    transition-duration: 0s;
+  }
+}
+
+/*
+ * A transaction row's face (`transaction-row.tsx`) is pressed as a whole, except while the finger is
+ * on one of the controls inside it (the category badge, a split badge, the selection circle): those
+ * show their own pressed look and the row stays as it is. Same colour and rules as `press`.
+ */
+@utility press-row {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:has(button:active, a:active)) {
+    background-color: var(--color-fill-muted);
+  }
+}
+
+/*
+ * A button with no shape of its own, only text (a „Zmień", a „Rozłącz", a „Anuluj" under a sheet):
+ * the same colour as `press`, painted 8 px beyond the text box with radius 8, as the lines'
+ * `PressedLayer` is, by a `box-shadow` spread. A spread takes no room, so nothing moves.
+ */
+@utility press-text {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-fill-muted);
+    box-shadow: 0 0 0 8px var(--color-fill-muted);
+    border-radius: 8px;
+    transition-duration: 0s;
+  }
+}
+
+/*
+ * Pressed looks for the fills `press` and `press-accent` do not cover (spec §4.7, amended by
+ * /pm-cpo in task #99 round 2). Same rules as the others: `:active` only, none when disabled or
+ * `aria-disabled`, no transition, nothing moves.
+ *   - `press-ink`: an `ink`-filled element (var(--color-ink)) goes to var(--color-ink-pressed).
+ *   - `press-warning`: a `warning-ink`-filled element (var(--color-warning-ink)) goes to var(--color-warning-pressed).
+ *   - `press-toast`: the dark toast's „Cofnij" has no fill of its own; a 12% tint of the toast's
+ *     action colour (var(--color-toast-action)) is drawn behind it, 8 px beyond the text with radius 8 (a `box-shadow`
+ *     spread, as `press-text` does, so nothing moves).
+ */
+@utility press-ink {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-ink-pressed);
+    transition-duration: 0s;
+  }
+}
+
+@utility press-warning {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-warning-pressed);
+    transition-duration: 0s;
+  }
+}
+
+@utility press-toast {
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: rgb(159 211 186 / 0.12);
+    box-shadow: 0 0 0 8px rgb(159 211 186 / 0.12);
+    border-radius: 8px;
+    transition-duration: 0s;
+  }
+}
+
+/*
+ * Native feel (task #99, round 4): the app is chrome, not a document. Press-and-hold on a row, a
+ * badge, a tab, a header, a total or a Miesiąc line must not select text (the page turning blue) or
+ * bring up the iPhone's selection and callout. Chosen: a global default on `body`, with explicit
+ * opt-ins, rather than one class per element, because the opt-ins are few and named. Opted in:
+ *   - inputs, textareas and selects (a field must take a caret; iOS refuses to type into one that
+ *     inherits `user-select: none`);
+ *   - `copyable` (below) on the text a member may want to copy: the bank description and the comment
+ *     body on details, the renewal command on Połączenia and the two-factor key on the first login.
+ * A new screen that shows copyable text adds `copyable` to it.
+ */
+@layer base {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
+@utility copyable {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/*
+ * The loading glint (`src/components/loading-glint.tsx`, package 1 task 1b, frame P1): a 2 px transparent
+ * track fixed under the status bar (`env(safe-area-inset-top)` is 0 in a browser tab), full width,
+ * above the pinned bar (z-30) and the tab bar (z-40). A ~120 px segment, transparent → accent →
+ * transparent, sweeps left to right, off one edge to off the other, 1.1 s ease-in-out, repeated, and is
+ * a `transform`, so it stays on the compositor while the next screen renders. No glow, shadow or blur.
+ * `data-phase` is set by `lib/navigation/loading-glint.ts`: the track is invisible until `shown` (fades
+ * in over 100 ms) and fades out over 150 ms in `leaving`; the sweep runs through both, uninterrupted.
+ * Reduced motion: no sweep, a static accent line at 40 % that fades in and out the same way.
+ */
+.loading-glint {
+  position: fixed;
+  top: env(safe-area-inset-top);
+  left: 0;
+  right: 0;
+  z-index: var(--z-glint);
+  height: 2px;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+
+.loading-glint[data-phase="shown"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 100ms ease-out,
+    visibility 0s;
+}
+
+.loading-glint[data-phase="leaving"] {
+  visibility: visible;
+}
+
+.loading-glint-segment {
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  transform: translateX(-120px);
+}
+
+.loading-glint[data-phase="shown"] .loading-glint-segment,
+.loading-glint[data-phase="leaving"] .loading-glint-segment {
+  animation: loading-glint-sweep 1.1s ease-in-out infinite;
+}
+
+@keyframes loading-glint-sweep {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-glint-segment,
+  .loading-glint[data-phase="shown"] .loading-glint-segment,
+  .loading-glint[data-phase="leaving"] .loading-glint-segment {
+    width: 100%;
+    background: var(--color-accent);
+    opacity: 0.4;
+    transform: none;
+    animation: none;
+  }
+}
+
+/*
+ * The top band (owner + /pm-cpo, 2026-10-28; `src/components/top-band.tsx`, rendered once by the root layout).
+ * iOS 26 draws a blur ("scroll edge effect") over a home-screen web app's top edge, and there is no switch for it.
+ * WebKit skips it when a fixed, full-width box with one opaque colour covers the top edge (more than ~10 px tall),
+ * and extends that colour under the status bar instead; the trial on Więcej showed it on the owner's phone. This
+ * band is that box, home-screen app only: a browser tab draws nothing, and nothing in it moves.
+ *   - `--top-band` is where the band ends: the safe area in a browser tab (0 on a phone's Safari), and
+ *     `max(env(safe-area-inset-top), 12px)` in the home-screen app. A screen's own pinned bar is pinned at it, so it
+ *     sits directly under the band, opaque (Transakcje's bar, Miesiąc's month row, the selection bar).
+ *   - `--top-band-color` is the screen's page background: canvas on every screen there is today (tabs, detail
+ *     screens, the item form, the category screen). A full-screen white panel that reaches the top sets it to
+ *     `--color-surface` while it is open.
+ * Content starts below the band (`app-shell.tsx`, and the full-screen category and bulk screens pad by
+ * `--top-band` too). Not below the inset: with `statusBarStyle: "default"` (`app/layout.tsx`) the home-screen
+ * app starts under the status bar, the inset is 0 and the band is its 12 px floor, which covered the top 8 pt of
+ * every screen (owner, 2026-10-29).
+ */
+:root {
+  --top-band: env(safe-area-inset-top);
+  --top-band-color: var(--color-canvas);
+}
+.top-band {
+  display: none;
+}
+@media (display-mode: standalone) {
+  :root {
+    --top-band: max(env(safe-area-inset-top), 12px);
+  }
+  .top-band {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--top-band);
+    background: var(--top-band-color);
+    z-index: var(--z-band);
+    pointer-events: none;
+  }
+}
+
+/* One keyboard ring, including the visible face of a visually hidden peer input. */
+.focus-ring:focus-visible,
+.focus-ring-container:focus-within,
+.focus-ring-within:has(:focus-visible),
+.peer:focus-visible ~ .focus-ring-peer {
+  outline: 2px solid var(--focus-ring-color, var(--color-accent));
+  outline-offset: 2px;
+}
+.focus-ring-toast {
+  --focus-ring-color: var(--color-toast-action);
+}
+
+/* Zero delays as well as durations: reduced motion always reaches the final state immediately. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,29 @@
+External-copy baseline: Tests  10 passed (10)
+Z1 omit no-refund reach-back: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z1/Z4: no-refund expense and inflow carry in every current month, with all figures and other sections unchanged
+AssertionError: expected undefined to match object { status: 'zalegla', …(4) }
+Z1 limit carry to January: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z1/Z4: no-refund expense and inflow carry in every current month, with all figures and other sections unchanged
+AssertionError: expected undefined to match object { status: 'zalegla', …(4) }
+Z2 lose manual-realised embed: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z1/Z2: partial payment remains overdue, full payment and hand-realised remove it; unmark restores it
+AssertionError: expected [ Array(1) ] to not include 'f2d8c694-56c7-418b-8d54-a1655c428f91'
+Z2/Z5 read previous items on non-current months: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z2: suggestions, realised and Y−2 items never leak; non-current months do not carry overdue payments
+AssertionError: expected [ { table: 'budget_items', …(3) } ] to have a length of +0 but got 1
+Z3 remove existing refund carry: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z3: historical no-pin refund month survives when the new current-month carry is off
+AssertionError: expected [] to deeply equal [ Array(1) ]
+Z4 duplicate an item from two selection paths: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z3/Z4: refund-in-month, overdue-refund and overdue-payment/pin overlap remain single rows
+Error: budget: item 32b0f8b3-d4ec-42d0-a005-377dec694dc7 is given twice
+Z4 count previous payments in this year: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z1/Z4: no-refund expense and inflow carry in every current month, with all figures and other sections unchanged
+AssertionError: expected { year: 2027, month: 1, …(2) } to deeply equal { year: 2027, month: 1, …(2) }
+Z5 silently truncate at 1000: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z5: one additional paged item read, no per-item request, including the 1001st item
+AssertionError: expected [ …(1000) ] to deeply equal [ …(1001) ]
+Z5 introduce N+1 progress reads: CAUGHT
+FAIL  tests/audit-f7/loader.test.ts > #189 audit F7 carry across New Year > Z5: bounded small read adds one query and batches progress, not a request per item
+AssertionError: expected [ …(23) ] to have a length of 15 but got 23
+Mutations caught: 9/9

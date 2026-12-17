@@ -1,0 +1,81 @@
+- main:
+  - heading "czwartek, 29 października" [level=1]
+  - paragraph: "INVENTED_HOUSEHOLD_MARKER_db1211d9: jeszcze nie zsynchronizowano · następna 7:00"
+  - button "Odśwież"
+  - paragraph: "INVENTED_HOUSEHOLD_MARKER_db1211d9: jeszcze nie zsynchronizowano"
+  - region "Salda":
+    - list:
+      - listitem:
+        - paragraph: Konta
+        - paragraph: dostępne od ręki
+        - paragraph: 123,45 zł
+        - list:
+          - listitem: INVENTED_HOUSEHOLD_MARKER_db1211d9 123,45 zł
+      - listitem:
+        - link "Oszczędności i inwestycje —":
+          - /url: /oszczednosci
+          - paragraph: Oszczędności i inwestycje
+          - paragraph: —
+          - list
+      - listitem:
+        - paragraph: Zobowiązania
+        - paragraph: —
+        - list
+  - region "Dziś · czwartek 29 paź":
+    - heading "Dziś · czwartek 29 paź" [level=2]
+    - text: −12,34 zł
+    - list:
+      - listitem:
+        - 'checkbox "Zaznacz: invented-52-524494f0-today, −12,34 zł"'
+        - text: invented-52-524494f0-today
+        - button "invented-52-524494f0-bulk"
+        - text: INVENTED_HOUSEHOLD_MARKER_db1211d9 −12,34 zł
+  - region "Wczoraj · środa 28 paź":
+    - heading "Wczoraj · środa 28 paź" [level=2]
+    - paragraph: Brak transakcji
+  - button "Pokaż 3 nowe z wcześniejszych dni" [expanded]
+  - region "ŚRODA · 30 WRZ":
+    - heading "ŚRODA · 30 WRZ" [level=2]
+    - list:
+      - listitem:
+        - 'checkbox "Zaznacz: invented-52-524494f0-older-B, −12,34 zł" [checked]'
+        - text: invented-52-524494f0-older-B
+        - button "Bez kategorii"
+        - text: INVENTED_HOUSEHOLD_MARKER_db1211d9 −12,34 zł
+      - listitem:
+        - 'checkbox "Zaznacz: invented-52-524494f0-older-A, −12,34 zł" [checked]'
+        - text: invented-52-524494f0-older-A
+        - button "Bez kategorii"
+        - text: INVENTED_HOUSEHOLD_MARKER_db1211d9 −12,34 zł
+  - region "WTOREK · 3 LUT":
+    - heading "WTOREK · 3 LUT" [level=2]
+    - list:
+      - listitem:
+        - 'checkbox "Zaznacz: INVENTED_HOUSEHOLD_MARKER_db1211d9, −123,45 zł" [checked]'
+        - text: INVENTED_HOUSEHOLD_MARKER_db1211d9 INVENTED_HOUSEHOLD_MARKER_db1211d9
+        - button "Bez kategorii"
+        - text: INVENTED_HOUSEHOLD_MARKER_db1211d9 −123,45 zł
+  - link "Zobacz więcej w Transakcjach":
+    - /url: /transakcje?miesiac=2026-10
+- navigation "Nawigacja główna":
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: /
+    - listitem:
+      - link "Transakcje":
+        - /url: /transakcje
+    - listitem:
+      - link "Miesiąc":
+        - /url: /miesiac
+    - listitem:
+      - link "Więcej":
+        - /url: /wiecej
+- alert
+- button "Anuluj"
+- status: Zaznaczono 3
+- button "Wszystkie bez kategorii"
+- toolbar "Działania na zaznaczonych":
+  - button "Przypisz · 3"
+  - button "Oznacz jako przelew własny"
+  - button "Odznacz wszystko"

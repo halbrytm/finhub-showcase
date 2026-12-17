@@ -1,0 +1,38 @@
+FINHUB_SE2_SCREEN_NOW=2026-11-06T07:30:00+01:00
+[WebServer] (node:12518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13149) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13154) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13158) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:13931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit-iphone] › tests/e2e/home.spec.ts:311:1 › SE2 AC1,3,17,27,34: balance banner ink, two-line hierarchy, note on the debt row and unbroken tier at phone widths (1.3s)
+  ✓  2 [webkit-iphone] › tests/e2e/home.spec.ts:361:1 › SE2 AC16,29,33: dead schedule is first, P6 act keeps Odnów, consent is last and only two banners render (535ms)
+  ✓  3 [webkit-iphone] › tests/e2e/home.spec.ts:389:1 › SE2 clock AC28: second scheduled failed chain renders frame SE2 verbatim (341ms)
+  -  4 [webkit-iphone] › tests/e2e/home.spec.ts:408:1 › SE2 clock AC12,32: limit banner renders frame SE4 verbatim
+  ✓  5 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1335:1 › SE2 AC24–26,30,34: Połączenia renders every ordered problem, P7 code only, unbroken tiers; BANKI clamps to two lines (1.1s)
+
+  1 skipped
+  4 passed (34.6s)

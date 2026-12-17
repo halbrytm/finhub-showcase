@@ -1,0 +1,8 @@
+import { expect, it } from 'vitest';
+import { partCommentOf, commentLineOf } from '../../src/lib/transakcje/split-view.ts';
+import type { PartRow } from '../../supabase/functions/_shared/transactions/split.ts';
+const row = {categoryId:'r',amountMinor:10000,direction:'DBIT',currency:'PLN',extraParts:[{categoryId:'a',amountMinor:3000},{categoryId:'b',amountMinor:2000}],partComments:[{part:null,body:'Remainder text'},{part:'a',body:'Extra A'},{part:'b',body:'Extra B'}]} as unknown as PartRow & {partComments:{part:string|null;body:string}[]};
+it('AC78 remainder category uses NULL-keyed text, extra category uses its own',()=>{expect(partCommentOf(row,'r')).toBe('Remainder text');expect(partCommentOf(row,'a')).toBe('Extra A');});
+it('AC78 full list and unsplit row never show a part comment',()=>{expect(partCommentOf(row,null)).toBeNull();expect(partCommentOf({...row,extraParts:[]},'r')).toBeNull();});
+it('AC78 missing/empty part text falls back to whole comment; ended split never retains stale part text',()=>{expect(partCommentOf({...row,partComments:[{part:'a',body:' \n '}]},'a')).toBeNull();expect(commentLineOf({split:null,partComment:'Stale',comment:{body:'Whole'}})).toBe('Whole');expect(commentLineOf({split:null,comment:null})).toBeNull();});
+it('AC78 multi-match first nonempty among matched parts, not another category and not table order',()=>{const split={...row,matchedParts:[{categoryId:'a',amountMinor:3000},{categoryId:'b',amountMinor:2000}]};expect(partCommentOf({...split,partComments:[{part:'b',body:'B'},{part:null,body:'Not matched'},{part:'a',body:'A'}]},'a')).toBe('A');expect(partCommentOf({...split,partComments:[{part:'b',body:'B'},{part:'a',body:'  '}]},'a')).toBe('B');});

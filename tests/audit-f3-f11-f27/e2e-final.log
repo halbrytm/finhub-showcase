@@ -1,0 +1,79 @@
+[WebServer] (node:97786) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97811) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97821) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97849) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:97905) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit-iphone] › tests/e2e/home.spec.ts:248:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.6s)
+  ✘  2 [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens (7.3s)
+(node:97921) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers (2.8s)
+
+
+  1) [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-candidate]').first().locator('.whitespace-nowrap').filter({ hasText: /zł/ })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-candidate]').first().locator('.whitespace-nowrap').filter({ hasText: /zł/ }) with timeout 5000ms
+      - waiting for locator('[data-candidate]').first().locator('.whitespace-nowrap').filter({ hasText: /zł/ })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      676 |   async function amount(scope: import('@playwright/test').Locator, pending: boolean) {
+      677 |     const text = scope.locator('.whitespace-nowrap').filter({ hasText: /zł/ });
+    > 678 |     await expect(text).toHaveCount(1);
+          |                        ^
+      679 |     await expect(text).toHaveClass(pending ? /\btext-ink-muted\b/ : /\btext-ink\b/);
+      680 |     await expect(text).not.toHaveClass(/\btext-accent\b/);
+      681 |     await expect(scope.getByText(marker, { exact: false })).toHaveCount(pending ? 1 : 0);
+        at amount (/path/to/finhub/tests/e2e/miesiac.spec.ts:678:24)
+        at /path/to/finhub/tests/e2e/miesiac.spec.ts:706:11
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+  2 passed (45.1s)

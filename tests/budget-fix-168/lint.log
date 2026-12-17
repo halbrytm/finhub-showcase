@@ -1,0 +1,13 @@
+
+> finhub@0.1.0 lint
+> eslint
+
+
+/path/to/finhub/tests/push-p4/decide.test.ts
+  311:21  warning  '_closed' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/path/to/finhub/tests/split-s2/figures.test.ts
+  156:88  warning  '_raw' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+

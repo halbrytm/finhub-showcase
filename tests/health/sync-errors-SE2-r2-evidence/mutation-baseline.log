@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-r2-mutations-vhxfrfxl
+
+
+ Test Files  2 passed (2)
+      Tests  10 passed | 47 skipped (57)
+   Start at  14:49:55
+   Duration  423ms (transform 102ms, setup 0ms, import 296ms, tests 6ms, environment 0ms)
+

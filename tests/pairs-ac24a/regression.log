@@ -1,0 +1,23 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run sosna- pairs-holds-141 outside-totals-145 iskra-2 speed-114/outputs
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+ Test Files  25 passed (25)
+      Tests  310 passed (310)
+   Start at  21:33:20
+   Duration  19.32s (transform 346ms, setup 0ms, import 998ms, tests 16.53s, environment 1ms)
+

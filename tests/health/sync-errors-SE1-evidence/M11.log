@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 1 failed) 30ms
+     × running failure, success and budget skip change nothing 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC1,2,12–14 — bank kinds, first matching rule, finished runs only > running failure, success and budget skip change nothing
+AssertionError: expected { type: 'worked', …(1) } to deeply equal { type: 'ignored' }
+
+- Expected
++ Received
+
+  {
+-   "type": "ignored",
++   "parts": [
++     {
++       "accountId": "a",
++       "arrived": true,
++       "code": null,
++       "key": "transactions:a",
++       "kind": "transactions",
++     },
++     {
++       "accountId": "a",
++       "arrived": true,
++       "code": null,
++       "key": "balance:a",
++       "kind": "balance",
++     },
++     {
++       "accountId": "b",
++       "arrived": true,
++       "code": null,
++       "key": "transactions:b",
++       "kind": "transactions",
++     },
++     {
++       "accountId": "b",
++       "arrived": true,
++       "code": null,
++       "key": "balance:b",
++       "kind": "balance",
++     },
++   ],
++   "type": "worked",
+  }
+
+ ❯ tests/health/sync-errors-SE1.test.ts:174:57
+    172|     for (const r of [run(at("2026-11-06", "07:15:00")), skip(at("2026-…
+    173|       r.status = "running";
+    174|       expect(readRunForConnection(r, conn(), accounts)).toEqual({ type…
+       |                                                         ^
+    175|       expect(evaluate([run(PREV), bad, r])).toEqual(evaluate([bad, run…
+    176|       expect(evaluate([run(PREV), r]).kind).toBe("none");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Start at  13:41:37
+   Duration  181ms (transform 61ms, setup 0ms, import 85ms, tests 30ms, environment 0ms)
+

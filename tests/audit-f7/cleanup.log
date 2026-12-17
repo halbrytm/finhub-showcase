@@ -1,0 +1,7 @@
+BEGIN
+ full_suite_fixture_logs_removed 
+---------------------------------
+                             433
+(1 row)
+
+COMMIT

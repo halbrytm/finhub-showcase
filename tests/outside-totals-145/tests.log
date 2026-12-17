@@ -1,0 +1,306 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run outside-totals-145
+
+
+ RUN  v4.1.12 /Users/second/finhub
+
+ ❯ tests/outside-totals-145/loaders.test.ts (9 tests | 4 failed) 2016ms
+     × W1 with split AC18: a withdrawal extra counts nowhere; the food part still counts 106ms
+     × W1 with split AC18: a withdrawal remainder counts nowhere; the food part still counts 120ms
+     × W6: the automatic pairing loader never pairs an ATM withdrawal naming the other household account 118ms
+     × W7: Miesiąc and the gap-only list omit a historical ATM withdrawal even after partner coverage passes its window 116ms
+ ❯ tests/outside-totals-145/database.test.ts (6 tests | 2 failed) 61ms
+     × W6: refuses a withdrawal pair even with number evidence 17ms
+     × W6: refuses a withdrawal pair even with manual evidence 9ms
+ ❯ tests/outside-totals-145/acceptance.test.ts (15 tests | 6 failed) 13ms
+     × W2: the rendered withdrawal row explicitly says nie liczy się do sum 6ms
+     × W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals 1ms
+     × W6: cannot be automatically paired through number evidence 0ms
+     × W6: cannot be manual pair candidate or pair evidence 0ms
+     × W6: the household number cannot classify this category as an own transfer 0ms
+     × W7: it never becomes a missing-side gap after the other account covers the window 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W2: the rendered withdrawal row explicitly says nie liczy się do sum
+AssertionError: expected '<li data-track="transaction-open" dat…' to contain 'nie liczy się do sum'
+
+Expected: "nie liczy się do sum"
+Received: "<li data-track="transaction-open" data-row-id="withdrawal-row" class="relative overflow-hidden rounded-[10px] select-none [-webkit-touch-callout:none] [touch-action:pan-y_pinch-zoom] "><div class="press-row relative flex flex-col gap-[5px] bg-surface px-3 py-2.5"><div class="flex items-start gap-2.5"><div class="flex min-w-0 flex-1 flex-col gap-[5px]"><div class="flex items-center gap-2 text-[14px] font-semibold break-words text-ink"><span class="min-w-0">Invented ATM</span></div><div class="flex min-w-0 items-center gap-[7px]"><button type="button" aria-haspopup="dialog" data-track="row-category" class="press relative after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[&#x27;&#x27;] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex max-w-[70%] shrink-0 items-center gap-1 rounded-[13px] px-[9px] py-1 text-[11px] font-semibold bg-grp-neutral-tint text-grp-neutral-ink"><span class="min-w-0 truncate">Wypłata gotówki</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span class="text-[10.5px] text-ink-muted truncate">Nieznane konto</span></div></div><div class="shrink-0 whitespace-nowrap text-ink text-[15px] font-bold">−700,00 zł</div></div></div></li>"
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:84:18
+     82|     const html = renderToStaticMarkup(createElement(TransactionRow, { …
+     83|     expect(html).toContain("Wypłata gotówki");
+     84|     expect(html).toContain("nie liczy się do sum");
+       |                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W1–W5 independent money and presentation checks > W5 with split AC18: a food part keeps its budget actual when its withdrawal remainder leaves totals
+AssertionError: expected { plannedExpensesMinor: 2000, …(7) } to deeply equal { plannedExpensesMinor: 2000, …(7) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,14 @@
+  {
+-   "actualExpensesMinor": 3234,
++   "actualExpensesMinor": 1234,
+    "actualInflowsMinor": 0,
+    "expenseLines": [
+      {
+-       "actualMinor": 3234,
++       "actualMinor": 1234,
+        "amountMinor": 2000,
+        "categoryId": "food",
+-       "differenceMinor": 1234,
++       "differenceMinor": -766,
+        "key": "food",
+        "kind": "category",
+        "members": null,
+        "plannedMinor": 2000,
+        "refundMinor": 0,
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:115:73
+    113|     const before = budgetMonthView({ ...args, rows: [{ ...split, categ…
+    114|     expect(before).toMatchObject({ actualExpensesMinor: 3234, plannedE…
+    115|     expect(budgetMonthView({ ...args, rows: [split, cash()] }).figures…
+       |                                                                         ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be automatically paired through number evidence
+AssertionError: expected [ { debitId: 'withdrawal-row', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "creditId": "credit",
++     "debitId": "withdrawal-row",
++     "evidence": "number",
++   },
++ ]
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:137:132
+    135|     const other = candidate({ id: "credit", accountId: "account-b", di…
+    136|     other.categoryOutsideTotals = false;
+    137|     expect(planOwnTransferPairs({ candidates: [candidate(), other], ac…
+       |                                                                                                                                    ^
+    138|   });
+    139|   it("W6: cannot be manual pair candidate or pair evidence", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: cannot be manual pair candidate or pair evidence
+AssertionError: expected [ { id: 'credit', …(11) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "accountId": "account-b",
++     "amountMinor": 70000,
++     "brokenByMember": false,
++     "categoryId": "withdrawal",
++     "categoryOutsideTotals": true,
++     "counterpartyNumber": null,
++     "currency": "PLN",
++     "direction": "CRDT",
++     "id": "credit",
++     "paired": false,
++     "resolvedDate": "2026-06-15",
++     "status": "BOOK",
++   },
++ ]
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:141:86
+    139|   it("W6: cannot be manual pair candidate or pair evidence", () => {
+    140|     const other = candidate({ id: "credit", accountId: "account-b", di…
+    141|     expect(findLinkCandidates({ row: candidate(), others: [other], win…
+       |                                                                                      ^
+    142|   });
+    143|   it("W6: the household number cannot classify this category as an own…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W6: the household number cannot classify this category as an own transfer
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:144:101
+    142|   });
+    143|   it("W6: the household number cannot classify this category as an own…
+    144|     expect(looksLikeOwnTransfer({ row: candidate(), accounts, ownTrans…
+       |                                                                                                     ^
+    145|   });
+    146|   it("W7: it never becomes a missing-side gap after the other account …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/outside-totals-145/acceptance.test.ts > #145 W6/W7: a withdrawal carrying a household counterparty number > W7: it never becomes a missing-side gap after the other account covers the window
+AssertionError: expected [ 'withdrawal-row' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "withdrawal-row",
++ ]
+
+ ❯ tests/outside-totals-145/acceptance.test.ts:147:78
+    145|   });
+    146|   it("W7: it never becomes a missing-side gap after the other account …
+    147|     expect(findGaps({ candidates: [candidate()], accounts, windowDays:…
+       |                                                                              ^
+    148|   });
+    149| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/outside-totals-145/database.test.ts > #145 W6: database pairing boundary > W6: refuses a withdrawal pair even with number evidence
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/outside-totals-145/database.test.ts:86:33
+     84|           return pairs;
+     85|         });
+     86|         expect(outcome.refused).toBe(true);
+       |                                 ^
+     87|       }
+     88|     });
+ ❯ tests/rls/support.ts:84:27
+ ❯ scope node_modules/postgres/src/index.js:260:18
+ ❯ sql.begin node_modules/postgres/src/index.js:243:14
+ ❯ inRolledBackTransaction tests/rls/support.ts:83:5
+ ❯ tests/outside-totals-145/database.test.ts:61:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/outside-totals-145/database.test.ts > #145 W6: database pairing boundary > W6: refuses a withdrawal pair even with manual evidence
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/outside-totals-145/database.test.ts:76:33
+     74|       if (evidence === "manual") {
+     75|         const outcome = await attempt(tx, sp => sp`select public.link_…
+     76|         expect(outcome.refused).toBe(true);
+       |                                 ^
+     77|       } else {
+     78|         const outcome = await attempt(tx, async sp => {
+ ❯ tests/rls/support.ts:84:27
+ ❯ scope node_modules/postgres/src/index.js:260:18
+ ❯ sql.begin node_modules/postgres/src/index.js:243:14
+ ❯ inRolledBackTransaction tests/rls/support.ts:83:5
+ ❯ tests/outside-totals-145/database.test.ts:61:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/outside-totals-145/loaders.test.ts > #145 loaders through a real local aal2 household session > W1 with split AC18: a withdrawal extra counts nowhere; the food part still counts
+AssertionError: expected '−112,34 zł' to be '−92,34 zł' // Object.is equality
+
+Expected: "−92,34 zł"
+Received: "−112,34 zł"
+
+ ❯ tests/outside-totals-145/loaders.test.ts:121:55
+    119|     });
+    120|     const loaded = await loadMonth(month);
+    121|     expect(buildSummary(loaded, NO_FILTERS).expenses).toBe(placement =…
+       |                                                       ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/outside-totals-145/loaders.test.ts > #145 loaders through a real local aal2 household session > W1 with split AC18: a withdrawal remainder counts nowhere; the food part still counts
+AssertionError: expected '−12,34 zł' to be '−32,34 zł' // Object.is equality
+
+Expected: "−32,34 zł"
+Received: "−12,34 zł"
+
+ ❯ tests/outside-totals-145/loaders.test.ts:121:55
+    119|     });
+    120|     const loaded = await loadMonth(month);
+    121|     expect(buildSummary(loaded, NO_FILTERS).expenses).toBe(placement =…
+       |                                                       ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/outside-totals-145/loaders.test.ts > #145 loaders through a real local aal2 household session > W6: the automatic pairing loader never pairs an ATM withdrawal naming the other household account
+AssertionError: expected { ran: true, formed: 1 } to match object { ran: true, formed: +0 }
+
+- Expected
++ Received
+
+  {
+-   "formed": 0,
++   "formed": 1,
+    "ran": true,
+  }
+
+ ❯ tests/outside-totals-145/loaders.test.ts:131:56
+    129|     await bankRow(sql, otherBank, "Invented matched credit", { date: t…
+    130|     await sql`update public.pairing_settings set enabled=true,window_d…
+    131|     expect(await runOwnTransferPairing(member.client)).toMatchObject({…
+       |                                                        ^
+    132|     expect(await sql`select * from public.transaction_pair_members whe…
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/outside-totals-145/loaders.test.ts > #145 loaders through a real local aal2 household session > W7: Miesiąc and the gap-only list omit a historical ATM withdrawal even after partner coverage passes its window
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/outside-totals-145/loaders.test.ts:146:29
+    144|     await sql`update public.pairing_settings set enabled=true,window_d…
+    145|     const loaded = await loadMiesiac(historical);
+    146|     expect(loaded.gapCount).toBe(0);
+       |                             ^
+    147|     expect((await loadMonth(historical, { gapsOnly: true })).rows).toE…
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  12 failed | 18 passed (30)
+   Start at  01:03:30
+   Duration  2.54s (transform 155ms, setup 0ms, import 276ms, tests 2.09s, environment 0ms)
+

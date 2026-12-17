@@ -1,0 +1,135 @@
+/* Wave A primitive styles: controls (spec 2026-11-08-finhub-standard-adoption, A-step that owns it). Only that step edits this file. */
+
+/*
+ * Switch and Segmented (`switch.tsx`, `segmented.tsx`; .ai/design/standard/project/components/Controls/).
+ * Both move only a transform over `duration-base` with `ease-move` (AC32, AC34); the switch's colour
+ * changes over `duration-fast`. Reduced motion is the global rule in globals.css: every duration is 0
+ * and the state still changes. Nothing here waits for `transitionend`.
+ */
+
+/* Switch (AC32): 52 x 32, a 24 px thumb 4 px from every edge, so the travel is 52 - 4 - 4 - 24 = 20 px. */
+.switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-move);
+}
+.switch[aria-checked="true"] {
+  background: var(--color-accent);
+}
+/* The drawn shape is 32 px tall; the tap target is 44 (standard, Interaction). */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.switch__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-thumb);
+  transition: transform var(--duration-base) var(--ease-move);
+}
+.switch[aria-checked="true"] > .switch__thumb {
+  transform: translateX(20px);
+}
+/* AC40: the whole control at `opacity-disabled`, with no colour of its own. */
+.switch:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/*
+ * Segmented (AC33, AC34): the track pads 3 px; the segments are equal columns 2 px apart. The ground
+ * is one element behind the labels, as wide as a segment, and slides to the chosen one. Its place is
+ * two numbers set inline, `--segmented-count` and `--segmented-index`; a translate percentage is of
+ * the ground's own width, so one step is `100% + gap`.
+ */
+.segmented {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-2);
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--color-segment-track);
+}
+.segmented__ground {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px - (var(--segmented-count) - 1) * var(--space-2)) / var(--segmented-count));
+  border-radius: var(--radius-segment);
+  background: var(--color-surface);
+  transform: translateX(calc(var(--segmented-index) * (100% + var(--space-2))));
+  transition: transform var(--duration-base) var(--ease-move);
+}
+.segmented__option {
+  position: relative;
+  z-index: 1;
+  display: block; /* the link form (`href` options) draws as the button form */
+  text-align: center;
+  white-space: nowrap;
+  /* /pm-cpo 2026-11-19: at least 12 px either side of a label; the columns are 1fr, so every segment is as wide as
+     the widest and the track hugs them. */
+  padding: 7px 12px;
+  border: 0;
+  border-radius: var(--radius-segment);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.segmented__option::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+/* The label's bold width, reserved in every state: the chosen label turns 700, and without this the columns (and
+   the ground) changed width on every switch while the ground slid (the owner's „przełączanie wygląda źle”). */
+.segmented__option::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+/* `compact` (standard Controls/README, „Fit and the compact variant”; the savings chart's Stan | Zmiana): 24 pt with
+   the track, 12 px labels, 8 px either side, each segment as wide as its own label — so the ground takes the chosen
+   segment's measured offset, scaled from the widest segment's width so the slide is a transform alone (AC22c;
+   `segmented.tsx`). The ::before keeps the touch area 30 px tall. */
+.segmented--compact {
+  grid-auto-columns: auto;
+}
+.segmented--compact .segmented__option {
+  padding: 3px 8px;
+  font-size: 12px;
+  line-height: 12px;
+}
+.segmented--compact .segmented__ground {
+  left: 0;
+  width: var(--segmented-w, 0);
+  transform-origin: left center;
+  transform: translateX(var(--segmented-x, 0)) scaleX(var(--segmented-scale, 1));
+  transition: none;
+}
+.segmented--compact[data-slides] .segmented__ground {
+  transition: transform var(--duration-base) var(--ease-move);
+}
+.segmented--compact:not([data-measured]) .segmented__option[aria-checked="true"] {
+  background: var(--color-surface);
+}

@@ -1,0 +1,44 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run standard-a1-sheet ios-zoom
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/standard-a1-sheet/lifecycle.test.ts (8 tests | 1 failed) 5ms
+   × AC13 becoming busy during exit must not leave an in-flight action without its sheet 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/standard-a1-sheet/lifecycle.test.ts > AC13 becoming busy during exit must not leave an in-flight action without its sheet
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/standard-a1-sheet/lifecycle.test.ts:81:21
+     79|   render(); dim(); vi.advanceTimersByTime(100); render(true);
+     80|   vi.advanceTimersByTime(1000);
+     81|   expect(close).not.toHaveBeenCalled();
+       |                     ^
+     82|   expect(element.open).toBe(true);
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 43 passed (44)
+   Start at  23:43:45
+   Duration  162ms (transform 18ms, setup 0ms, import 39ms, tests 8ms, environment 0ms)
+

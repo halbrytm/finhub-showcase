@@ -1,0 +1,17 @@
+Browser copy: /private/tmp/finhub-audit-home-mutation-1vWDJc
+baseline: exit 0
+  ✓  1 [webkit-iphone] › tests/e2e/home.spec.ts:248:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.5s)
+  1 passed (39.4s)
+per-day-providers: exit 1
+  ✘  1 [webkit-iphone] › tests/e2e/home.spec.ts:248:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (6.7s)
+    Error: expect(locator).toBeChecked() failed
+    Expected: checked
+    Error: element(s) not found
+      - Expect "toBeChecked" locator('main li').filter({ hasText: 'Audyt · sklep wczoraj' }).getByRole('checkbox') with timeout 5000ms
+      259 |     await expect(page).toHaveURL('/');
+    > 260 |     for (const r of [a, b]) await expect(r.getByRole('checkbox')).toBeChecked();
+      261 |     await expect(page.getByText('Zaznaczono 2', { exact: true })).toHaveCount(1);
+      262 |     await expect(page.getByRole('button', { name: 'Anuluj', exact: true })).toHaveCount(1);
+      263 |     await expect(page.getByRole('button', { name: /^Przypisz · 2$/ })).toHaveCount(1);
+  1 failed
+H family per-day providers: CAUGHT (cross-day row was not retained in the selection)

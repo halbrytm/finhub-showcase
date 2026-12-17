@@ -1,0 +1,165 @@
+[WebServer] (node:71781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71803) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71813) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71810) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71811) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71809) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 65 tests using 1 worker
+
+(node:71885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit-iphone] › tests/e2e/home.spec.ts:28:1 › seen: a direct Transakcje visit does not open the app; Home, returning to the foreground and Odśwież do (1.2s)
+  ✓   2 [webkit-iphone] › tests/e2e/home.spec.ts:46:1 › highlight: a pick, a bulk pick and an own-transfer mark clear only the editor's new rows, at once, after Cofnij and after reload (4.1s)
+  ✓   3 [webkit-iphone] › tests/e2e/home.spec.ts:104:1 › days: Dziś above the 852 pt fold, every day of the week in full, only earlier new rows behind the button, and Odśwież reads without a sync (480ms)
+  ✓   4 [webkit-iphone] › tests/e2e/home.spec.ts:147:1 › banners: a red banner has no dismiss; a consent banner dismissed at its level stays away until a worse level, and a renewal does not bring it back (1.4s)
+  ✓   5 [webkit-iphone] › tests/e2e/home.spec.ts:193:1 › #52: Home's bulk pick sends the months of the rows it holds and writes only the selected new rows; select-all on a day with none uncategorised adds nothing; Transakcje sends the selected rows’ months (4.3s)
+  ✓   6 [webkit-iphone] › tests/e2e/miesiac.spec.ts:72:1 › AC6: one switcher shares its month through both tabs; forward is disabled on the current month, whose link opens its uncategorised rows (788ms)
+  ✓   7 [webkit-iphone] › tests/e2e/miesiac.spec.ts:104:1 › AC33/AC7/AC38: a complete past month closes in one tap, records who and when, shows closed on both tabs, and the unlock sheet's Anuluj keeps it closed while Odblokuj opens it (956ms)
+  ✓   8 [webkit-iphone] › tests/e2e/miesiac.spec.ts:148:1 › AC34: closing a month with gaps asks first and names exactly what is missing; Anuluj writes nothing; Zamknij mimo to closes (542ms)
+  ✓   9 [webkit-iphone] › tests/e2e/miesiac.spec.ts:172:1 › soft close AC6–AC9/AC12: the closed line names who, the change count opens exactly the changed rows, the filter clears, re-closing recounts, and the unlock sheet says what it does (1.0s)
+  ✓  10 [webkit-iphone] › tests/e2e/miesiac.spec.ts:212:1 › past open month: a four-row preview, an overflow link to the filtered list, and a pick from the preview updates count and list (839ms)
+  ✓  11 [webkit-iphone] › tests/e2e/miesiac.spec.ts:250:1 › #95 AC1: the title left and the switcher right on one row, the period beneath (235ms)
+  ✓  12 [webkit-iphone] › tests/e2e/miesiac.spec.ts:261:1 › #95 AC2–AC7: Pozostałe expands in order without navigating, with chevrons and two ways to fold, figures and bar unchanged; a member line opens the month's filtered list (746ms)
+  ✓  13 [webkit-iphone] › tests/e2e/miesiac.spec.ts:306:1 › #95 AC8: entry, reload, tab re-entry and both directions of month switching start collapsed (857ms)
+  ✓  14 [webkit-iphone] › tests/e2e/miesiac.spec.ts:346:1 › pressed: Miesiąc's lines get an 8 px rounded #EFEBDF layer that moves nothing; tab bar, month arrows, filter button, a Więcej row, a transaction row and its badge press #EFEBDF; an accent button #185A4A, a disabled one nothing (2.2s)
+  ✓  15 [webkit-iphone] › tests/e2e/transakcje.spec.ts:68:1 › AC8–AC14: bounded month, resolved dates, search, filters, uncategorised count and nets (3.9s)
+  ✓  16 [webkit-iphone] › tests/e2e/transakcje.spec.ts:120:1 › AC17: three keyset pages, ties at both boundaries, and an insert above the cursor (648ms)
+  ✓  17 [webkit-iphone] › tests/e2e/transakcje.spec.ts:159:1 › AC9/AC13: both views list the same filtered rows and address-based sorting preserves the URL state (1.4s)
+  ✓  18 [webkit-iphone] › tests/e2e/transakcje.spec.ts:194:1 › gestures AC15/AC16: right opens that row's category, left that row's empty comment, on a bank, a pending hold and a cash row (639ms)
+  ✓  19 [webkit-iphone] › tests/e2e/transakcje.spec.ts:215:1 › gestures AC15/AC16/edge: short and edge right swipes open nothing; in a closed month a right swipe opens the drawer (soft close) and a left the comment (637ms)
+  ✓  20 [webkit-iphone] › tests/e2e/transakcje.spec.ts:235:1 › gestures regression: badge tap, long-press selection and vertical drag remain distinct from swipes (1.3s)
+  ✓  21 [webkit-iphone] › tests/e2e/transakcje.spec.ts:264:1 › bulk AC27/AC21/AC26/AC28: long-press selection, overwrite warning, no memory by default, selected rows only, own-transfer mark, one Cofnij each (3.0s)
+  ✓  22 [webkit-iphone] › tests/e2e/transakcje.spec.ts:343:1 › selection: all uncategorised reaches beyond page one under a filter, and a changed address ends the selection (4.1s)
+  ✓  23 [webkit-iphone] › tests/e2e/transakcje.spec.ts:377:1 › #50: an own-transfer pick and back update a page-2 day net without losing pages or scroll; another member's edit follows on render (5.5s)
+  ✓  24 [webkit-iphone] › tests/e2e/transakcje.spec.ts:415:1 › #51: Transakcje and Home show the other member's later category; an immediate Cofnij restores screen and database (4.8s)
+  ✓  25 [webkit-iphone] › tests/e2e/transakcje.spec.ts:461:1 › #51 round 2: a picked new row stays cleared across renders while an untouched new row stays new (1.0s)
+  ✓  26 [webkit-iphone] › tests/e2e/transakcje.spec.ts:524:1 › holds AC11: a pending hold's amount is in secondary ink with an hourglass beneath and screen-reader text, otherwise drawn as its booked twin, in the list, the by-category view and Miesiąc's preview (850ms)
+3b WebKit prepend delta px: 0.5 overflow-anchor support: true
+  ✓  27 [webkit-iphone] › tests/e2e/transakcje.spec.ts:603:3 › 3b held stream › AC2: prepend preserves visible anchor within 1 px, reaches today in order and stops requesting (1.4s)
+  ✓  28 [webkit-iphone] › tests/e2e/transakcje.spec.ts:635:3 › 3b held stream › empty opening automatically loads newer rows and never draws an empty state (631ms)
+  ✓  29 [webkit-iphone] › tests/e2e/transakcje.spec.ts:643:3 › 3b held stream › AC1: scrolling down crosses both month boundaries without a tap (817ms)
+  ✓  30 [webkit-iphone] › tests/e2e/transakcje.spec.ts:650:3 › 3b held stream › §4.1/AC34: older row pick never flashes back; other member wins after refresh; whole-day net changes (6.2s)
+  ✓  31 [webkit-iphone] › tests/e2e/transakcje.spec.ts:699:3 › 3b held stream › §4.1: a comment changed by the other member replaces my standing comment after the next refresh (1.9s)
+  ✓  32 [webkit-iphone] › tests/e2e/transakcje.spec.ts:727:3 › 3b held stream › failed re-read preserves rows and standing patch silently; the next render retries (1.8s)
+AC31 second hold events: [
+  {
+    type: 'pointerdown',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 2521,
+    top: 182.5,
+    scrollY: 0
+  },
+  {
+    type: 'pointerup',
+    trusted: false,
+    pointerType: 'touch',
+    pointerId: 1,
+    x: 196.5,
+    y: 217.75,
+    time: 3408,
+    top: 182.5,
+    scrollY: 0
+  }
+]
+  ✓  33 [webkit-iphone] › tests/e2e/transakcje.spec.ts:747:3 › 3b held stream › AC31: select-all includes unseen months; manual selection spans months; address resets selection (5.2s)
+  ✓  34 [webkit-iphone] › tests/e2e/transakcje.spec.ts:787:3 › 3b held stream › Miesiąc select-all is bounded despite uncategorised rows in other months (1.7s)
+  ✓  35 [webkit-iphone] › tests/e2e/transakcje.spec.ts:802:3 › 3b held stream › cash added by another session enters held range on refresh without a jump or restart (1.9s)
+  ✓  36 [webkit-iphone] › tests/e2e/transakcje.spec.ts:840:3 › 3b held stream › cash edit inside held range returns without restarting at the opening page (2.2s)
+  ✘  37 [webkit-iphone] › tests/e2e/transakcje.spec.ts:909:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day (1.2s)
+(node:71966) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  38 [webkit-iphone] › tests/e2e/transakcje.spec.ts:933:3 › list 4 stream screen › AC4: next and previous jump from the followed middle month, push history; boundaries disable arrows; empty target follows actual rows (2.2s)
+  ✓  39 [webkit-iphone] › tests/e2e/transakcje.spec.ts:964:3 › list 4 stream screen › AC5/AC6/AC7: one name-only header per paged month; whole-day net across page split; no account strip and account remains (1.2s)
+  ✓  40 [webkit-iphone] › tests/e2e/transakcje.spec.ts:985:3 › list 4 stream screen › AC5/AC30: one-month category sort has its month header and banner directly beneath it (623ms)
+  ✓  41 [webkit-iphone] › tests/e2e/transakcje.spec.ts:993:3 › list 4 stream screen › AC27/AC29: Miesiąc category link is bounded; arrows keep category and switch only the month (1.0s)
+  ✓  42 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1017:3 › list 4 stream screen › AC30/AC35: two closed banners belong under their headers; unlock sheet and action name banner month even while switcher names another (1.6s)
+  ✓  43 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1050:3 › list 4 stream screen › AC36 refresh: rewritten month keeps selection, picks, comment and every painted scroll position; genuine top stays top (3.0s)
+  ✓  44 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1118:3 › month follow waits for the member › opened on a short oldest month, the address keeps it until the member scrolls, then follows (1.6s)
+  ✓  45 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1151:3 › list 5 header and search display › AC8/AC9: top header replaces chips totals toggle; opaque pinned bar returns to full header and follows at its bottom (1.0s)
+  ✓  46 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1186:3 › list 5 header and search display › AC10: both counters count filters not search/sort/range; repeated accounts count as one (1.8s)
+  ✓  47 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1202:3 › list 5 header and search display › AC24 display: all-history line covers unloaded matches; month sums, no day lines, row dates; clear removes q only (1.2s)
+  ✓  48 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1230:3 › list 5 header and search display › §4.9 pressed: filter, clear and compact arrows paint without moving (782ms)
+  ✓  49 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1253:3 › list 5 header and search display › AC24 display: one-month locative, currency dash, no-match zero; typing waits then replaces address (912ms)
+  ✓  50 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1316:3 › list-6 filters flow › AC11 current address populates every section; static route and no tabs (565ms)
+  ✓  51 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1331:37 › list-6 filters flow › AC12 several filters apply across months using Pokaż wyniki (730ms)
+  ✓  52 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1331:37 › list-6 filters flow › AC12 several filters apply across months using browser Back (702ms)
+  ✓  53 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1347:3 › list-6 filters flow › AC18 clear stays on screen, resets all filters but preserves sort and search (601ms)
+  ✓  54 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1363:3 › list-6 filters flow › AC20/AC21 sort sheet chooses largest first in the selected month only (764ms)
+  ✓  55 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1381:3 › list-6 filters flow › AC22/AC23 picker search, eight tiles, groups and two-category OR; no write requests (895ms)
+  ✓  56 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1401:38 › list-6 filters flow › picker browser Back preserves new selection (641ms)
+  ✓  57 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1401:38 › list-6 filters flow › picker browser Back preserves cleared selection (699ms)
+  ✓  58 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1413:3 › list-6 filters flow › reload keeps pending amount; browser Back applies it; invalid and reversed ranges (1.0s)
+  ✓  59 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1431:3 › list-6 filters flow › inactive category is first, selected, and can be removed (689ms)
+  ✓  60 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1441:3 › list-6 filters flow › AC28 switches changed/gaps off and returns to the stream (733ms)
+  ✓  61 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1455:3 › list-6 filters flow › direct filters URL with clean storage pushes the list (666ms)
+  ✓  62 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1465:3 › list-6 filters flow › typed identical pending URL must not reuse a stale list origin (1.2s)
+  ✓  63 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1476:3 › list-6 filters flow › typed different URL discards abandoned filters (1.2s)
+  ✓  64 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1486:3 › list-6 filters flow › stale picker hand-back must not overwrite a different typed filters URL (504ms)
+  ✓  65 [webkit-iphone] › tests/e2e/transakcje.spec.ts:1498:3 › list-6 filters flow › §4.9 category search field has a pressed state (705ms)
+
+
+  1) [webkit-iphone] › tests/e2e/transakcje.spec.ts:909:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "/transakcje",
+    + ]
+
+      921 |     await atHeader(page, middle, (await page.locator('[data-pinned-bar]').boundingBox())!.height + 30); await named(page, newest);
+      922 |     await atHeader(page, middle, (await page.locator('[data-pinned-bar]').boundingBox())!.height - 2); await named(page, middle);
+    > 923 |     expect(navigations).toEqual([]);
+          |                         ^
+      924 |     expect(await page.evaluate(() => window.history.length)).toBe(history);
+      925 |     await reloadHydrated(page); await named(page, middle);
+      926 |     // Tied-date UUID order is not insertion order; any of the first 50 of 55 rows is valid.
+        at /Users/second/finhub/tests/e2e/transakcje.spec.ts:923:25
+
+    Error Context: test-results/transakcje-list-4-stream-s-b1d8e--opens-newest-available-day-webkit-iphone/error-context.md
+
+    Error Context: test-results/transakcje-list-4-stream-s-b1d8e--opens-newest-available-day-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/transakcje-list-4-stream-s-b1d8e--opens-newest-available-day-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/transakcje-list-4-stream-s-b1d8e--opens-newest-available-day-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [webkit-iphone] › tests/e2e/transakcje.spec.ts:909:3 › list 4 stream screen › AC3/AC36: follows only after header crosses top, back up, replaceState without navigation or history; reload opens newest available day 
+  64 passed (2.3m)

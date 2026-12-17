@@ -1,0 +1,41 @@
+/* Wave A primitive styles: toast (spec 2026-11-08-finhub-standard-adoption, A-step that owns it). Only that step edits this file. */
+
+/*
+ * The Toast's motion (A.2, AC17/AC18), as the standard's Toast preview draws it. Resting (`data-on`, set by
+ * `toast.tsx` once the card is on the page) it enters over `--duration-base` with `--ease-enter`: from
+ * 12 px low and clear to its place. Without `data-on` it leaves over `--duration-fast` with `--ease-exit`.
+ * The component takes the card off the page after that duration by a timer that reads the same token,
+ * never on a transition event (AC2). Only opacity and transform move; under reduced motion the global
+ * rule in `globals.css` makes every duration 0.
+ *
+ * A toast that is not at rest takes no taps: one that is fading out cannot be undone.
+ */
+.toast-card {
+  opacity: 0;
+  transform: translateY(var(--space-12));
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-exit),
+    transform var(--duration-fast) var(--ease-exit);
+}
+
+.toast-card[data-on] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-base) var(--ease-enter),
+    transform var(--duration-base) var(--ease-enter);
+}
+
+/*
+ * The action's tap target is 44 px high (standard README, „Interaction”; /pm-cpo 2026-11-09) without
+ * changing its look: an invisible hit area around it, so the halo and the toast's height stay as drawn.
+ */
+.toast-action::before {
+  content: "";
+  position: absolute;
+  inset: 50% -8px auto;
+  height: 44px;
+  transform: translateY(-50%);
+}

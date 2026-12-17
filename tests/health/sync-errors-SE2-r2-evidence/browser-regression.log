@@ -1,0 +1,107 @@
+[WebServer] (node:80870) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:80927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:81100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:81999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:81998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:82308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 65 tests using 1 worker
+
+(node:83070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit-iphone] › tests/e2e/home.spec.ts:28:1 › seen: a direct Transakcje visit does not open the app; Home, returning to the foreground and Odśwież do (1.2s)
+  ✓   2 [webkit-iphone] › tests/e2e/home.spec.ts:46:1 › highlight: a pick, a bulk pick and an own-transfer mark clear only the editor's new rows, at once, after Cofnij and after reload (4.8s)
+  ✓   3 [webkit-iphone] › tests/e2e/home.spec.ts:104:1 › days: Dziś above the 852 pt fold, every day of the week in full, only earlier new rows behind the button, and Odśwież reads without a sync (522ms)
+  ✓   4 [webkit-iphone] › tests/e2e/home.spec.ts:147:1 › banners: a red banner has no dismiss; a consent banner dismissed at its level stays away until a worse level, and a renewal does not bring it back (1.3s)
+  ✓   5 [webkit-iphone] › tests/e2e/home.spec.ts:193:1 › #52: Home's bulk pick sends the months of the rows it holds and writes only the selected new rows; select-all on a day with none uncategorised adds nothing; Transakcje sends the selected rows’ months (4.0s)
+  ✓   6 [webkit-iphone] › tests/e2e/home.spec.ts:250:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.4s)
+  ✓   7 [webkit-iphone] › tests/e2e/home.spec.ts:295:1 › #210: Home's „Wszystkie bez kategorii” leaves an ignored row unselected, as Transakcje does (1.3s)
+  ✓   8 [webkit-iphone] › tests/e2e/home.spec.ts:311:1 › SE2 AC1,3,17,27,34: balance banner ink, two-line hierarchy, note on the debt row and unbroken tier at phone widths (1.2s)
+  ✓   9 [webkit-iphone] › tests/e2e/home.spec.ts:361:1 › SE2 AC16,29,33: dead schedule is first, P6 act keeps Odnów, consent is last and only two banners render (759ms)
+  -  10 [webkit-iphone] › tests/e2e/home.spec.ts:389:1 › SE2 clock AC28: second scheduled failed chain renders frame SE2 verbatim
+  -  11 [webkit-iphone] › tests/e2e/home.spec.ts:408:1 › SE2 clock AC12,32: limit banner renders frame SE4 verbatim
+  ✓  12 [webkit-iphone] › tests/e2e/wiecej.spec.ts:21:1 › AC13: Więcej shows healthy banks, today's backup, the signed-in member by name, the household when set, and the job-4 links; the other member sees their own name (538ms)
+[WebServer] category add failed FH001
+[WebServer] category add failed FH002
+[WebServer] category add failed FH003
+  ✓  13 [webkit-iphone] › tests/e2e/wiecej.spec.ts:75:1 › Kategorie AC1/AC2/AC18: add names three distinct failures, offers Inne, then the category appears in the list and the drawer in its group's colour (1.0s)
+[WebServer] category rename failed FH001
+  ✓  14 [webkit-iphone] › tests/e2e/wiecej.spec.ts:112:1 › Kategorie AC2/AC3/AC6/AC7: a rename shows on the row, the drawer and Miesiąc; retiring leaves the old transactions their badge but the picker without it; restoring brings it back (2.3s)
+[WebServer] category deactivate failed FH012
+  ✓  15 [webkit-iphone] › tests/e2e/wiecej.spec.ts:160:1 › Kategorie #180 S1: two merchants taught while the sheet is open → Zapomnij is refused in Polish; opened again it shows 3 and forgets them (659ms)
+  ✓  16 [webkit-iphone] › tests/e2e/wiecej.spec.ts:193:1 › Kategorie AC7/§4.1: every menu in a scrolling iPhone list works; inactive rows dim their text and dot but not their menu (3.5s)
+  ✓  17 [webkit-iphone] › tests/e2e/wiecej.spec.ts:236:1 › package-6 AC1: the Kategorie search field is at least 16 px, so focusing it does not zoom an iPhone (231ms)
+  ✓  18 [webkit-iphone] › tests/e2e/wiecej.spec.ts:249:1 › iOS zoom: the new-category name field and the Sprzedawcy search are at least 16 px (465ms)
+  ✓  19 [webkit-iphone] › tests/e2e/wiecej.spec.ts:262:1 › package-6 AC2: Kategorie lists its rows under the colour-group headings, in the order and words of the category screen K1 (625ms)
+  ✓  20 [webkit-iphone] › tests/e2e/wiecej.spec.ts:318:1 › Sprzedawcy AC9/§4.2/§9/AC17: one row per pair and per settings-only merchant, counts that ignore paired and expired holds, name and kind from the latest visible row, texts, order, and chips that count what they show (779ms)
+  ✓  21 [webkit-iphone] › tests/e2e/wiecej.spec.ts:423:1 › Sprzedawcy AC10/AC11/AC14: change a merchant's category and turn always-ask on and off through the sheet; forget a pair and a settings-only row (905ms)
+  ✓  22 [webkit-iphone] › tests/e2e/wiecej.spec.ts:477:1 › Połączenia AC10: a renewal box with the four steps verbatim and the command for the card's own bank, which Kopiuj copies (259ms)
+  ✓  23 [webkit-iphone] › tests/e2e/wiecej.spec.ts:542:1 › manual balances › manual AC2/AC3/AC6/AC7/AC14/AC23: Więcej creates an item in each group, refuses bad names, and Home shows it in a row that is not a control (2.3s)
+  ✓  24 [webkit-iphone] › tests/e2e/wiecej.spec.ts:583:1 › manual balances › manual AC4/AC5/AC12/AC13/AC25/AC26: the item screen focuses the amount, shows the change bar after it, keeps history, refuses bad renames, and archives only after confirmation (6.6s)
+  ✓  25 [webkit-iphone] › tests/e2e/wiecej.spec.ts:668:1 › manual balances › ED1/2/6/6a: every row has 32×40 actions with 16px icons; pencil highlights and prefills; warning includes the unlisted date and clears on own/empty date; cancel resets (623ms)
+  ✓  26 [webkit-iphone] › tests/e2e/wiecej.spec.ts:709:38 › manual balances › ED3/ED4: edit same date saves without a sheet and returns to the balances list (442ms)
+  ✓  27 [webkit-iphone] › tests/e2e/wiecej.spec.ts:709:38 › manual balances › ED3/ED4: edit empty date saves without a sheet and returns to the balances list (460ms)
+  ✓  28 [webkit-iphone] › tests/e2e/wiecej.spec.ts:728:1 › manual balances › ED5/5c: unlisted target asks, cancel sends no action; changed target is named again before reconfirming (950ms)
+  ✓  29 [webkit-iphone] › tests/e2e/wiecej.spec.ts:754:1 › manual balances › ED2/6/6a: first pencil, live full-history warnings and cancel restore the opening form (428ms)
+  ✓  30 [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: delete confirmation ignores a second phone tap while pending (977ms)
+  ✓  31 [webkit-iphone] › tests/e2e/wiecej.spec.ts:779:35 › manual balances › ED5/7/8/9: replace confirmation ignores a second phone tap while pending (411ms)
+ED7 phone tap diagnostic {"before":{"x":328.5,"y":534.75,"width":32,"height":40},"after":{"x":328.5,"y":587.75,"width":32,"height":40},"events":[{"type":"pointerdown","target":"Usuń wpis z 05.11.2026","y":546.75},{"type":"pointerup","target":"Usuń wpis z 05.11.2026","y":546.75},{"type":"mousedown","target":"Usuń wpis z 05.11.2026","y":546.75},{"type":"mouseup","target":"Usuń wpis z 05.11.2026","y":546.75},{"type":"click","target":"Usuń wpis z 05.11.2026","y":546.75},{"type":"blur","target":"INPUT","y":305.75}]}
+  ✓  32 [webkit-iphone] › tests/e2e/wiecej.spec.ts:817:1 › manual balances › ED7: a real phone tap on trash while the edited amount is focused opens the sheet (353ms)
+  ✓  33 [webkit-iphone] › tests/e2e/wiecej.spec.ts:836:1 › manual balances › ED5b: failed edit request shows failure line, keeps form and history (381ms)
+  ✓  34 [webkit-iphone] › tests/e2e/wiecej.spec.ts:851:1 › manual balances › ED7/8/9: trash asks, cancel sends no write; deleting the edited only entry resets the form, stays here, leaves a balance-less list item and no Home row (990ms)
+  ✓  35 [webkit-iphone] › tests/e2e/wiecej.spec.ts:869:39 › manual balances › MB009: other member deletes first, edit shows its exact line, reloads history and offers no undo (659ms)
+  ✓  36 [webkit-iphone] › tests/e2e/wiecej.spec.ts:869:39 › manual balances › MB009: other member deletes first, delete shows its exact line, reloads history and offers no undo (640ms)
+  ✓  37 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: save toast is on the landing screen, above tabs, and expires after four seconds without a restore (491ms)
+  ✓  38 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: edit toast is on the landing screen, above tabs, and expires after four seconds without a restore (480ms)
+  ✓  39 [webkit-iphone] › tests/e2e/wiecej.spec.ts:917:59 › manual balances › ED222 ED14: delete toast is on the landing screen, above tabs, and expires after four seconds without a restore (375ms)
+  ✓  40 [webkit-iphone] › tests/e2e/wiecej.spec.ts:957:1 › manual balances › ED222 ED14: new-item save offers no Cofnij toast (452ms)
+  ✓  41 [webkit-iphone] › tests/e2e/wiecej.spec.ts:968:1 › manual balances › ED222 ED15: save adds an entry, Cofnij from the list removes it and refreshes the shown balance (515ms)
+  ✓  42 [webkit-iphone] › tests/e2e/wiecej.spec.ts:978:35 › manual balances › ED222 ED16: overwrite save Cofnij restores previous amount and note (485ms)
+  ✓  43 [webkit-iphone] › tests/e2e/wiecej.spec.ts:978:35 › manual balances › ED222 ED16: same-date edit Cofnij restores previous amount and note (551ms)
+  ✓  44 [webkit-iphone] › tests/e2e/wiecej.spec.ts:992:39 › manual balances › ED222 ED17: moving edit onto empty date, Cofnij restores both dates on screen (524ms)
+  ✓  45 [webkit-iphone] › tests/e2e/wiecej.spec.ts:992:39 › manual balances › ED222 ED17: moving edit onto occupied date, Cofnij restores both dates on screen (561ms)
+  ✓  46 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1012:1 › manual balances › ED222 ED18: delete Cofnij restores the row, date, amount and note without leaving the item screen (417ms)
+  ✓  47 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1019:58 › manual balances › ED222 ED19: other member changes moving edit's source; final failure has no retry and neither date is undone (978ms)
+  ✓  48 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1019:58 › manual balances › ED222 ED19: other member changes moving edit's target; final failure has no retry and neither date is undone (951ms)
+  ✓  49 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1047:1 › manual balances › ED222 ED21: failed restore offers Ponów; retry with connection back restores the row; ED7 failure has its icon (523ms)
+  ✓  50 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1065:1 › manual balances › ED222 ED21a: archived meanwhile gives final archived toast with no retry; ED7 refusal has its icon (923ms)
+  ✓  51 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1083:1 › manual balances › ED222 Cofnij once: real double tap sends one restore, disabled pending even beyond four seconds (4.5s)
+  ✓  52 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1102:1 › manual balances › ED222 adversarial: second write replaces first toast; tab navigation preserves only the latest undo and refreshes Home (788ms)
+  ✓  53 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1145:3 › Powiadomienia › Więcej links to Powiadomienia (321ms)
+  ✓  54 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1153:3 › Powiadomienia › AC4/AC2: in a Safari tab — whatever the permission — where notifications work and no button; the kinds stay editable; nothing asks (939ms)
+  ✓  55 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1170:3 › Powiadomienia › AC5c/AC2: the home-screen app with permission denied shows how to allow it in iOS Settings, and no button (521ms)
+  ✓  56 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1180:3 › Powiadomienia › N1b/AC5: a stored subscription shows „Powiadomienia włączone na tym telefonie”; „Wyłącz na tym telefonie” deletes the row and unsubscribes, asking nothing (283ms)
+  ✓  57 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1196:3 › Powiadomienia › AC5b: a browser subscription with no stored row (the sender deleted it) is not „on” (221ms)
+  -  58 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1202:3 › Powiadomienia › AC1/AC2/AC3: permission not asked yet — „Włącz powiadomienia”; nothing asks on load or on return; the tap asks once, subscribes and stores this member's row
+  -  59 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1221:3 › Powiadomienia › AC5b: permission granted, not subscribed — the button again; its tap subscribes with no new prompt
+  -  60 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1235:3 › Powiadomienia › AC2/AC5c: a prompt answered „deny” stores nothing and shows the iOS Settings hint
+  ✓  61 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1247:3 › Powiadomienia › no VAPID key: the button shows disabled with a not-available caption, and asks nothing (533ms)
+  ✓  62 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1260:3 › Powiadomienia › §4.1 the member's kinds: a switch, the mode sheet and the threshold sheet show the change and keep it after a reload (843ms)
+  ✓  63 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1301:1 › budget-e4 E4-b: Więcej asks once, creates next year, opens its grid (1.3s)
+  ✓  64 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1315:1 › #191: a Kategorie row opens Transakcje filtered to it for the month it counts; „⋯” only opens the menu (452ms)
+  ✓  65 [webkit-iphone] › tests/e2e/wiecej.spec.ts:1335:1 › SE2 AC24–26,30,34: Połączenia renders every ordered problem, P7 code only, unbroken tiers; BANKI clamps to two lines (1.5s)
+
+  5 skipped
+  60 passed (1.7m)

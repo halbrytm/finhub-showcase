@@ -1,0 +1,109 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se1-mutations-op9s8_qo
+
+ ❯ tests/health/sync-errors-SE1.test.ts (134 tests | 1 failed) 34ms
+     × dead first; act before never and old; fallback mixed by age; consent last; home cap two 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE1.test.ts > AC16 — order, oldest/never, stable ties, cap; unchanged label/consent APIs > dead first; act before never and old; fallback mixed by age; consent last; home cap two
+AssertionError: expected [ { kind: 'schedule', …(1) }, …(6) ] to deeply equal [ { kind: 'schedule', …(1) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -20,6 +20,77 @@
+      "tier": "nothing",
+      "title": "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
+      "whatToDo": "Nic nie musisz robić.",
+      "whenMs": 400,
+    },
++   {
++     "act": false,
++     "cause": "P2",
++     "code": "network_error",
++     "connectionId": "never",
++     "detail": "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
++     "headline": {
++       "accountId": "b",
++       "kind": "balance",
++     },
++     "institutionName": "Lazur",
++     "kind": "failure",
++     "next": "dziś o 13:00",
++     "streak": 1,
++     "tier": "nothing",
++     "title": "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
++     "whatToDo": "Nic nie musisz robić.",
++     "whenMs": null,
++   },
++   {
++     "connectionId": "fallback",
++     "institutionName": "invented",
++     "kind": "stale",
++     "text": "invented stale",
++   },
++   {
++     "act": false,
++     "cause": "P2",
++     "code": "network_error",
++     "connectionId": "tie",
++     "detail": "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
++     "headline": {
++       "accountId": "b",
++       "kind": "balance",
++     },
++     "institutionName": "Lazur",
++     "kind": "failure",
++     "next": "dziś o 13:00",
++     "streak": 1,
++     "tier": "nothing",
++     "title": "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
++     "whatToDo": "Nic nie musisz robić.",
++     "whenMs": 100,
++   },
++   {
++     "act": false,
++     "cause": "P2",
++     "code": "network_error",
++     "connectionId": "old",
++     "detail": "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić.",
++     "headline": {
++       "accountId": "b",
++       "kind": "balance",
++     },
++     "institutionName": "Lazur",
++     "kind": "failure",
++     "next": "dziś o 13:00",
++     "streak": 1,
++     "tier": "nothing",
++     "title": "Lazur · karta: saldo nieaktualne od wczoraj od 20:00",
++     "whatToDo": "Nic nie musisz robić.",
++     "whenMs": 100,
++   },
++   {
++     "bannerKey": "consent:x",
++     "connectionId": "x",
++     "institutionName": "invented",
++     "kind": "consent",
++     "level": "expired",
++     "text": "invented consent",
++   },
+  ]
+
+ ❯ tests/health/sync-errors-SE1.test.ts:463:41
+    461|     const input = { schedule, sync: [rankSyncBanner(tie), rankSyncBann…
+    462|     expect(orderBanners(input, "connections")).toEqual([schedule, act,…
+    463|     expect(orderBanners(input, "home")).toEqual([schedule, act]);
+       |                                         ^
+    464|     expect(orderBanners({ ...input, schedule: null }, "home")).toEqual…
+    465|     expect(orderBanners({ schedule: null, sync: [], consent: [] }, "ho…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Start at  13:41:36
+   Duration  185ms (transform 61ms, setup 0ms, import 86ms, tests 34ms, environment 0ms)
+

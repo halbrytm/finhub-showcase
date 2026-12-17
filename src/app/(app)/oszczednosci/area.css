@@ -1,0 +1,76 @@
+/*
+ * The savings screens' motion (savings spec §4.4, AC22a–d, AC23; tasks S2, #153, and S3, #162): subtle, 150–300 ms,
+ * ease-out, opacity and transforms only, no bounce.
+ *   - `savings-fade`: a bar fading to and from its faded state when a month is selected or cleared, and
+ *     anything else that only appears or disappears (AC22a).
+ *   - `savings-move`: a bar segment moving from its old height and place to its new one when the mode
+ *     switches (`transform: translate(…) scale(1, …)` from a fixed baseline, never `height`, AC22b); and a
+ *     list row sliding to its new place when a selected month reorders the list (FLIP, `translateY`,
+ *     `useReorderSlide` in `oszczednosci/motion.tsx`, AC22d).
+ *   - `savings-move-fade`: the pieces that move and fade at once (a bar's rounded corners, the outline).
+ *   - `savings-in` / `savings-out`: a figure cross-fading when what it shows changes (AC22a).
+ *   - `savings-pan`: the chart's bars, labels and year marks snapping to whole months when a swipe ends or
+ *     „dziś ›” / „pokaż dziś ×” returns the window (a `translateX` of one layer, AC22e; task S4, #163).
+ *     While a finger drags, the layer's transition is switched off inline so it follows the finger.
+ * When the device asks for reduced motion (iOS „Ogranicz ruch”), every one of them takes 0 s (AC23).
+ */
+.savings-fade {
+  transition: opacity var(--duration-fast) ease-out;
+}
+
+.savings-move {
+  transition: transform 250ms ease-out;
+}
+
+.savings-move-fade {
+  transition:
+    transform 250ms ease-out,
+    opacity var(--duration-fast) ease-out;
+}
+
+.savings-pan {
+  transition: transform 250ms ease-out;
+}
+
+.savings-in {
+  animation: savings-in var(--duration-fast) ease-out;
+}
+
+.savings-out {
+  animation: savings-out var(--duration-fast) ease-out forwards;
+}
+
+@keyframes savings-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes savings-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savings-fade,
+  .savings-move,
+  .savings-move-fade,
+  .savings-pan {
+    transition-duration: 0s;
+  }
+  .savings-in,
+  .savings-out {
+    animation-duration: 0s;
+  }
+  .savings-out {
+    display: none;
+  }
+}
+

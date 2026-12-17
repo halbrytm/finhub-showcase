@@ -1,0 +1,17 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run budget-fix-168
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+
+ Test Files  1 passed (1)
+      Tests  162 passed (162)
+   Start at  16:13:43
+   Duration  13.56s (transform 64ms, setup 0ms, import 102ms, tests 13.40s, environment 0ms)
+

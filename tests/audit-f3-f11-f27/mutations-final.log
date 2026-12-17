@@ -1,0 +1,31 @@
+R1 data: CAUGHT
+      Tests  1 failed | 6 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 pending data follows each transaction into whole, split-part and remainder pieces, not neighbouring booked pieces
+AssertionError: expected [ [ 'booked', false ], …(3) ] to deeply equal [ [ 'booked', false ], …(3) ]
+R1 item: CAUGHT
+      Tests  1 failed | 6 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 item pieces: grey hourglass only when pending; booked inflow ink; computed saldo and planned refund still green
+AssertionError: expected '<li data-item-piece="true" class="bor…' to contain '<span class="sr-only"> oczekuje na za…'
+R1 outside: CAUGHT
+      Tests  1 failed | 6 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/outside.test.ts > R1 R2 outside-plan pending inflow grey with accessible hourglass; booked inflow ink without marker
+AssertionError: expected '<li class="border-b border-[#EFEBDF]"…' to contain '<span class="sr-only"> oczekuje na za…'
+R1 pin: CAUGHT
+      Tests  1 failed | 1 passed | 5 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 pin picker top inflow pending=true
+AssertionError: expected '<div data-picker-row="true" class="fl…' to contain '<span class="sr-only"> oczekuje na za…'
+R1 pair: CAUGHT
+      Tests  1 failed | 1 passed | 5 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 pair picker top and CRDT candidate pending=true
+AssertionError: expected '<div data-picker-row="true" class="fl…' to contain '<span class="sr-only"> oczekuje na za…'
+R2 item: CAUGHT
+      Tests  1 failed | 6 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 item pieces: grey hourglass only when pending; booked inflow ink; computed saldo and planned refund still green
+AssertionError: expected '<li data-item-piece="true" class="bor…' not to match /\btext-accent\b/
+R2 pair candidate: CAUGHT
+      Tests  2 failed | 5 skipped (7)
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 pair picker top and CRDT candidate pending=true
+AssertionError: expected '<div class="whitespace-nowrap text-in…' not to match /\btext-accent\b/
+ FAIL  tests/audit-f3-f11-f27/amounts.test.ts > R1 R2 pair picker top and CRDT candidate pending=false
+AssertionError: expected '<div class="shrink-0 whitespace-nowra…' not to match /\btext-accent\b/
+Mutations caught: 7/7

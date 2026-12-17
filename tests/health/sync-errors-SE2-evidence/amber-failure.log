@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 1 failed) 1794ms
+     × AC24–26: stale last success cannot override failure state; oldest title wins before consent; recovery is green 70ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC24–26: stale last success cannot override failure state; oldest title wins before consent; recovery is green
+AssertionError: expected { tone: 'amber', …(1) } to deeply equal { tone: 'red', …(1) }
+
+- Expected
++ Received
+
+  {
+    "text": "Ostatnia próba nieudana",
+-   "tone": "red",
++   "tone": "amber",
+  }
+
+ ❯ tests/health/sync-errors-SE2.test.ts:123:47
+    121|     await screenRun(sql, current, [screenOutcome(m, [partFailure(m, 0)…
+    122|     let d = await loadHealthData();
+    123|     expect(syncCardStateOf(d.health, d.sync)).toEqual({ tone: 'red', t…
+       |                                               ^
+    124|     expect(bankiLine(d.health, d.sync, d.now).text).toBe('Lazur: saldo…
+    125|     await screenRun(sql, at('2026-11-06', '07:20:00'), [screenOutcome(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 57 passed (58)
+   Start at  14:40:22
+   Duration  2.26s (transform 121ms, setup 0ms, import 339ms, tests 1.80s, environment 0ms)
+

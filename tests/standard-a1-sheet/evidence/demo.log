@@ -1,0 +1,222 @@
+[WebServer] (node:8322) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8381) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8382) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8385) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8383) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8414) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 1 worker
+
+(node:8470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:42:1 › AC10 dim fades to backdrop; sheet starts below the viewport; both use 500 ms ease-enter (904ms)
+  ✓   2 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:65:1 › AC11 exit reverses over 350 ms ease-exit and unmounts only after the duration, without motion events (1.2s)
+  ✓   3 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:104:1 › AC2/AC11 reduced motion zeros sheet and backdrop and still completes close (290ms)
+  ✓   4 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:115:1 › AC12 ground, corners, shadow, gutters, handle, title and card hairlines match the standard (801ms)
+  ✓   5 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:143:3 › AC13 closes on dim (1.6s)
+  ✓   6 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:143:3 › AC13 closes on Escape (1.6s)
+  ✓   7 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:143:3 › AC13 closes on Anuluj (1.6s)
+  ✓   8 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:143:3 › AC13 closes on finished action (793ms)
+  ✘   9 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:152:1 › AC13 primitive demo exposes a working × close (8.7s)
+(node:8531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:173:1 › AC13 busy blocks dim, repeated Escape and cancel (6.4s)
+(node:8589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:186:1 › AC13 busy blocks individual dim and Escape requests spaced apart (2.5s)
+  ✓  12 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:199:1 › AC13 error stays visible inside the open sheet (1.3s)
+  ✓  13 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:207:3 › AC14 adversarial dim twice during rise does not stick or close early (1.6s)
+  ✘  14 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:207:3 › AC14 adversarial Escape twice does not stick or close early (826ms)
+(node:8619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:207:3 › AC14 adversarial Escape then dim does not stick or close early (2.2s)
+  ✓  16 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:225:1 › AC15 simulated keyboard shrinks visual viewport: sheet lifts, caps height, field stays above it, restores (826ms)
+  ✓  17 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 plain confirm fill and pressed look (866ms)
+  ✓  18 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 content confirm fill and pressed look (850ms)
+  ✓  19 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 destructive confirm fill and pressed look (844ms)
+  ✓  20 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 busy confirm fill and pressed look (906ms)
+  ✓  21 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 error confirm fill and pressed look (861ms)
+  ✓  22 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:246:3 › AC16 field confirm fill and pressed look (844ms)
+  ✘  23 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:263:1 › focus stays in the modal through Tab, then returns to its trigger (800ms)
+(node:8696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  24 [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:272:1 › after close focus returns to the trigger and the page is usable (6.7s)
+
+
+  1) [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:152:1 › AC13 primitive demo exposes a working × close 
+
+    Error: No demo state exposes the primitive × close path
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      168 |     await expect(d).toHaveCount(0);
+      169 |   }
+    > 170 |   expect(demonstrated, 'No demo state exposes the primitive × close path').toBe(true);
+          |                                                                            ^
+      171 | });
+      172 |
+      173 | test('AC13 busy blocks dim, repeated Escape and cancel', async ({ page }) => {
+        at /path/to/finhub/tests/e2e/standard-demo/sheet.spec.ts:170:76
+
+    Error Context: ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-primitive-demo-exposes-a-working-×-close-webkit-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-primitive-demo-exposes-a-working-×-close-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-primitive-demo-exposes-a-working-×-close-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:173:1 › AC13 busy blocks dim, repeated Escape and cancel 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('dialog')
+    Expected: ""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('dialog') with timeout 5000ms
+      - waiting for locator('dialog')
+
+
+      178 |   await page.keyboard.press('Escape');
+      179 |   await page.waitForTimeout(450);
+    > 180 |   await expect(d).toHaveAttribute('open', '');
+          |                   ^
+      181 |   await d.locator('[data-demo-end-busy]').click();
+      182 |   await d.getByRole('button', { name: 'Anuluj' }).click();
+      183 |   await expect(d).toHaveCount(0);
+        at /path/to/finhub/tests/e2e/standard-demo/sheet.spec.ts:180:19
+
+    Error Context: ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-busy-blocks-dim-repeated-Escape-and-cancel-webkit-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-busy-blocks-dim-repeated-Escape-and-cancel-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC13-busy-blocks-dim-repeated-Escape-and-cancel-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:207:3 › AC14 adversarial Escape twice does not stick or close early 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 330
+    Received:    16
+
+      216 |     }
+      217 |     await expect(page.locator('dialog')).toHaveCount(0);
+    > 218 |     expect(Date.now() - start).toBeGreaterThanOrEqual(330);
+          |                                ^
+      219 |     // Exactly-one callback is additionally asserted directly in Vitest, not inferred from absence.
+      220 |     await open(page);
+      221 |     await expect(page.locator('dialog[open]')).toHaveCount(1);
+        at /path/to/finhub/tests/e2e/standard-demo/sheet.spec.ts:218:32
+
+    Error Context: ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC14-adversarial-Esc-9d34c-es-not-stick-or-close-early-webkit-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC14-adversarial-Esc-9d34c-es-not-stick-or-close-early-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/finhub-a1-demo-final-results/sheet-AC14-adversarial-Esc-9d34c-es-not-stick-or-close-early-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:263:1 › focus stays in the modal through Tab, then returns to its trigger 
+
+    Error: Tab 1: <body class="prjd8q_variable bg-canvas font-sans text-ink antialiased tabular-nums" style="position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;"><div hidden=""><!--$--><!
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      265 |   for (let i = 0; i < 7; i++) {
+      266 |     const focus = await d.evaluate(el => ({ inside: el.contains(document.activeElement), active: document.activeElement?.outerHTML.slice(0, 180) }));
+    > 267 |     expect(focus.inside, `Tab ${i}: ${focus.active}`).toBe(true);
+          |                                                       ^
+      268 |     await page.keyboard.press('Tab');
+      269 |   }
+      270 | });
+        at /path/to/finhub/tests/e2e/standard-demo/sheet.spec.ts:267:55
+
+    Error Context: ../../../../../tmp/finhub-a1-demo-final-results/sheet-focus-stays-in-the-m-a934c-then-returns-to-its-trigger-webkit-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/finhub-a1-demo-final-results/sheet-focus-stays-in-the-m-a934c-then-returns-to-its-trigger-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/finhub-a1-demo-final-results/sheet-focus-stays-in-the-m-a934c-then-returns-to-its-trigger-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:272:1 › after close focus returns to the trigger and the page is usable 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-demo-trigger="plain"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-demo-trigger="plain"]') with timeout 5000ms
+      - waiting for locator('[data-demo-trigger="plain"]')
+        14 × locator resolved to <button type="button" data-demo-trigger="plain" class="press-accent t-strong flex min-h-12 w-full items-center justify-center rounded-card bg-accent text-white focus-ring">Zwykłe potwierdzenie</button>
+           - unexpected value "inactive"
+
+
+      274 |   await page.keyboard.press('Escape');
+      275 |   await expect(d).toHaveCount(0);
+    > 276 |   await expect(page.locator('[data-demo-trigger="plain"]')).toBeFocused();
+          |                                                             ^
+      277 |   await open(page, 'field');
+      278 | });
+      279 |
+        at /path/to/finhub/tests/e2e/standard-demo/sheet.spec.ts:276:61
+
+    Error Context: ../../../../../tmp/finhub-a1-demo-final-results/sheet-after-close-focus-re-ea5ef-gger-and-the-page-is-usable-webkit-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/finhub-a1-demo-final-results/sheet-after-close-focus-re-ea5ef-gger-and-the-page-is-usable-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/finhub-a1-demo-final-results/sheet-after-close-focus-re-ea5ef-gger-and-the-page-is-usable-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:152:1 › AC13 primitive demo exposes a working × close 
+    [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:173:1 › AC13 busy blocks dim, repeated Escape and cancel 
+    [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:207:3 › AC14 adversarial Escape twice does not stick or close early 
+    [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:263:1 › focus stays in the modal through Tab, then returns to its trigger 
+    [webkit-iphone] › tests/e2e/standard-demo/sheet.spec.ts:272:1 › after close focus returns to the trigger and the page is usable 
+  19 passed (1.3m)

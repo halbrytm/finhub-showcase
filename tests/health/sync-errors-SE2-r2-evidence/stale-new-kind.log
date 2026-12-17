@@ -1,0 +1,43 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-r2-mutations-vhxfrfxl
+
+ ❯ tests/usage/sync-errors-SE2.test.ts (7 tests | 2 failed) 6ms
+   × stale retains sync_stale once and never emits the new kinds 3ms
+   × schedule retains sync_stale once and never emits the new kinds 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/usage/sync-errors-SE2.test.ts > stale retains sync_stale once and never emits the new kinds
+ FAIL  tests/usage/sync-errors-SE2.test.ts > schedule retains sync_stale once and never emits the new kinds
+AssertionError: expected [ [ 'error_shown', …(1) ] ] to deeply equal [ [ 'error_shown', …(1) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "error_shown",
+      {
+-       "kind": "sync_stale",
++       "kind": "sync_failed",
+        "screen": "/",
+      },
+    ],
+  ]
+
+ ❯ tests/usage/sync-errors-SE2.test.ts:53:18
+     51|   const b={kind,connectionId:'invented',text:'Invented private stale t…
+     52|   render([b]); render([{...b}]);
+     53|   expect(sent()).toEqual([['error_shown',{screen:'/',kind:'sync_stale'…
+       |                  ^
+     54| });
+     55| it('empty and consent-only banners send no sync error; clearing then d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 8 passed | 47 skipped (57)
+   Start at  14:49:58
+   Duration  416ms (transform 95ms, setup 0ms, import 287ms, tests 9ms, environment 0ms)
+

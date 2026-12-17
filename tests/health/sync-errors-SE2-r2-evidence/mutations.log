@@ -1,0 +1,9 @@
+baseline PASS (selected pure cases; known no-figure failures not selected)
+remove-old-date CAUGHT (assertion failure)
+ignore-reference-date CAUGHT (assertion failure)
+drop-failure-event CAUGHT (assertion failure)
+drop-limit-event CAUGHT (assertion failure)
+act-not-error CAUGHT (assertion failure)
+stale-new-kind CAUGHT (assertion failure)
+catalogue-old-kinds CAUGHT (assertion failure)
+Copy: /tmp/finhub-se2-r2-mutations-vhxfrfxl

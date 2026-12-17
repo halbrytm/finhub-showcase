@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Refuses a push to main of the FinHub repository (not finhub-work, not other branches) unless
+# `npm run ship-check` passed on that commit, or on a commit whose difference from it is documentation only
+# (.ai/, docs/, token-counter.md, AGENTS.md, CLAUDE.md, .claude/agents/) — a product-log entry does not need a
+# second 20-minute run (#217, owner 2026-10-30); nor does an agent's instructions, which no test or script reads
+# (owner 2026-11-10). Installed with the other hooks by `npm run prepare`. The escape hatch is git's own `--no-verify`,
+# for an emergency, said in the commit or the chat when used.
+set -euo pipefail
+
+url=${2:-}
+case "$url" in
+  *halbrytm/finhub.git|*halbrytm/finhub|*halbrytm/finhub/) ;;
+  *) exit 0 ;;
+esac
+
+stamps="$(git rev-parse --git-common-dir)/ship-check"
+zero=0000000000000000000000000000000000000000
+docs_only='^(\.ai/|docs/|token-counter\.md$|AGENTS\.md$|CLAUDE\.md$|\.claude/agents/)'
+
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [ "$remote_ref" = refs/heads/main ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+  passed=
+  if [ -d "$stamps" ]; then
+    for stamp in "$stamps"/*; do
+      [ -f "$stamp" ] || continue
+      checked=$(basename "$stamp")
+      git cat-file -e "$checked^{commit}" 2>/dev/null || continue
+      if [ "$checked" = "$local_sha" ]; then passed=$checked; break; fi
+      code=$(git diff --name-only "$checked" "$local_sha" | grep -Ev "$docs_only" || true)
+      if [ -z "$code" ]; then passed=$checked; break; fi
+    done
+  fi
+  if [ -z "$passed" ]; then
+    printf 'pre-push: %s nie przeszedł pełnego przebiegu testów (ani commit różniący się od niego tylko dokumentacją).\n' "$local_sha" >&2
+    printf 'pre-push: uruchom: npm run ship-check -- %s\n' "$local_sha" >&2
+    exit 1
+  fi
+done
+exit 0

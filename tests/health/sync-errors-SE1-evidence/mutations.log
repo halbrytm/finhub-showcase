@@ -1,0 +1,137 @@
+Scratch copy: /private/tmp/finhub-se1-mutations-op9s8_qo
+
+### M1 page stored mistaken for chain arrival (exit 1)
+     × a partial page chain is not arrival, despite stored pages 3ms
+     × a thrown transactions step fails that part only, not its sibling or next account 0ms
+     × hold 429 fails that account's transactions even though booked pages arrived 0ms
+     × several failures name the first cause; several stoppers propagate the first 0ms
+     × never synced, never worked wins over budget skips; first failure is not fallback 1ms
+     × failure wins over newer skip; limit survives unrelated run and clears on worked success 0ms
+     × all parts, first match 1ms
+     × all transactions 0ms
+     × one card transactions 0ms
+     × one current transactions 0ms
+     × two of three transactions 0ms
+     × two card accounts sharing a label use one-account transactions form 0ms
+     × all-transactions row precedes ambiguous-one-account row on a single account 0ms
+     × N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change) 1ms
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 1ms
+     × manual success of the part ends its N even if a different part still fails 0ms
+     × first ever manual failure is N=0, but still a failure banner 0ms
+     × within one tier transactions outrank a balance with a longer streak 1ms
+     × same-tier same-kind uses longest streak, then account-id order, never input order 0ms
+     × case 2: page 1 stored at 20:00 is not arrival; next morning second failure 0ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+     × case 4: all four calls http_400 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  22 failed | 112 passed (134)
+   Duration  214ms (transform 61ms, setup 0ms, import 87ms, tests 40ms, environment 0ms)
+
+### M2 unreached parts not failed by stopper (exit 1)
+     × a http_429 on account 2 balances fails both its unreached transactions and account 3 3ms
+     × a time_budget on account 2 balances fails both its unreached transactions and account 3 0ms
+     × per-connection catch only fails unreached parts 0ms
+     × several failures name the first cause; several stoppers propagate the first 0ms
+     × case 6: 429 on account 2 balances; unreached transactions are the headline 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  5 failed | 129 passed (134)
+   Duration  190ms (transform 61ms, setup 0ms, import 86ms, tests 32ms, environment 0ms)
+
+### M3 UTC mistaken for Warsaw scheduling (exit 1)
+     × 2026-11-06 7:00 scheduled only from slot through 4:59.999 4ms
+     × 2026-11-06 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-11-06 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-07-06 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-28 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-03-29 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-24 20:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 7:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 13:00 scheduled only from slot through 4:59.999 0ms
+     × 2026-10-25 20:00 scheduled only from slot through 4:59.999 0ms
+     × N=1 omits streak, N=2 includes it, N=3 changes last sentence (cause may change) 1ms
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 0ms
+     × manual success of the part ends its N even if a different part still fails 0ms
+     × within one tier transactions outrank a balance with a longer streak 1ms
+     × same-tier same-kind uses longest streak, then account-id order, never input order 0ms
+     × case 2: page 1 stored at 20:00 is not arrival; next morning second failure 1ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  25 failed | 109 passed (134)
+   Duration  211ms (transform 61ms, setup 0ms, import 85ms, tests 36ms, environment 0ms)
+
+### M4 manual failure raises streak (exit 1)
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 3ms
+     × first ever manual failure is N=0, but still a failure banner 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 132 passed (134)
+   Duration  193ms (transform 67ms, setup 0ms, import 93ms, tests 32ms, environment 0ms)
+
+### M5 budget skip ends streak (exit 1)
+     × manual failures add no N, budget skips neither add nor end it; unsorted runs are equivalent 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Duration  184ms (transform 62ms, setup 0ms, import 87ms, tests 29ms, environment 0ms)
+
+### M6 low severity outranks high severity (exit 1)
+     × oldest covered missing balance sets title even if a different part is headline 3ms
+     × P7 balance outranks P2 transactions and supplies both title and detail 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 132 passed (134)
+   Duration  193ms (transform 64ms, setup 0ms, import 90ms, tests 34ms, environment 0ms)
+
+### M7 strict 24h boundary made inclusive (exit 1)
+     × four accesses: strict oldest boundary 0ms 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Duration  189ms (transform 63ms, setup 0ms, import 89ms, tests 32ms, environment 0ms)
+
+### M8 cap removed (exit 1)
+     × dead first; act before never and old; fallback mixed by age; consent last; home cap two 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Duration  185ms (transform 61ms, setup 0ms, import 86ms, tests 34ms, environment 0ms)
+
+### M9 newest covered part used in title (exit 1)
+     × oldest covered missing balance sets title even if a different part is headline 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Duration  186ms (transform 62ms, setup 0ms, import 87ms, tests 30ms, environment 0ms)
+
+### M10 unknown HTTP 418 called bank error (exit 1)
+     × oldest covered missing balance sets title even if a different part is headline 3ms
+     × http_401 => P7 and exact wording 0ms
+     × http_403 => P7 and exact wording 0ms
+     × http_418 => P7 and exact wording 0ms
+     × http_499 => P7 and exact wording 0ms
+     × P7 balance outranks P2 transactions and supplies both title and detail 1ms
+     × case 3: third scheduled failure and Orbita P7 exact wording 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 127 passed (134)
+   Duration  187ms (transform 58ms, setup 0ms, import 83ms, tests 33ms, environment 0ms)
+
+### M11 part reader treats running run as finished (exit 1)
+     × running failure, success and budget skip change nothing 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 133 passed (134)
+   Duration  181ms (transform 61ms, setup 0ms, import 85ms, tests 30ms, environment 0ms)
+
+SUMMARY [('M1 page stored mistaken for chain arrival', 1), ('M2 unreached parts not failed by stopper', 1), ('M3 UTC mistaken for Warsaw scheduling', 1), ('M4 manual failure raises streak', 1), ('M5 budget skip ends streak', 1), ('M6 low severity outranks high severity', 1), ('M7 strict 24h boundary made inclusive', 1), ('M8 cap removed', 1), ('M9 newest covered part used in title', 1), ('M10 unknown HTTP 418 called bank error', 1), ('M11 part reader treats running run as finished', 1)]

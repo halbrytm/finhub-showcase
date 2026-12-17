@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-mutations-ys76wwmf
+
+ ❯ tests/health/sync-errors-SE2.test.ts (13 tests | 1 failed) 1683ms
+     × AC1–5,14,17,18,27: card balance alone, persistence and recovery; running newest is ignored 77ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/health/sync-errors-SE2.test.ts > SE2 local rows → screens > AC1–5,14,17,18,27: card balance alone, persistence and recovery; running newest is ignored
+AssertionError: expected 'Bank nie odpowiedział. Kolejna próba …' to be 'Bank nie odpowiedział. Kolejna próba …' // Object.is equality
+
+Expected: "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić."
+Received: "Bank nie odpowiedział. Kolejna próba dziś o 13:00. Nic nie musisz robić."
+
+ ❯ tests/health/sync-errors-SE2.test.ts:43:82
+     41|     expect((await banners()).map(twoLines)).toEqual([expected]);
+     42|     const reading = await loadConnectionsData();
+     43|     expect(syncProblemLines(reading.health,reading.sync,reading.now)[0…
+       |                                                                                  ^
+     44|     expect((await banners()).map(twoLines)).toEqual([expected]);
+     45|     await screenRun(sql, at('2026-11-06', '07:20:00'), [screenOutcome(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 57 passed (58)
+   Start at  14:40:19
+   Duration  2.16s (transform 122ms, setup 0ms, import 345ms, tests 1.69s, environment 0ms)
+

@@ -1,0 +1,283 @@
+
+> finhub@0.1.0 check
+> npm run typecheck && npm run lint && npm run test
+
+
+> finhub@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> finhub@0.1.0 lint
+> eslint
+
+
+/Users/second/finhub/tests/split-s2/figures.test.ts
+  156:88  warning  '_raw' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/second/finhub
+
+stdout | tests/budget-b6/import.test.ts
+Second apply: Plan 2026 już istnieje. Import jest jednorazowy; nie łączy danych z istniejącym planem.
+header: Wiersz 1: nieprawidłowy nagłówek; wymagane kolumny: nr data kategoria kto opis komentarz zl tag nazwa. Import nie rozpoczął się.
+tag: Wiersz 2: nieprawidłowy tag (wymagane P, J lub Z). Import nie rozpoczął się.
+date: Wiersz 2: nieprawidłowa data (wymagane YYYY-MM-DD). Import nie rozpoczął się.
+amount: Wiersz 2: nieprawidłowa kwota (wymagane całe, nieujemne złote). Import nie rozpoczął się.
+Ambiguity/duplicates: Plan: 2026; import jednorazowy, wersja robocza.
+Tryb: zapisano w jednej transakcji.
+Strony kategorii: 11
+Brak kategorii z listy §4.3: Oszczędności i inw. - inne
+Brak kategorii z listy §4.3: Spłata karty kredytowej
+Brak kategorii z listy §4.3: Nieistotne - inne
+Dopasowane J: 1
+Dopasowane P: 1
+Z (bez zmian): 0
+Pominięte: 4
+Wiersz 2: więcej niż jeden pasujący kawałek.
+Wiersz 3: kilka wierszy wskazuje ten sam kawałek.
+Wiersz 6: kilka wierszy wskazuje ten sam kawałek.
+Wiersz 7: brak pasującego kawałka.
+Zapisane linie: 7
+Członkowie Drobnych: 3
+Pozycje: 1
+Late failure: Import przerwany. Transakcja nie została zatwierdzona; szczegóły błędu ukryto, aby chronić dane.
+Currency: Brak kwot planu: miesiąc styczeń–październik zawiera liczoną walutę inną niż PLN.
+
+ ❯ tests/budget-b6/import.test.ts (14 tests | 1 failed) 2639ms
+     × default dry run writes no budget table or activity_log: /Users/second/finhub/tests/budget-b6/fixture.md 185ms
+ ❯ tests/budget-b1/budget-b1-http-concurrency.test.ts (42 tests | 2 failed) 1744ms
+     × budget_category_sides member: SELECT UPDATE DELETE INSERT 27ms
+     × budget_drobne_members member: SELECT UPDATE DELETE INSERT 16ms
+ ❯ tests/budget-b1/budget-b1-races.test.ts (13 tests | 1 failed) 447ms
+     × exactly one of category line and Drobne survives (Drobne first) 41ms
+ ❯ tests/budget-b6/pure.test.ts (36 tests | 1 failed) 7ms
+     × accepts TSV and Markdown prose/missing outer pipes with physical line numbers 3ms
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Home: gate 2 calls; data 20 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Więcej: gate 2 calls; data 14 calls / 2 rounds
+1: GET user | GET member_profiles | GET manual_items | GET bank_connections | GET sync_runs | GET backups | GET categories | GET merchant_categories | GET merchant_settings
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances
+Miesiąc open: gate 2 calls; data 17 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared
+Miesiąc closed: gate 2 calls; data 21 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared
+Transakcje chronologicznie: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions | GET transaction_cleared
+Transakcje chronologicznie search: gate 2 calls; data 14 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+Transakcje kategorie: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kategorie search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-malejaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco: gate 2 calls; data 12 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje kwota-rosnaco search: gate 2 calls; data 13 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | POST rpc/search_transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared
+Transakcje one-month: gate 2 calls; data 15 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transactions
+details: gate 2 calls; data 10 calls / 2 rounds
+1: GET categories | GET transactions | GET accounts | GET categories | GET transactions
+2: GET user | GET activity_log | POST transaction_cleared | GET member_profiles | GET transaction_split_parts
+Transakcje changed-after-close (dependency exception): gate 2 calls; data 16 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET closed_months | GET transactions | GET categories | GET transactions | GET closed_months
+2: GET user | GET member_profiles | GET transactions | GET activity_log | GET transaction_cleared | GET transactions | GET transactions
+3: GET transactions
+Transakcje gaps (dependency exception): gate 2 calls; data 19 calls / 3 rounds
+1: GET accounts | GET categories | GET member_seen | GET pairing_settings | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET member_profiles | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+3: GET transactions
+Miesiąc pairing enabled: gate 2 calls; data 26 calls / 2 rounds
+1: GET closed_months | GET accounts | GET categories | GET member_seen | GET transactions | GET transactions | GET bank_connections | GET manual_items | GET pairing_settings | GET categories | GET transactions
+2: GET user | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET member_profiles | GET transactions | GET activity_log | GET transactions | GET transactions | GET transactions | GET transaction_pair_members | GET transaction_pair_breaks | GET transaction_cleared
+Home 105 new: gate 2 calls; data 21 calls / 3 rounds
+1: GET bank_connections | GET sync_runs | GET backups | POST rpc/open_app | GET banner_dismissals
+2: GET user | GET categories | GET transactions | GET accounts | GET transactions | GET transactions | GET categories | GET member_profiles | GET manual_items
+3: GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET manual_balances | GET transaction_cleared | GET transaction_cleared
+Transakcje 105 new one-month: gate 2 calls; data 16 calls / 2 rounds
+1: GET accounts | GET categories | GET member_seen | GET transactions | GET categories | GET transactions | GET closed_months | GET transactions | GET transactions
+2: GET user | GET user | GET member_profiles | GET member_profiles | GET transaction_cleared | GET transaction_cleared | GET transactions
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/budget-b1/budget-b1-http-concurrency.test.ts > B1 AC9 — PostgREST matrix, all eight tables × five callers × four verbs > budget_category_sides member: SELECT UPDATE DELETE INSERT
+AssertionError: {"code":"BU062","details":null,"hint":null,"message":"BU062: every counted category needs a line or a Drobne membership"}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ tests/budget-b1/budget-b1-http-concurrency.test.ts:66:63
+     64|       // so its deferred mandatory-payment refusal is expected rather …
+     65|       if(table === "budget_items") expect(create.data.code).toBe("BU00…
+     66|       else {expect(create.status,JSON.stringify(create.data)).toBe(201…
+       |                                                               ^
+     67|     } else {
+     68|       expect(create.data.code,JSON.stringify(create.data)).toBe("42501…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/budget-b1/budget-b1-http-concurrency.test.ts > B1 AC9 — PostgREST matrix, all eight tables × five callers × four verbs > budget_drobne_members member: SELECT UPDATE DELETE INSERT
+AssertionError: {"code":"BU062","details":null,"hint":null,"message":"BU062: a Drobne member needs the plan's Drobne line"}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ tests/budget-b1/budget-b1-http-concurrency.test.ts:66:63
+     64|       // so its deferred mandatory-payment refusal is expected rather …
+     65|       if(table === "budget_items") expect(create.data.code).toBe("BU00…
+     66|       else {expect(create.status,JSON.stringify(create.data)).toBe(201…
+       |                                                               ^
+     67|     } else {
+     68|       expect(create.data.code,JSON.stringify(create.data)).toBe("42501…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/budget-b1/budget-b1-races.test.ts > B1 concurrent writes — actual two-session lock contention > exactly one of category line and Drobne survives (Drobne first)
+AssertionError: expected [ 'BU062', 'committed' ] to deeply equal [ 'committed', 'BU003' ]
+
+- Expected
++ Received
+
+  [
++   "BU062",
+    "committed",
+-   "BU003",
+  ]
+
+ ❯ tests/budget-b1/budget-b1-races.test.ts:53:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/budget-b6/import.test.ts > B6 CLI and local Postgres acceptance > default dry run writes no budget table or activity_log: /Users/second/finhub/tests/budget-b6/fixture.md
+AssertionError: Wiersz 9: nieprawidłowa liczba kolumn (wymagane 9). Import nie rozpoczął się.
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/budget-b6/import.test.ts:93:42
+     91|     const before = await counts();
+     92|     const result = run(file);
+     93|     expect(result.status, result.output).toBe(0);
+       |                                          ^
+     94|     expect(result.output).toContain("nic nie zapisano");
+     95|     expect(result.output).toContain("Dopasowane P: 3");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/budget-b6/pure.test.ts > B6 parser from the input contract > accepts TSV and Markdown prose/missing outer pipes with physical line numbers
+Error: Wiersz 9: nieprawidłowa liczba kolumn (wymagane 9). Import nie rozpoczął się.
+ ❯ refuseLine scripts/budget-import-2026/plan.ts:36:9
+     34|
+     35| function refuseLine(line: number, reason: string): never {
+     36|   throw new ImportRefusal(`Wiersz ${line}: ${reason}. Import nie rozpo…
+       |         ^
+     37| }
+     38|
+ ❯ parseRow scripts/budget-import-2026/plan.ts:52:40
+ ❯ parseImport scripts/budget-import-2026/plan.ts:93:15
+ ❯ tests/budget-b6/pure.test.ts:29:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  4 failed | 233 passed (237)
+      Tests  5 failed | 3971 passed | 1 skipped (3977)
+   Start at  12:28:25
+   Duration  208.41s (transform 1.54s, setup 0ms, import 5.16s, tests 190.88s, environment 8ms)
+

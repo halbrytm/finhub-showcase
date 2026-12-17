@@ -1,0 +1,134 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run pairs-ac24a
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+Stopped services: [supabase_imgproxy_FinHubClaude supabase_pooler_FinHubClaude]
+A new version of Supabase CLI is available: v2.122.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+ ❯ tests/pairs-ac24a/sync.test.ts (6 tests | 2 failed) 2572ms
+     × single-fit leaves must not suppress the mutually unique named pair required by AC24a 128ms
+     × all-numbered date chain has no AC24a several-fit winner; sync must not hide four rows from totals 128ms
+ ❯ tests/pairs-ac24a/planner.test.ts (29 tests | 2 failed) 11ms
+     × the residual graph still pairs an evidence-backed lone fit under AC21 3ms
+     × AC24a requires several fits: all-numbered four-row date chain must retain AC24's refusal 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/pairs-ac24a/planner.test.ts > #164 AC24a named-match priority > the residual graph still pairs an evidence-backed lone fit under AC21
+AssertionError: expected [] to deeply equal [ { debitId: 'named', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "creditId": "named-credit",
+-     "debitId": "named",
+-     "evidence": "number",
+-   },
+- ]
++ []
+
+ ❯ tests/pairs-ac24a/planner.test.ts:57:24
+     55|       c("unnamed-credit", { counterpartyNumber: null })];
+     56|     // Each side has exactly one number-bearing fit; after extracting …
+     57|     expect(plan(rows)).toEqual([pair("named", "named-credit")]);
+       |                        ^
+     58|     expect(plan([...rows, d("other-debit", { amountMinor: 700 }), c("o…
+     59|       .toEqual([pair("named", "named-credit"), pair("other-debit", "ot…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/pairs-ac24a/planner.test.ts > #164 AC24a named-match priority > AC24a requires several fits: all-numbered four-row date chain must retain AC24's refusal
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "creditId": "early-credit",
++     "debitId": "early-debit",
++     "evidence": "number",
++   },
++   {
++     "creditId": "late-credit",
++     "debitId": "late-debit",
++     "evidence": "number",
++   },
++ ]
+
+ ❯ tests/pairs-ac24a/planner.test.ts:67:65
+     65|     const rows = [d("early-debit", { resolvedDate: "2026-09-07" }), c(…
+     66|       d("late-debit", { resolvedDate: "2026-09-14" }), c("late-credit"…
+     67|     for (const input of permutations(rows)) expect(plan(input)).toEqua…
+       |                                                                 ^
+     68|   });
+     69|   it("empty input yields no pairs", () => { expect(plan([])).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/pairs-ac24a/sync.test.ts > #164 AC24a real Lazur/Iskra sync -> database -> Miesiąc > single-fit leaves must not suppress the mutually unique named pair required by AC24a
+AssertionError: expected { incomeMinor: 35086, …(2) } to match object { incomeMinor: 17543, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "expensesMinor": -17543,
+-   "incomeMinor": 17543,
++   "expensesMinor": -35086,
++   "incomeMinor": 35086,
+    "remainderMinor": 0,
+  }
+
+ ❯ monthTotals tests/pairs-ac24a/sync.test.ts:90:27
+     88|   const summary = computeMonthSummary({ currency: "PLN", rows: data.mo…
+     89|     previousRows: [], categoryName: () => undefined });
+     90|   expect(summary.balance).toMatchObject({ incomeMinor: income, expense…
+       |                           ^
+     91|   expect(summary.income.totalMinor).toBe(income);
+     92|   expect(summary.expenses.totalMinor).toBe(expenses);
+ ❯ tests/pairs-ac24a/sync.test.ts:132:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/pairs-ac24a/sync.test.ts > #164 AC24a real Lazur/Iskra sync -> database -> Miesiąc > all-numbered date chain has no AC24a several-fit winner; sync must not hide four rows from totals
+AssertionError: expected { incomeMinor: +0, …(2) } to match object { incomeMinor: 35086, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "expensesMinor": -35086,
+-   "incomeMinor": 35086,
++   "expensesMinor": 0,
++   "incomeMinor": 0,
+    "remainderMinor": 0,
+  }
+
+ ❯ monthTotals tests/pairs-ac24a/sync.test.ts:90:27
+     88|   const summary = computeMonthSummary({ currency: "PLN", rows: data.mo…
+     89|     previousRows: [], categoryName: () => undefined });
+     90|   expect(summary.balance).toMatchObject({ incomeMinor: income, expense…
+       |                           ^
+     91|   expect(summary.income.totalMinor).toBe(income);
+     92|   expect(summary.expenses.totalMinor).toBe(expenses);
+ ❯ tests/pairs-ac24a/sync.test.ts:139:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 31 passed (35)
+   Start at  21:24:35
+   Duration  2.87s (transform 98ms, setup 0ms, import 162ms, tests 2.58s, environment 0ms)
+

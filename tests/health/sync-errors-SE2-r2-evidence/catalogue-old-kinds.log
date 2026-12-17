@@ -1,0 +1,59 @@
+
+ RUN  v4.1.12 /private/tmp/finhub-se2-r2-mutations-vhxfrfxl
+
+ ❯ tests/usage/sync-errors-SE2.test.ts (7 tests | 3 failed) 6ms
+   × failure banner, including act=false, sends exactly one sync_failed while shown 4ms
+   × failure banner, including act=true, sends exactly one sync_failed while shown 0ms
+   × the catalogue accepts exactly the six approved error kinds, with no new payload fields 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/usage/sync-errors-SE2.test.ts > failure banner, including act=false, sends exactly one sync_failed while shown
+ FAIL  tests/usage/sync-errors-SE2.test.ts > failure banner, including act=true, sends exactly one sync_failed while shown
+AssertionError: expected { screen: '/' } to deeply equal { screen: '/', kind: 'sync_failed' }
+
+- Expected
++ Received
+
+  {
+-   "kind": "sync_failed",
+    "screen": "/",
+  }
+
+ ❯ tests/usage/sync-errors-SE2.test.ts:40:49
+     38|   render([sync('failure',act)]); // fresh props, same visible error
+     39|   expect(sent()).toEqual([['error_shown',{screen:'/',kind:'sync_failed…
+     40|   expect(sanitize('error_shown',sent()[0]![1])).toEqual({screen:'/',ki…
+       |                                                 ^
+     41| });
+     42| it('limit sends exactly one sync_limit, not sync_stale; failure and li…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/usage/sync-errors-SE2.test.ts > the catalogue accepts exactly the six approved error kinds, with no new payload fields
+AssertionError: expected { screen: '/' } to deeply equal { screen: '/', kind: 'sync_failed' }
+
+- Expected
++ Received
+
+  {
+-   "kind": "sync_failed",
+    "screen": "/",
+  }
+
+ ❯ tests/usage/sync-errors-SE2.test.ts:62:95
+     60| it('the catalogue accepts exactly the six approved error kinds, with n…
+     61|   for (const kind of ['load','save','sync_stale','offline','sync_faile…
+     62|     expect(sanitize('error_shown',{screen:'/',kind,title:'Private',con…
+       |                                                                                               ^
+     63|   }
+     64|   for (const kind of ['failure','limit','sync_act','sync_recovered','S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 7 passed | 47 skipped (57)
+   Start at  14:49:59
+   Duration  442ms (transform 101ms, setup 0ms, import 299ms, tests 8ms, environment 0ms)
+

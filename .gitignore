@@ -1,0 +1,49 @@
+# Secrets — never in the repo. Real values live in ~/.config/finhub/ (outside the repo).
+.env
+.env.*
+# The one tracked exception: variable names with placeholder values, never real ones.
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Raw bank data pulled during the spike — real account data, stays local.
+spike/eb/raw/
+
+# The generated coverage report: names are redacted, but real balances and
+# transaction amounts are not. Conclusions belong in .ai/specs/product-log.md;
+# the numbers stay on this machine.
+spike/eb/report.md
+spike/eb/report.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node (once the app exists)
+node_modules/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Real account data. The owner's own spreadsheet export lives here for analysis only.
+docs/Rachunki.xlsx
+docs/*.xlsx
+docs/*.csv
+.next/
+out/
+*.tsbuildinfo
+
+# Playwright output (traces and screenshots of the app under test)
+test-results/
+playwright-report/
+blob-report/
+
+# Managed by Next (`next typegen` / `next dev`); its docs say not to track it.
+next-env.d.ts
+
+# Agent worktrees (Claude Code): other checkouts of this repository.
+.claude/worktrees/

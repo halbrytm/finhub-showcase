@@ -1,0 +1,78 @@
+
+> finhub@0.1.0 pretest
+> node scripts/test-env/index.ts
+
+
+> finhub@0.1.0 test
+> vitest run pairs-ac24a/planner
+
+
+ RUN  v4.1.12 /path/to/finhub
+
+ ❯ tests/pairs-ac24a/planner.test.ts (28 tests | 2 failed) 9ms
+     × the residual graph still pairs an evidence-backed lone fit under AC21 3ms
+     × AC24a requires several fits: all-numbered four-row date chain must retain AC24's refusal 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/pairs-ac24a/planner.test.ts > #164 AC24a named-match priority > the residual graph still pairs an evidence-backed lone fit under AC21
+AssertionError: expected [] to deeply equal [ { debitId: 'named', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "creditId": "named-credit",
+-     "debitId": "named",
+-     "evidence": "number",
+-   },
+- ]
++ []
+
+ ❯ tests/pairs-ac24a/planner.test.ts:57:24
+     55|       c("unnamed-credit", { counterpartyNumber: null })];
+     56|     // Each side has exactly one number-bearing fit; after extracting …
+     57|     expect(plan(rows)).toEqual([pair("named", "named-credit")]);
+       |                        ^
+     58|     expect(plan([...rows, d("other-debit", { amountMinor: 700 }), c("o…
+     59|       .toEqual([pair("named", "named-credit"), pair("other-debit", "ot…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/pairs-ac24a/planner.test.ts > #164 AC24a named-match priority > AC24a requires several fits: all-numbered four-row date chain must retain AC24's refusal
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "creditId": "early-credit",
++     "debitId": "early-debit",
++     "evidence": "number",
++   },
++   {
++     "creditId": "late-credit",
++     "debitId": "late-debit",
++     "evidence": "number",
++   },
++ ]
+
+ ❯ tests/pairs-ac24a/planner.test.ts:67:65
+     65|     const rows = [d("early-debit", { resolvedDate: "2026-09-07" }), c(…
+     66|       d("late-debit", { resolvedDate: "2026-09-14" }), c("late-credit"…
+     67|     for (const input of permutations(rows)) expect(plan(input)).toEqua…
+       |                                                                 ^
+     68|   });
+     69|   it("empty input yields no pairs", () => { expect(plan([])).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed (28)
+   Start at  21:21:58
+   Duration  113ms (transform 24ms, setup 0ms, import 32ms, tests 9ms, environment 0ms)
+

@@ -1,0 +1,41 @@
+-- sync_runs.status gets a vocabulary, for step 1.7 of
+-- .ai/specs/2026-09-16-eb-sync-and-history-import.md (D1.7-A,
+-- .ai/review/1.7-sync-run.md).
+--
+-- Left unconstrained at step 1.1 deliberately, because the spec never
+-- enumerated its values (see 20260918210515_initial_schema.sql's own
+-- comment on the column). Step 1.7 is where the vocabulary is finally
+-- decided: exactly `running`, `completed`, `failed`, `abandoned`.
+--
+-- `completed` means the run finished and no connection in it failed;
+-- `failed` means it finished and at least one did — including a
+-- connection that failed by throwing, not only one that returned a
+-- failure (AC19, D1.7-D). `running` is the state a fresh row starts in
+-- (createRun) and, ordinarily, never stays in for long. `abandoned` is
+-- for the row a `running` worker never got the chance to finish itself —
+-- crashed outright, or hit an Edge Function wall-clock limit mid-fetch —
+-- closed out by the *next* run when this row's `started_at` is older
+-- than a fixed, conservative threshold (D1.7-B; see
+-- supabase/functions/_shared/eb/syncRun.ts's RUN_ABANDON_THRESHOLD_MS and
+-- abandonCutoff, and supabase/functions/sync/index.ts's abandonStaleRuns
+-- for where the threshold is actually applied).
+--
+-- A `check` constraint, not only a TypeScript union: this project's own
+-- rule (AGENTS.md; docs/decisions.md, 2026-09-19) is that a vocabulary
+-- whose violation must be impossible lives in the database — a union
+-- type is a convention the application code has to remember, and a stray
+-- direct write (from the Studio, from a future script, from a typo) is
+-- not bound by it.
+--
+-- No existing rows to worry about: the local database is empty
+-- (AGENTS.md -> Status), and every status value this codebase has ever
+-- written — 'running' (createRun) and 'completed'/'failed' (finishRun) —
+-- is already inside this vocabulary.
+alter table public.sync_runs
+  add constraint sync_runs_status_check
+  check (status in ('running', 'completed', 'failed', 'abandoned'));
+
+-- No privilege or RLS change needed: a check constraint on an existing
+-- column of an already-covered table
+-- (20260918210515_initial_schema.sql's grants and policies on
+-- public.sync_runs are unaffected by an added constraint).

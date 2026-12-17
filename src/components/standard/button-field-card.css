@@ -1,0 +1,23 @@
+/* Instant feedback; the shared press utilities provide all pressed colours. */
+.standard-button,
+.standard-field {
+  transition-duration: var(--duration-instant);
+}
+
+.standard-button:disabled,
+.standard-button[aria-disabled="true"],
+.standard-field[data-disabled="true"] {
+  opacity: var(--opacity-disabled);
+}
+
+.standard-field:focus-within {
+  border-color: var(--color-accent);
+}
+
+.standard-field[data-refused="true"] {
+  border-color: var(--color-warning-ink);
+}
+
+.standard-card-line + .standard-card-line {
+  border-top: 1px solid var(--color-line);
+}

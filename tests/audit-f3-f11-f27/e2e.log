@@ -1,0 +1,120 @@
+[WebServer] (node:97485) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97523) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:97548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:97604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit-iphone] › tests/e2e/home.spec.ts:248:1 › audit-f3 H1 H2 H3: cross-day selection, one set of bars, select-all and one bulk category drawer (2.7s)
+[WebServer] ⨯ Error: budget: category c56d5749-a7c8-4b50-ac03-705cf680ce32 is on the wydatki side but has no line
+[WebServer]     at Object.placementOf (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:5729)
+[WebServer]     at j (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:6119)
+[WebServer]     at v.plan.year (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:6220)
+[WebServer]     at s (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:8625)
+[WebServer]     at x (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:13578)
+[WebServer]     at async ah (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:17851) {
+[WebServer]   digest: '3101811387'
+[WebServer] }
+  ✘  2 [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens (30.1s)
+(node:97636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⨯ Error: budget: category 310d7958-0c66-4b75-89b6-973e1ffa370e is on the wydatki side but has no line
+[WebServer]     at Object.placementOf (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:5729)
+[WebServer]     at j (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:6119)
+[WebServer]     at v.plan.year (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:6220)
+[WebServer]     at s (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:8625)
+[WebServer]     at x (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:13578)
+[WebServer]     at async ah (.next/server/chunks/ssr/src_1ljm035rxu1lx._.js:1:17851) {
+[WebServer]   digest: '513994939'
+[WebServer] }
+  ✘  3 [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers (30.1s)
+
+
+  1) [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+       at _support/page.ts:54
+
+      52 |   await leaveQuietly(page);
+      53 |   const response = await page.goto(url);
+    > 54 |   await page.waitForFunction(hydrated);
+         |              ^
+      55 |   return response;
+      56 | }
+      57 |
+        at gotoHydrated (/path/to/finhub/tests/e2e/_support/page.ts:54:14)
+        at /path/to/finhub/tests/e2e/miesiac.spec.ts:694:5
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    Error Context: test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/miesiac-audit-f11-f27-R1-R-e2c1e-s-budget-and-picker-screens-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+       at _support/page.ts:54
+
+      52 |   await leaveQuietly(page);
+      53 |   const response = await page.goto(url);
+    > 54 |   await page.waitForFunction(hydrated);
+         |              ^
+      55 |   return response;
+      56 | }
+      57 |
+        at gotoHydrated (/path/to/finhub/tests/e2e/_support/page.ts:54:14)
+        at /path/to/finhub/tests/e2e/screens.shots.spec.ts:794:5
+
+    Error Context: test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/error-context.md
+
+    Error Context: test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/screens.shots-audit-f3-f11-d4d13-tside-plan-and-both-pickers-webkit-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [webkit-iphone] › tests/e2e/miesiac.spec.ts:671:1 › audit-f11-f27 R1 R2: pending markers and ink inflows across budget and picker screens 
+    [webkit-iphone] › tests/e2e/screens.shots.spec.ts:777:1 › audit-f3-f11-f27 cross-day selection, pending budget pieces, outside plan and both pickers 
+  1 passed (1.6m)
